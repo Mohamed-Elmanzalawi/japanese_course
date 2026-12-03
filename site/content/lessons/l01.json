@@ -17,7 +17,7 @@
     "lines": [
       {"speaker": "a", "name": "Yui", "jp": "あのう、すみません。今 何時ですか。", "kana": "あのう、すみません。いま なんじですか。", "romaji": "anou, sumimasen. ima nanji desu ka.", "en": "Um, excuse me. What time is it now?", "ar": "لو سمحت، الساعة كام دلوقتي؟"},
       {"speaker": "b", "name": "Omar", "jp": "十時半です。", "kana": "じゅうじはんです。", "romaji": "juujihan desu.", "en": "It's ten thirty.", "ar": "الساعة عشرة ونص."},
-      {"speaker": "a", "name": "Yui", "jp": "ありがとうございます。留学生ですか。", "kana": "ありがとうございます。りゅうがくせいですか。", "romaji": "arigatougozaimasu. ryuugakusei desu ka.", "en": "Thank you. Are you an international student?", "ar": "شكرًا جدًا. إنت طالب أجنبي؟"},
+      {"speaker": "a", "name": "Yui", "jp": "ありがとうございます。留学生ですか。", "kana": "ありがとうございます。りゅうがくせいですか。", "romaji": "arigatougozaimasu. ryuugakusei desu ka.", "en": "Thank you. Are you an international student?", "ar": "شكرًا أوي. إنت طالب أجنبي؟"},
       {"speaker": "b", "name": "Omar", "jp": "はい、エジプト人です。オマルです。はじめまして。", "kana": "はい、エジプトじんです。オマルです。はじめまして。", "romaji": "hai, ejiputojin desu. omaru desu. hajimemashite.", "en": "Yes, I'm Egyptian. I'm Omar. Nice to meet you.", "ar": "آه، أنا مصري. أنا عمر. اتشرفت بمعرفتك."},
       {"speaker": "a", "name": "Yui", "jp": "ユイです。さくら大学の二年生です。よろしくおねがいします。", "kana": "ユイです。さくらだいがくの にねんせいです。よろしくおねがいします。", "romaji": "yui desu. sakuradaigaku no ninensei desu. yoroshikuonegaishimasu.", "en": "I'm Yui. I'm a second-year student at Sakura University. Pleased to meet you.", "ar": "أنا يوي. طالبة في سنة تانية في جامعة ساكورا. فرصة سعيدة."},
       {"speaker": "b", "name": "Omar", "jp": "よろしくおねがいします。ユイさんの専攻は何ですか。", "kana": "よろしくおねがいします。ユイさんの せんこうは なんですか。", "romaji": "yoroshikuonegaishimasu. yui san no senkou wa nan desu ka.", "en": "Pleased to meet you too. What is your major, Yui?", "ar": "وأنا كمان. بتدرسي إيه يا يوي؟"},
@@ -146,6 +146,7 @@
         "ar": "زوّد <b>じ</b> بعد الرقم يبقى معناها «الساعة …»، وزوّد <b>はん</b> يبقى «… ونص». وحط <b>ごぜん</b> (الصبح) أو <b>ごご</b> (بعد الضهر/بالليل) قبلها. خد بالك من الساعات الخاصة: أربعة <b>よじ</b>، وسبعة <b>しちじ</b>، وتسعة <b>くじ</b>. واسأل بـ<span class=\"jp\">いま なんじですか</span>."
       },
       "tips": [
+        {"en": "Minutes use ふん or ぷん: ごふん (5 min), じゅっぷん (10 min), にじゅっぷん (20 min). The full list and a clock you can play with are in <b>Basics → Time & dates</b>.", "ar": "الدقايق بتبقى ふん أو ぷん: ごふん (٥ دقايق)، じゅっぷん (١٠ دقايق)، にじゅっぷん (٢٠ دقيقة). القايمة كلها وساعة تلعب بيها موجودين في <b>الأساسيات ← الوقت والتواريخ</b>."},
         {"en": "1–12 o'clock: いちじ, にじ, さんじ, よじ, ごじ, ろくじ, しちじ, はちじ, くじ, じゅうじ, じゅういちじ, じゅうにじ.", "ar": "من ١ لـ ١٢: いちじ، にじ، さんじ، よじ، ごじ، ろくじ، しちじ، はちじ، くじ، じゅうじ، じゅういちじ، じゅうにじ."}
       ],
       "examples": [

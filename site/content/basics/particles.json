@@ -1,0 +1,291 @@
+{
+  "title": {"en": "Particles: the little words that hold sentences together", "ar": "الأدوات: الكلمات الصغيرة اللي بتمسك الجملة"},
+  "intro": {
+    "en": "Japanese particles are tiny words that come <b>after</b> a word and tell you its job in the sentence: is it the topic, the thing you eat, the place you go? Think of them as labels stuck on the back of each word. Change the label and the meaning changes.",
+    "ar": "الأدوات في الياباني كلمات صغيرة بتيجي <b>بعد</b> الكلمة وبتقولك دورها في الجملة: هي الموضوع؟ ولا الحاجة اللي بتاكلها؟ ولا المكان اللي رايح له؟ اعتبرها زي ليبل متلزق ورا كل كلمة. لو غيّرت الليبل، المعنى بيتغير."
+  },
+  "particles": [
+    {
+      "p": "は", "read": "wa", "emoji": "🏷️", "lesson": "l01",
+      "name": {"en": "topic marker", "ar": "أداة الموضوع"},
+      "job": {"en": "\"As for X…\": what the sentence is about", "ar": "«بالنسبة لـ X…»: الجملة بتتكلم عن إيه"},
+      "explain": {
+        "en": "は points at the <b>topic</b>: the thing you're talking about. Everything after it says something about that topic. X は Y です means \"As for X, it's Y\", or simply \"X is Y\".",
+        "ar": "は بتشاور على <b>الموضوع</b>، يعني الحاجة اللي بتتكلم عنها. وكل اللي بعدها بيقول حاجة عن الموضوع ده. X は Y です معناها «بالنسبة لـ X، هو Y»، أو ببساطة «X هو Y»."
+      },
+      "mistake": {
+        "en": "It's written with the kana は (ha), but as a particle it's always read <b>wa</b>.",
+        "ar": "بتتكتب بحرف は (ha)، بس لما تكون أداة بتتنطق دايمًا <b>wa</b>."
+      },
+      "examples": [
+        {"parts": [{"t": "わたし", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "がくせい", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "watashi wa gakusei desu", "en": "I am a student.", "ar": "أنا طالب."},
+        {"parts": [{"t": "オマルさん", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "エジプトじん", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "omaru san wa ejiputojin desu", "en": "Omar is Egyptian.", "ar": "عمر مصري."},
+        {"parts": [{"t": "きょう", "k": "time"}, {"t": "は", "k": "particle"}, {"t": "どようび", "k": "time"}, {"t": "です", "k": "copula"}], "romaji": "kyou wa doyoubi desu", "en": "Today is Saturday.", "ar": "النهارده السبت."}
+      ]
+    },
+    {
+      "p": "が", "read": "ga", "emoji": "🔦", "lesson": null,
+      "name": {"en": "subject marker (preview)", "ar": "أداة الفاعل (لمحة)"},
+      "job": {"en": "Spotlights who or what does something, especially new info", "ar": "بتسلّط الضوء على مين أو إيه اللي بيعمل الحاجة، خصوصًا لو معلومة جديدة"},
+      "explain": {
+        "en": "You'll learn が properly in later lessons. For now: が shines a spotlight on the <b>subject</b>. With question words like だれ (who) and なに (what) you must use が, never は. The answer usually keeps が too.",
+        "ar": "هتتعلم が كويس في دروس جاية. دلوقتي اعرف إن が بتسلّط الضوء على <b>الفاعل</b>. ومع كلمات السؤال زي だれ (مين) وなに (إيه) لازم تستخدم が، مش は أبدًا. والإجابة غالبًا بتفضل بـ が برضه."
+      },
+      "mistake": {
+        "en": "Don't say だれは…? \"Who\" can't be a topic, because you don't know it yet. Say だれが…?",
+        "ar": "ماتقولش だれは…؟ «مين» ماينفعش تبقى موضوع لأنك لسه مش عارفه. قول だれが…؟"
+      },
+      "examples": [
+        {"parts": [{"t": "だれ", "k": "question"}, {"t": "が", "k": "particle"}, {"t": "きます", "k": "verb"}, {"t": "か", "k": "particle"}], "romaji": "dare ga kimasu ka", "en": "Who is coming?", "ar": "مين جاي؟"},
+        {"parts": [{"t": "ユイさん", "k": "noun"}, {"t": "が", "k": "particle"}, {"t": "きます", "k": "verb"}], "romaji": "yui san ga kimasu", "en": "Yui is (the one who's) coming.", "ar": "يوي هي اللي جاية."}
+      ]
+    },
+    {
+      "p": "を", "read": "o", "emoji": "🎯", "lesson": "l03",
+      "name": {"en": "object marker", "ar": "أداة المفعول به"},
+      "job": {"en": "The thing the action is done to", "ar": "الحاجة اللي الفعل بيحصل عليها"},
+      "explain": {
+        "en": "を marks the <b>object</b>: the thing you eat, drink, watch, read or do. It sits right before action verbs like たべます, のみます, みます, よみます and します.",
+        "ar": "を بتحدد <b>المفعول به</b>: الحاجة اللي بتاكلها أو تشربها أو تتفرج عليها أو تقراها أو تعملها. وبتيجي قبل أفعال الحركة زي たべます وのみます وみます وよみます وします."
+      },
+      "mistake": {
+        "en": "を is pronounced just like お: <b>o</b>. It's only ever used as this particle.",
+        "ar": "を بتتنطق زي お بالظبط: <b>o</b>. وبتستخدم كأداة بس."
+      },
+      "examples": [
+        {"parts": [{"t": "コーヒー", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "のみます", "k": "verb"}], "romaji": "ko-hi- o nomimasu", "en": "I drink coffee.", "ar": "بشرب قهوة."},
+        {"parts": [{"t": "テレビ", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "みます", "k": "verb"}], "romaji": "terebi o mimasu", "en": "I watch TV.", "ar": "بتفرج على التليفزيون."},
+        {"parts": [{"t": "ほん", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "よみます", "k": "verb"}], "romaji": "hon o yomimasu", "en": "I read a book.", "ar": "بقرا كتاب."}
+      ]
+    },
+    {
+      "p": "に", "read": "ni", "emoji": "📍", "lesson": "l03",
+      "name": {"en": "goal & time", "ar": "الهدف والوقت"},
+      "job": {"en": "Where you're going, or when something happens", "ar": "رايح فين، أو الحاجة بتحصل إمتى"},
+      "explain": {
+        "en": "に has two big jobs. 1) The <b>destination</b> with いきます, きます and かえります: \"to school\". 2) A specific <b>time</b>: \"at 7 o'clock\" or \"on Sunday\". Picture a pin on a map or on a calendar.",
+        "ar": "に ليها شغلانتين كبار: ١) <b>المكان اللي رايح له</b> مع いきます وきます وかえります: «للمدرسة». ٢) <b>وقت محدد</b>: «الساعة سبعة» أو «يوم الحد». تخيلها دبوس على خريطة أو على نتيجة."
+      },
+      "mistake": {
+        "en": "Relative time words like きょう, あした, まいにち and こんばん take <b>no</b> に.",
+        "ar": "كلمات الوقت النسبية زي きょう وあした وまいにち وこんばん <b>مابتاخدش</b> に."
+      },
+      "examples": [
+        {"parts": [{"t": "がっこう", "k": "noun"}, {"t": "に", "k": "particle"}, {"t": "いきます", "k": "verb"}], "romaji": "gakkou ni ikimasu", "en": "I go to school.", "ar": "بروح المدرسة."},
+        {"parts": [{"t": "しちじ", "k": "time"}, {"t": "に", "k": "particle"}, {"t": "おきます", "k": "verb"}], "romaji": "shichiji ni okimasu", "en": "I get up at seven.", "ar": "بصحى الساعة سبعة."},
+        {"parts": [{"t": "にちようび", "k": "time"}, {"t": "に", "k": "particle"}, {"t": "えいが", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "みます", "k": "verb"}], "romaji": "nichiyoubi ni eiga o mimasu", "en": "I watch a movie on Sunday.", "ar": "بتفرج على فيلم يوم الحد."}
+      ]
+    },
+    {
+      "p": "へ", "read": "e", "emoji": "➡️", "lesson": "l03",
+      "name": {"en": "direction", "ar": "الاتجاه"},
+      "job": {"en": "Toward a place", "ar": "ناحية مكان"},
+      "explain": {
+        "en": "へ is an arrow: \"heading toward\". With いきます, きます and かえります you can use へ or に and the meaning is basically the same. へ just feels a bit more like \"in the direction of\".",
+        "ar": "へ زي السهم: «رايح ناحية». مع いきます وきます وかえります تقدر تستخدم へ أو に والمعنى تقريبًا واحد، بس へ إحساسها أكتر «في اتجاه»."
+      },
+      "mistake": {
+        "en": "As a particle, へ is read <b>e</b>, not \"he\".",
+        "ar": "لما تكون أداة، へ بتتنطق <b>e</b> مش «he»."
+      },
+      "examples": [
+        {"parts": [{"t": "うち", "k": "noun"}, {"t": "へ", "k": "particle"}, {"t": "かえります", "k": "verb"}], "romaji": "uchi e kaerimasu", "en": "I go back home.", "ar": "براجع البيت."},
+        {"parts": [{"t": "としょかん", "k": "noun"}, {"t": "へ", "k": "particle"}, {"t": "いきます", "k": "verb"}], "romaji": "toshokan e ikimasu", "en": "I go to the library.", "ar": "بروح المكتبة."}
+      ]
+    },
+    {
+      "p": "で", "read": "de", "emoji": "🏟️", "lesson": "l03",
+      "name": {"en": "place of action", "ar": "مكان الفعل"},
+      "job": {"en": "Where an action happens", "ar": "الفعل بيحصل فين"},
+      "explain": {
+        "en": "で marks the <b>stage</b> where an action takes place: where you study, eat, play or watch something. Ask yourself: \"Am I <i>doing</i> something there?\" If yes, use で.",
+        "ar": "で بتحدد <b>المسرح</b> اللي الفعل بيحصل عليه: بتذاكر فين، بتاكل فين، بتلعب فين، بتتفرج فين. اسأل نفسك: «أنا <i>بعمل</i> حاجة هناك؟» لو آه، استخدم で."
+      },
+      "mistake": {
+        "en": "Don't use に for the place where you do something: としょかん<b>で</b> べんきょうします, not としょかんに.",
+        "ar": "ماتستخدمش に للمكان اللي بتعمل فيه حاجة: としょかん<b>で</b> べんきょうします، مش としょかんに."
+      },
+      "examples": [
+        {"parts": [{"t": "としょかん", "k": "noun"}, {"t": "で", "k": "particle"}, {"t": "べんきょうします", "k": "verb"}], "romaji": "toshokan de benkyoushimasu", "en": "I study at the library.", "ar": "بذاكر في المكتبة."},
+        {"parts": [{"t": "うち", "k": "noun"}, {"t": "で", "k": "particle"}, {"t": "ばんごはん", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "たべます", "k": "verb"}], "romaji": "uchi de bangohan o tabemasu", "en": "I eat dinner at home.", "ar": "باكل العشا في البيت."}
+      ]
+    },
+    {
+      "p": "の", "read": "no", "emoji": "🔗", "lesson": "l01",
+      "name": {"en": "noun linker", "ar": "رابط الأسماء"},
+      "job": {"en": "Joins two nouns: \"X's Y\", \"Y of X\"", "ar": "بتربط اسمين: «Y بتاع X»"},
+      "explain": {
+        "en": "の glues two nouns together. The first noun describes the second: who owns it, where it's from, or what kind it is. わたしのほん = \"my book\", にほんごのせんせい = \"Japanese teacher\".",
+        "ar": "の بتلزق اسمين في بعض. الاسم الأول بيوصف التاني: بتاع مين، جاي منين، أو نوعه إيه. わたしのほん = «الكتاب بتاعي»، にほんごのせんせい = «مدرّس الياباني»."
+      },
+      "mistake": {
+        "en": "The order is the opposite of Arabic: the owner comes <b>first</b>. ユイさんのかさ = Yui's umbrella.",
+        "ar": "الترتيب عكس العربي: صاحب الحاجة بييجي <b>الأول</b>. ユイさんのかさ = الشمسية بتاعة يوي."
+      },
+      "examples": [
+        {"parts": [{"t": "わたし", "k": "noun"}, {"t": "の", "k": "particle"}, {"t": "ほん", "k": "noun"}], "romaji": "watashi no hon", "en": "my book", "ar": "الكتاب بتاعي"},
+        {"parts": [{"t": "にほんご", "k": "noun"}, {"t": "の", "k": "particle"}, {"t": "せんせい", "k": "noun"}], "romaji": "nihongo no sensei", "en": "the Japanese teacher", "ar": "مدرّس الياباني"},
+        {"parts": [{"t": "さくらだいがく", "k": "noun"}, {"t": "の", "k": "particle"}, {"t": "がくせい", "k": "noun"}], "romaji": "sakuradaigaku no gakusei", "en": "a student at Sakura University", "ar": "طالب في جامعة ساكورا"}
+      ]
+    },
+    {
+      "p": "も", "read": "mo", "emoji": "➕", "lesson": "l02",
+      "name": {"en": "\"too, also\"", "ar": "«كمان»"},
+      "job": {"en": "Same as before: \"X too\"", "ar": "زي اللي قبله: «X كمان»"},
+      "explain": {
+        "en": "も means \"too / also\". It takes the place of は (or を, が) when the same thing is true for something else. ユイさんはがくせいです。ケンさん<b>も</b>がくせいです。",
+        "ar": "も معناها «كمان». بتاخد مكان は (أو を وが) لما نفس الكلام يبقى صح على حاجة تانية. ユイさんはがくせいです。ケンさん<b>も</b>がくせいです。"
+      },
+      "mistake": {
+        "en": "も <b>replaces</b> は. Never say はも.",
+        "ar": "も <b>بتاخد مكان</b> は. ماتقولش はも أبدًا."
+      },
+      "examples": [
+        {"parts": [{"t": "わたし", "k": "noun"}, {"t": "も", "k": "particle"}, {"t": "がくせい", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "watashi mo gakusei desu", "en": "I'm a student too.", "ar": "وأنا كمان طالب."},
+        {"parts": [{"t": "ケンさん", "k": "noun"}, {"t": "も", "k": "particle"}, {"t": "にほんじん", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "ken san mo nihonjin desu", "en": "Ken is Japanese too.", "ar": "كين كمان ياباني."}
+      ]
+    },
+    {
+      "p": "か", "read": "ka", "emoji": "❓", "lesson": "l01",
+      "name": {"en": "question marker", "ar": "أداة السؤال"},
+      "job": {"en": "Turns a sentence into a question", "ar": "بتحوّل الجملة لسؤال"},
+      "explain": {
+        "en": "Put か at the very end and a statement becomes a question. The word order stays exactly the same. Your voice goes up at the end, like a spoken question mark.",
+        "ar": "حط か في آخر الجملة، والجملة تبقى سؤال. ترتيب الكلام بيفضل زي ما هو بالظبط، وصوتك بيعلى في الآخر زي علامة استفهام مسموعة."
+      },
+      "mistake": {
+        "en": "Don't move words around to ask a question like in English. Just add か.",
+        "ar": "ماتغيرش ترتيب الكلمات عشان تسأل زي الإنجليزي. بس زوّد か."
+      },
+      "examples": [
+        {"parts": [{"t": "がくせい", "k": "noun"}, {"t": "です", "k": "copula"}, {"t": "か", "k": "particle"}], "romaji": "gakusei desu ka", "en": "Are you a student?", "ar": "إنت طالب؟"},
+        {"parts": [{"t": "いま", "k": "time"}, {"t": "なんじ", "k": "question"}, {"t": "です", "k": "copula"}, {"t": "か", "k": "particle"}], "romaji": "ima nanji desu ka", "en": "What time is it now?", "ar": "الساعة كام دلوقتي؟"}
+      ]
+    },
+    {
+      "p": "と", "read": "to", "emoji": "🤝", "lesson": null,
+      "name": {"en": "\"and\" / \"with\" (preview)", "ar": "«و» / «مع» (لمحة)"},
+      "job": {"en": "Lists nouns, or says who you do something with", "ar": "بتعدّ أسماء، أو بتقول بتعمل الحاجة مع مين"},
+      "explain": {
+        "en": "You'll practice と more later. It joins nouns: パンとコーヒー = \"bread and coffee\". After a person it means \"with\": ユイさんと = \"with Yui\".",
+        "ar": "هتتمرن على と أكتر بعدين. بتربط الأسماء: パンとコーヒー = «عيش وقهوة». وبعد اسم شخص معناها «مع»: ユイさんと = «مع يوي»."
+      },
+      "mistake": {
+        "en": "と only joins <b>nouns</b>. You can't use it to join two sentences.",
+        "ar": "と بتربط <b>أسماء</b> بس. ماينفعش تربط بيها جملتين."
+      },
+      "examples": [
+        {"parts": [{"t": "パン", "k": "noun"}, {"t": "と", "k": "particle"}, {"t": "コーヒー", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "ください", "k": "other"}], "romaji": "pan to ko-hi- o kudasai", "en": "Bread and coffee, please.", "ar": "عيش وقهوة لو سمحت."},
+        {"parts": [{"t": "ユイさん", "k": "noun"}, {"t": "と", "k": "particle"}, {"t": "えいが", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "みます", "k": "verb"}], "romaji": "yui san to eiga o mimasu", "en": "I'll watch a movie with Yui.", "ar": "هتفرج على فيلم مع يوي."}
+      ]
+    },
+    {
+      "p": "ね", "read": "ne", "emoji": "🤗", "lesson": "l02",
+      "name": {"en": "\"right?\" (agreement)", "ar": "«صح؟» (موافقة)"},
+      "job": {"en": "Shares a feeling and invites agreement", "ar": "بتشارك إحساس وبتستنى الموافقة"},
+      "explain": {
+        "en": "ね at the end of a sentence is like \"…, isn't it?\" or \"…, right?\". You use it when you think the other person feels the same. It makes you sound warm and friendly.",
+        "ar": "ね في آخر الجملة زي «…، صح؟» أو «…، مش كده؟». بتقولها لما تحس إن اللي قدامك حاسس بنفس الحاجة، وبتخلي كلامك ودود ولطيف."
+      },
+      "examples": [
+        {"parts": [{"t": "いい", "k": "adj"}, {"t": "です", "k": "copula"}, {"t": "ね", "k": "particle"}], "romaji": "ii desu ne", "en": "That's nice, isn't it?", "ar": "حلو، صح؟"},
+        {"parts": [{"t": "きょう", "k": "time"}, {"t": "は", "k": "particle"}, {"t": "どようび", "k": "time"}, {"t": "です", "k": "copula"}, {"t": "ね", "k": "particle"}], "romaji": "kyou wa doyoubi desu ne", "en": "Today is Saturday, right?", "ar": "النهارده السبت، صح؟"}
+      ]
+    },
+    {
+      "p": "よ", "read": "yo", "emoji": "📢", "lesson": "l02",
+      "name": {"en": "\"you know!\" (new info)", "ar": "«على فكرة!» (معلومة جديدة)"},
+      "job": {"en": "Tells the listener something they didn't know", "ar": "بتقول للي قدامك حاجة مايعرفهاش"},
+      "explain": {
+        "en": "よ at the end is like \"…, you know\" or \"I'm telling you…\". Use it when you're giving the other person new information. Use it gently, because too much よ can sound pushy.",
+        "ar": "よ في الآخر زي «…، على فكرة» أو «بقولك أهو…». استخدمها لما تدي اللي قدامك معلومة جديدة، بس بالراحة، لأن كتر よ ممكن يبان إنك بتفرض رأيك."
+      },
+      "examples": [
+        {"parts": [{"t": "これ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "にせんえん", "k": "number"}, {"t": "です", "k": "copula"}, {"t": "よ", "k": "particle"}], "romaji": "kore wa nisen'en desu yo", "en": "This one is 2,000 yen, you know.", "ar": "ده بألفين ين، على فكرة."},
+        {"parts": [{"t": "トイレ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "あそこ", "k": "noun"}, {"t": "です", "k": "copula"}, {"t": "よ", "k": "particle"}], "romaji": "toire wa asoko desu yo", "en": "The toilet is over there (just so you know).", "ar": "الحمام هناك أهو."}
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "a": "は", "b": "が",
+      "title": {"en": "は vs が: topic or spotlight?", "ar": "は ولا が: موضوع ولا تسليط ضوء؟"},
+      "explain": {
+        "en": "は sets the topic, something you both already have in mind: \"As for me…\". が spotlights who or what, often as an answer to \"who?\" or \"what?\". If the question uses が, answer with が.",
+        "ar": "は بتحدد الموضوع، حاجة إنتوا الاتنين عارفينها: «بالنسبة لي…». أما が فبتسلّط الضوء على مين أو إيه، وغالبًا بتكون إجابة لـ «مين؟» أو «إيه؟». ولو السؤال فيه が، جاوب بـ が."
+      },
+      "examples": [
+        {"parts": [{"t": "わたし", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "オマル", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "watashi wa omaru desu", "en": "I'm Omar. (introducing myself)", "ar": "أنا عمر. (بعرّف نفسي)"},
+        {"parts": [{"t": "わたし", "k": "noun"}, {"t": "が", "k": "particle"}, {"t": "オマル", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "watashi ga omaru desu", "en": "I'm the one who's Omar. (answering \"Who's Omar?\")", "ar": "أنا اللي اسمي عمر. (إجابة على «مين عمر؟»)"}
+      ]
+    },
+    {
+      "a": "に", "b": "で",
+      "title": {"en": "に vs で: going there or doing there?", "ar": "に ولا で: رايح هناك ولا بتعمل حاجة هناك؟"},
+      "explain": {
+        "en": "Same place, different job. に is the <b>goal</b> you move toward. で is the <b>stage</b> where an action happens. Going → に. Doing → で.",
+        "ar": "نفس المكان بس دور مختلف. に هي <b>الهدف</b> اللي بتتحرك ناحيته، وで هي <b>المسرح</b> اللي الفعل بيحصل عليه. رايح ← に. بتعمل ← で."
+      },
+      "examples": [
+        {"parts": [{"t": "としょかん", "k": "noun"}, {"t": "に", "k": "particle"}, {"t": "いきます", "k": "verb"}], "romaji": "toshokan ni ikimasu", "en": "I go to the library.", "ar": "بروح المكتبة."},
+        {"parts": [{"t": "としょかん", "k": "noun"}, {"t": "で", "k": "particle"}, {"t": "べんきょうします", "k": "verb"}], "romaji": "toshokan de benkyoushimasu", "en": "I study at the library.", "ar": "بذاكر في المكتبة."}
+      ]
+    },
+    {
+      "a": "に", "b": "へ",
+      "title": {"en": "に vs へ: almost twins", "ar": "に ولا へ: تقريبًا توأم"},
+      "explain": {
+        "en": "For going somewhere, に and へ both work: にほんにいきます = にほんへいきます. But only に works for times: しちじ<b>に</b> おきます. When in doubt, に is the safe choice.",
+        "ar": "لما تكون رايح مكان، に وへ الاتنين ينفعوا: にほんにいきます = にほんへいきます. بس للوقت ينفع に بس: しちじ<b>に</b> おきます. ولو مش متأكد، に هي الاختيار الآمن."
+      },
+      "examples": [
+        {"parts": [{"t": "にほん", "k": "noun"}, {"t": "へ", "k": "particle"}, {"t": "いきます", "k": "verb"}], "romaji": "nihon e ikimasu", "en": "I'm going to Japan.", "ar": "هروح اليابان."},
+        {"parts": [{"t": "しちじ", "k": "time"}, {"t": "に", "k": "particle"}, {"t": "おきます", "k": "verb"}], "romaji": "shichiji ni okimasu", "en": "I get up at seven. (only に here)", "ar": "بصحى الساعة سبعة. (هنا に بس)"}
+      ]
+    },
+    {
+      "a": "の", "b": "—",
+      "title": {"en": "の or nothing?", "ar": "の ولا من غير حاجة؟"},
+      "explain": {
+        "en": "Two separate nouns need の between them. But little <b>endings</b> like 〜じん (person from), 〜ご (language), 〜さん and 〜ねんせい stick directly onto the word, with no の.",
+        "ar": "اسمين منفصلين محتاجين の بينهم. بس <b>النهايات</b> الصغيرة زي 〜じん (شخص من بلد) و〜ご (لغة) و〜さん و〜ねんせい بتتلزق في الكلمة على طول من غير の."
+      },
+      "examples": [
+        {"parts": [{"t": "にほんご", "k": "noun"}, {"t": "の", "k": "particle"}, {"t": "ほん", "k": "noun"}], "romaji": "nihongo no hon", "en": "a Japanese(-language) book", "ar": "كتاب ياباني (باللغة اليابانية)"},
+        {"parts": [{"t": "エジプトじん", "k": "noun"}], "romaji": "ejiputojin", "en": "an Egyptian (person): no の!", "ar": "مصري (شخص): من غير の!"}
+      ]
+    }
+  ],
+  "practice": [
+    {"type": "fill", "jp": "わたし＿＿がくせいです。", "options": ["は", "を", "で", "へ"], "answer": 0, "en": "I am a student.", "ar": "أنا طالب."},
+    {"type": "fill", "jp": "コーヒー＿＿のみます。", "options": ["に", "を", "で", "の"], "answer": 1, "en": "I drink coffee.", "ar": "بشرب قهوة."},
+    {"type": "fill", "jp": "がっこう＿＿いきます。", "options": ["を", "で", "に", "の"], "answer": 2, "en": "I go to school.", "ar": "بروح المدرسة."},
+    {"type": "fill", "jp": "としょかん＿＿べんきょうします。", "options": ["で", "に", "を", "も"], "answer": 0, "en": "I study at the library.", "ar": "بذاكر في المكتبة."},
+    {"type": "fill", "jp": "これは わたし＿＿ほんです。", "options": ["の", "を", "へ", "で"], "answer": 0, "en": "This is my book.", "ar": "ده الكتاب بتاعي."},
+    {"type": "fill", "jp": "ケンさん＿＿にほんじんです。", "options": ["を", "も", "で", "へ"], "answer": 1, "en": "Ken is Japanese too.", "ar": "كين كمان ياباني."},
+    {"type": "fill", "jp": "いま なんじです＿＿。", "options": ["か", "を", "に", "で"], "answer": 0, "en": "What time is it now?", "ar": "الساعة كام دلوقتي؟"},
+    {"type": "fill", "jp": "しちじ＿＿おきます。", "options": ["で", "を", "に", "の"], "answer": 2, "en": "I get up at seven.", "ar": "بصحى الساعة سبعة."},
+    {"type": "fill", "jp": "うち＿＿ばんごはんを たべます。", "options": ["で", "を", "へ", "か"], "answer": 0, "en": "I eat dinner at home.", "ar": "باكل العشا في البيت."},
+    {"type": "fill", "jp": "テレビ＿＿みます。", "options": ["で", "を", "に", "へ"], "answer": 1, "en": "I watch TV.", "ar": "بتفرج على التليفزيون."},
+    {"type": "fill", "jp": "だれ＿＿きますか。", "options": ["は", "が", "を", "で"], "answer": 1, "en": "Who is coming?", "ar": "مين جاي؟", "hint": {"en": "Question words like だれ can't be the topic.", "ar": "كلمات السؤال زي だれ ماينفعش تبقى موضوع."}},
+    {"type": "fill", "jp": "パン＿＿コーヒーを ください。", "options": ["と", "に", "で", "か"], "answer": 0, "en": "Bread and coffee, please.", "ar": "عيش وقهوة لو سمحت."},
+    {"type": "fill", "jp": "ユイさん＿＿えいがを みます。", "options": ["を", "と", "へ", "の"], "answer": 1, "en": "I'll watch a movie with Yui.", "ar": "هتفرج على فيلم مع يوي."},
+    {"type": "fill", "jp": "いいです＿＿。", "options": ["ね", "を", "に", "で"], "answer": 0, "en": "That's nice, isn't it?", "ar": "حلو، صح؟"},
+    {"type": "fill", "jp": "トイレは あそこです＿＿。", "options": ["よ", "を", "に", "の"], "answer": 0, "en": "The toilet is over there (just so you know).", "ar": "الحمام هناك أهو."},
+    {"type": "fill", "jp": "にほんご＿＿せんせい", "options": ["の", "を", "で", "に"], "answer": 0, "en": "the Japanese teacher", "ar": "مدرّس الياباني"},
+    {"type": "fill", "jp": "あした、きょうと＿＿いきます。", "options": ["へ", "を", "で", "の"], "answer": 0, "en": "Tomorrow I'll go to Kyoto.", "ar": "بكرة هروح كيوتو."},
+    {"type": "fill", "jp": "まいにち にほんご＿＿べんきょうします。", "options": ["を", "で", "に", "へ"], "answer": 0, "en": "I study Japanese every day.", "ar": "بذاكر ياباني كل يوم."},
+    {"type": "fill", "jp": "にちようび＿＿テニスを します。", "options": ["に", "を", "の", "か"], "answer": 0, "en": "I play tennis on Sunday.", "ar": "بلعب تنس يوم الحد."},
+    {"type": "fill", "jp": "きっさてん＿＿コーヒーを のみます。", "options": ["で", "に", "を", "へ"], "answer": 0, "en": "I drink coffee at a café.", "ar": "بشرب قهوة في الكافيه."},
+    {"type": "fill", "jp": "オマルさん＿＿りゅうがくせいです。", "options": ["は", "を", "で", "に"], "answer": 0, "en": "Omar is an international student.", "ar": "عمر طالب أجنبي."},
+    {"type": "fill", "jp": "わたし＿＿エジプトじんです。", "options": ["も", "を", "に", "で"], "answer": 0, "en": "I'm Egyptian too.", "ar": "وأنا كمان مصري."},
+    {"type": "fill", "jp": "なに＿＿たべますか。", "options": ["を", "で", "に", "へ"], "answer": 0, "en": "What will you eat?", "ar": "هتاكل إيه؟"},
+    {"type": "fill", "jp": "うち＿＿かえります。", "options": ["に", "を", "で", "の"], "answer": 0, "en": "I go back home.", "ar": "براجع البيت."},
+    {"type": "mc", "prompt": {"en": "Which particle marks the place where you DO something?", "ar": "أنهي أداة بتحدد المكان اللي بتعمل فيه حاجة؟"}, "options": ["に", "で", "を", "へ"], "answer": 1},
+    {"type": "mc", "prompt": {"en": "How is the particle は read?", "ar": "الأداة は بتتنطق إزاي؟"}, "options": [{"en": "ha", "ar": "ha"}, {"en": "wa", "ar": "wa"}, {"en": "ba", "ar": "ba"}, {"en": "he", "ar": "he"}], "answer": 1},
+    {"type": "mc", "prompt": {"en": "Which sentence means \"I go to the library\"?", "ar": "أنهي جملة معناها «بروح المكتبة»؟"}, "options": ["としょかんで いきます。", "としょかんに いきます。", "としょかんを いきます。", "としょかんの いきます。"], "answer": 1},
+    {"type": "mc", "prompt": {"en": "Which time word does NOT take に?", "ar": "أنهي كلمة وقت مابتاخدش に؟"}, "options": ["しちじ", "にちようび", "あした", "じゅうじはん"], "answer": 2},
+    {"type": "order", "tiles": ["わたしは", "まいにち", "コーヒーを", "のみます"], "en": "I drink coffee every day.", "ar": "أنا بشرب قهوة كل يوم."},
+    {"type": "order", "tiles": ["としょかんで", "にほんごを", "べんきょうします"], "en": "I study Japanese at the library.", "ar": "بذاكر ياباني في المكتبة."}
+  ]
+}

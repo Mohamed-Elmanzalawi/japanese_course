@@ -1,0 +1,1063 @@
+{
+  "title": {
+    "en": "How a Japanese sentence is built",
+    "ar": "الجملة اليابانية بتتبني إزاي"
+  },
+  "intro": {
+    "en": "Japanese grammar looks scary, but the basic recipe is simple: words come first, each one gets a small tag (a particle) that says what job it does, and the verb waits at the very end. Learn these few rules and every sentence in the lessons will make sense.",
+    "ar": "القواعد اليابانية شكلها صعب، بس الوصفة الأساسية بسيطة: الكلمات بتيجي الأول، وكل كلمة بيتحط وراها علامة صغيرة (أداة) بتقول هي بتعمل إيه في الجملة، والفعل بيستنى في الآخر خالص. اتعلم القواعد القليلة دي وكل جمل الدروس هتبقى مفهومة."
+  },
+  "rules": [
+    {
+      "emoji": "🏁",
+      "title": {
+        "en": "The verb comes last",
+        "ar": "الفعل دايمًا في الآخر"
+      },
+      "body": {
+        "en": "A Japanese sentence ends with its verb (or with です). Everything else comes before it: <span class=\"jp\">パンを たべます</span> is literally \"bread (object) eat\".",
+        "ar": "الجملة اليابانية بتخلص بالفعل (أو بـ です). وكل حاجة تانية بتيجي قبله: <span class=\"jp\">パンを たべます</span> معناها حرفيًا \"عيش (مفعول) باكل\"."
+      }
+    },
+    {
+      "emoji": "🏷️",
+      "title": {
+        "en": "Particles come after the word",
+        "ar": "الأداة بتيجي بعد الكلمة"
+      },
+      "body": {
+        "en": "Particles are tiny words like <span class=\"jp\">は・を・で・に</span>. They stick to the END of a word, like a label, and tell you its job: topic, object, place, destination…",
+        "ar": "الأدوات كلمات صغيرة زي <span class=\"jp\">は・を・で・に</span>. بتلزق في آخر الكلمة زي التيكت، وبتقولك هي بتعمل إيه: موضوع، مفعول به، مكان، رايح فين…"
+      }
+    },
+    {
+      "emoji": "🎯",
+      "title": {
+        "en": "は sets the topic",
+        "ar": "は بتحدد الموضوع"
+      },
+      "body": {
+        "en": "<span class=\"jp\">X は</span> means \"as for X…\": it tells the listener what you are talking about. It is written は but read <b>wa</b>.",
+        "ar": "<span class=\"jp\">X は</span> معناها \"بالنسبة لـ X…\": بتقول للي بيسمعك إنت بتتكلم عن إيه. بتتكتب は بس بتتقري <b>wa</b>."
+      }
+    },
+    {
+      "emoji": "🫥",
+      "title": {
+        "en": "You can drop \"I\" and \"you\"",
+        "ar": "ممكن تشيل \"أنا\" و\"إنت\""
+      },
+      "body": {
+        "en": "If it is clear who you mean, just leave it out. <span class=\"jp\">がくせいです</span> alone means \"(I) am a student.\" Japanese people do this all the time.",
+        "ar": "لو واضح إنت قصدك على مين، شيله خالص. <span class=\"jp\">がくせいです</span> لوحدها معناها \"(أنا) طالب.\" اليابانيين بيعملوا كده على طول."
+      }
+    },
+    {
+      "emoji": "❓",
+      "title": {
+        "en": "か at the end = question",
+        "ar": "か في الآخر = سؤال"
+      },
+      "body": {
+        "en": "To ask a question, keep the same word order and add <span class=\"jp\">か</span> at the end: <span class=\"jp\">がくせいです</span> → <span class=\"jp\">がくせいですか</span>. Question words like <span class=\"jp\">なに</span> go where the answer would be.",
+        "ar": "عشان تسأل، سيب ترتيب الكلام زي ما هو وزوّد <span class=\"jp\">か</span> في الآخر: <span class=\"jp\">がくせいです</span> ← <span class=\"jp\">がくせいですか</span>. وكلمات السؤال زي <span class=\"jp\">なに</span> بتتحط مكان الإجابة."
+      }
+    },
+    {
+      "emoji": "🧭",
+      "title": {
+        "en": "The usual order",
+        "ar": "الترتيب المعتاد"
+      },
+      "body": {
+        "en": "Topic は → time → place で → object を → verb. Only the verb has a fixed seat; the rest can move a little, because the particles already show each word's job.",
+        "ar": "الموضوع は ← الوقت ← المكان で ← المفعول به を ← الفعل. الفعل بس هو اللي مكانه ثابت؛ الباقي ممكن يتحرك شوية، عشان الأدوات أصلًا موضّحة كل كلمة بتعمل إيه."
+      }
+    },
+    {
+      "emoji": "🚫",
+      "title": {
+        "en": "No \"a / the\", no plurals",
+        "ar": "مفيش \"الـ\" ولا جمع"
+      },
+      "body": {
+        "en": "<span class=\"jp\">ほん</span> can mean \"a book\", \"the book\" or \"books\". The situation tells you which. Verbs also don't change for I / you / she.",
+        "ar": "<span class=\"jp\">ほん</span> ممكن تبقى \"كتاب\" أو \"الكتاب\" أو \"كتب\". الموقف هو اللي بيوضح. وكمان الفعل مش بيتغير مع أنا ولا إنت ولا هي."
+      }
+    }
+  ],
+  "builds": [
+    {
+      "title": {
+        "en": "Grow a sentence: breakfast at home",
+        "ar": "كبّر الجملة: الفطار في البيت"
+      },
+      "explain": {
+        "en": "Start with just the verb, then keep adding pieces in front of it. The verb never moves from the end.",
+        "ar": "ابدأ بالفعل لوحده، وبعدين فضّل زوّد حتت قدامه. الفعل عمره ما بيتحرك من الآخر."
+      },
+      "frames": [
+        {
+          "parts": [
+            {
+              "t": "たべます",
+              "k": "verb"
+            }
+          ],
+          "romaji": "tabemasu",
+          "en": "(I) eat.",
+          "ar": "باكل."
+        },
+        {
+          "parts": [
+            {
+              "t": "パン",
+              "k": "noun"
+            },
+            {
+              "t": "を",
+              "k": "particle"
+            },
+            {
+              "t": "たべます",
+              "k": "verb"
+            }
+          ],
+          "romaji": "pan o tabemasu",
+          "en": "(I) eat bread.",
+          "ar": "باكل عيش."
+        },
+        {
+          "parts": [
+            {
+              "t": "うち",
+              "k": "noun"
+            },
+            {
+              "t": "で",
+              "k": "particle"
+            },
+            {
+              "t": "パン",
+              "k": "noun"
+            },
+            {
+              "t": "を",
+              "k": "particle"
+            },
+            {
+              "t": "たべます",
+              "k": "verb"
+            }
+          ],
+          "romaji": "uchi de pan o tabemasu",
+          "en": "(I) eat bread at home.",
+          "ar": "باكل عيش في البيت."
+        },
+        {
+          "parts": [
+            {
+              "t": "あさ",
+              "k": "time"
+            },
+            {
+              "t": "うち",
+              "k": "noun"
+            },
+            {
+              "t": "で",
+              "k": "particle"
+            },
+            {
+              "t": "パン",
+              "k": "noun"
+            },
+            {
+              "t": "を",
+              "k": "particle"
+            },
+            {
+              "t": "たべます",
+              "k": "verb"
+            }
+          ],
+          "romaji": "asa uchi de pan o tabemasu",
+          "en": "(I) eat bread at home in the morning.",
+          "ar": "باكل عيش في البيت الصبح."
+        },
+        {
+          "parts": [
+            {
+              "t": "わたし",
+              "k": "noun"
+            },
+            {
+              "t": "は",
+              "k": "particle"
+            },
+            {
+              "t": "あさ",
+              "k": "time"
+            },
+            {
+              "t": "うち",
+              "k": "noun"
+            },
+            {
+              "t": "で",
+              "k": "particle"
+            },
+            {
+              "t": "パン",
+              "k": "noun"
+            },
+            {
+              "t": "を",
+              "k": "particle"
+            },
+            {
+              "t": "たべます",
+              "k": "verb"
+            }
+          ],
+          "romaji": "watashi wa asa uchi de pan o tabemasu",
+          "en": "I eat bread at home in the morning.",
+          "ar": "أنا باكل عيش في البيت الصبح."
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Grow a です sentence, then ask",
+        "ar": "كبّر جملة بـ です وبعدين اسأل"
+      },
+      "explain": {
+        "en": "Nouns sit before です. Link two nouns with の, put the topic in front with は, and add か at the end to turn it into a question.",
+        "ar": "الأسماء بتيجي قبل です. اربط اسمين بـ の، وحط الموضوع في الأول بـ は، وزوّد か في الآخر عشان تبقى سؤال."
+      },
+      "frames": [
+        {
+          "parts": [
+            {
+              "t": "がくせい",
+              "k": "noun"
+            },
+            {
+              "t": "です",
+              "k": "copula"
+            }
+          ],
+          "romaji": "gakusei desu",
+          "en": "(She) is a student.",
+          "ar": "(هي) طالبة."
+        },
+        {
+          "parts": [
+            {
+              "t": "さくらだいがく",
+              "k": "noun"
+            },
+            {
+              "t": "の",
+              "k": "particle"
+            },
+            {
+              "t": "がくせい",
+              "k": "noun"
+            },
+            {
+              "t": "です",
+              "k": "copula"
+            }
+          ],
+          "romaji": "sakuradaigaku no gakusei desu",
+          "en": "(She) is a student at Sakura University.",
+          "ar": "(هي) طالبة في جامعة ساكورا."
+        },
+        {
+          "parts": [
+            {
+              "t": "ユイさん",
+              "k": "noun"
+            },
+            {
+              "t": "は",
+              "k": "particle"
+            },
+            {
+              "t": "さくらだいがく",
+              "k": "noun"
+            },
+            {
+              "t": "の",
+              "k": "particle"
+            },
+            {
+              "t": "がくせい",
+              "k": "noun"
+            },
+            {
+              "t": "です",
+              "k": "copula"
+            }
+          ],
+          "romaji": "yui san wa sakuradaigaku no gakusei desu",
+          "en": "Yui is a student at Sakura University.",
+          "ar": "يوي طالبة في جامعة ساكورا."
+        },
+        {
+          "parts": [
+            {
+              "t": "ユイさん",
+              "k": "noun"
+            },
+            {
+              "t": "は",
+              "k": "particle"
+            },
+            {
+              "t": "さくらだいがく",
+              "k": "noun"
+            },
+            {
+              "t": "の",
+              "k": "particle"
+            },
+            {
+              "t": "がくせい",
+              "k": "noun"
+            },
+            {
+              "t": "です",
+              "k": "copula"
+            },
+            {
+              "t": "か",
+              "k": "question"
+            }
+          ],
+          "romaji": "yui san wa sakuradaigaku no gakusei desu ka",
+          "en": "Is Yui a student at Sakura University?",
+          "ar": "يوي طالبة في جامعة ساكورا؟"
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Going somewhere, then saying \"not\"",
+        "ar": "رايح مكان، وبعدين النفي"
+      },
+      "explain": {
+        "en": "に marks where you go. To make the sentence negative, only the verb ending changes: ます → ません. Nothing else moves.",
+        "ar": "に بتوضح إنت رايح فين. وعشان تنفي الجملة، آخر الفعل بس هو اللي بيتغير: ます ← ません. ولا حاجة تانية بتتحرك."
+      },
+      "frames": [
+        {
+          "parts": [
+            {
+              "t": "いきます",
+              "k": "verb"
+            }
+          ],
+          "romaji": "ikimasu",
+          "en": "(He) goes.",
+          "ar": "(هو) بيروح."
+        },
+        {
+          "parts": [
+            {
+              "t": "がっこう",
+              "k": "noun"
+            },
+            {
+              "t": "に",
+              "k": "particle"
+            },
+            {
+              "t": "いきます",
+              "k": "verb"
+            }
+          ],
+          "romaji": "gakkou ni ikimasu",
+          "en": "(He) goes to school.",
+          "ar": "(هو) بيروح المدرسة."
+        },
+        {
+          "parts": [
+            {
+              "t": "あした",
+              "k": "time"
+            },
+            {
+              "t": "がっこう",
+              "k": "noun"
+            },
+            {
+              "t": "に",
+              "k": "particle"
+            },
+            {
+              "t": "いきます",
+              "k": "verb"
+            }
+          ],
+          "romaji": "ashita gakkou ni ikimasu",
+          "en": "(He) will go to school tomorrow.",
+          "ar": "(هو) هيروح المدرسة بكرة."
+        },
+        {
+          "parts": [
+            {
+              "t": "オマルさん",
+              "k": "noun"
+            },
+            {
+              "t": "は",
+              "k": "particle"
+            },
+            {
+              "t": "あした",
+              "k": "time"
+            },
+            {
+              "t": "がっこう",
+              "k": "noun"
+            },
+            {
+              "t": "に",
+              "k": "particle"
+            },
+            {
+              "t": "いきます",
+              "k": "verb"
+            }
+          ],
+          "romaji": "omaru san wa ashita gakkou ni ikimasu",
+          "en": "Omar will go to school tomorrow.",
+          "ar": "عمر هيروح المدرسة بكرة."
+        },
+        {
+          "parts": [
+            {
+              "t": "オマルさん",
+              "k": "noun"
+            },
+            {
+              "t": "は",
+              "k": "particle"
+            },
+            {
+              "t": "あした",
+              "k": "time"
+            },
+            {
+              "t": "がっこう",
+              "k": "noun"
+            },
+            {
+              "t": "に",
+              "k": "particle"
+            },
+            {
+              "t": "いきません",
+              "k": "verb"
+            }
+          ],
+          "romaji": "omaru san wa ashita gakkou ni ikimasen",
+          "en": "Omar won't go to school tomorrow.",
+          "ar": "عمر مش هيروح المدرسة بكرة."
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Questions: just swap in a question word",
+        "ar": "الأسئلة: حط كلمة السؤال مكان الإجابة"
+      },
+      "explain": {
+        "en": "Add か for a yes/no question. For \"what?\", put なに exactly where the answer would go, and keep か at the end.",
+        "ar": "زوّد か لسؤال إجابته آه أو لأ. ولـ \"إيه؟\"، حط なに بالظبط مكان الإجابة، وسيب か في الآخر."
+      },
+      "frames": [
+        {
+          "parts": [
+            {
+              "t": "ユイさん",
+              "k": "noun"
+            },
+            {
+              "t": "は",
+              "k": "particle"
+            },
+            {
+              "t": "コーヒー",
+              "k": "noun"
+            },
+            {
+              "t": "を",
+              "k": "particle"
+            },
+            {
+              "t": "のみます",
+              "k": "verb"
+            }
+          ],
+          "romaji": "yui san wa ko-hi- o nomimasu",
+          "en": "Yui drinks coffee.",
+          "ar": "يوي بتشرب قهوة."
+        },
+        {
+          "parts": [
+            {
+              "t": "ユイさん",
+              "k": "noun"
+            },
+            {
+              "t": "は",
+              "k": "particle"
+            },
+            {
+              "t": "コーヒー",
+              "k": "noun"
+            },
+            {
+              "t": "を",
+              "k": "particle"
+            },
+            {
+              "t": "のみます",
+              "k": "verb"
+            },
+            {
+              "t": "か",
+              "k": "question"
+            }
+          ],
+          "romaji": "yui san wa ko-hi- o nomimasu ka",
+          "en": "Does Yui drink coffee?",
+          "ar": "يوي بتشرب قهوة؟"
+        },
+        {
+          "parts": [
+            {
+              "t": "ユイさん",
+              "k": "noun"
+            },
+            {
+              "t": "は",
+              "k": "particle"
+            },
+            {
+              "t": "なに",
+              "k": "question"
+            },
+            {
+              "t": "を",
+              "k": "particle"
+            },
+            {
+              "t": "のみます",
+              "k": "verb"
+            },
+            {
+              "t": "か",
+              "k": "question"
+            }
+          ],
+          "romaji": "yui san wa nani o nomimasu ka",
+          "en": "What does Yui drink?",
+          "ar": "يوي بتشرب إيه؟"
+        }
+      ]
+    }
+  ],
+  "compare": [
+    {
+      "en": "I eat bread at home.",
+      "ar": "أنا باكل عيش في البيت.",
+      "parts": [
+        {
+          "t": "わたし",
+          "k": "noun"
+        },
+        {
+          "t": "は",
+          "k": "particle"
+        },
+        {
+          "t": "うち",
+          "k": "noun"
+        },
+        {
+          "t": "で",
+          "k": "particle"
+        },
+        {
+          "t": "パン",
+          "k": "noun"
+        },
+        {
+          "t": "を",
+          "k": "particle"
+        },
+        {
+          "t": "たべます",
+          "k": "verb"
+        }
+      ],
+      "romaji": "watashi wa uchi de pan o tabemasu"
+    },
+    {
+      "en": "Lina goes to the library on Saturday.",
+      "ar": "لينا بتروح المكتبة يوم السبت.",
+      "parts": [
+        {
+          "t": "リナさん",
+          "k": "noun"
+        },
+        {
+          "t": "は",
+          "k": "particle"
+        },
+        {
+          "t": "どようび",
+          "k": "time"
+        },
+        {
+          "t": "に",
+          "k": "particle"
+        },
+        {
+          "t": "としょかん",
+          "k": "noun"
+        },
+        {
+          "t": "に",
+          "k": "particle"
+        },
+        {
+          "t": "いきます",
+          "k": "verb"
+        }
+      ],
+      "romaji": "rina san wa doyoubi ni toshokan ni ikimasu"
+    },
+    {
+      "en": "Is this Omar's umbrella?",
+      "ar": "دي شمسية عمر؟",
+      "parts": [
+        {
+          "t": "これ",
+          "k": "noun"
+        },
+        {
+          "t": "は",
+          "k": "particle"
+        },
+        {
+          "t": "オマルさん",
+          "k": "noun"
+        },
+        {
+          "t": "の",
+          "k": "particle"
+        },
+        {
+          "t": "かさ",
+          "k": "noun"
+        },
+        {
+          "t": "です",
+          "k": "copula"
+        },
+        {
+          "t": "か",
+          "k": "question"
+        }
+      ],
+      "romaji": "kore wa omaru san no kasa desu ka"
+    },
+    {
+      "en": "I don't watch TV at night.",
+      "ar": "أنا مش بتفرج على التليفزيون بالليل.",
+      "parts": [
+        {
+          "t": "わたし",
+          "k": "noun"
+        },
+        {
+          "t": "は",
+          "k": "particle"
+        },
+        {
+          "t": "よる",
+          "k": "time"
+        },
+        {
+          "t": "テレビ",
+          "k": "noun"
+        },
+        {
+          "t": "を",
+          "k": "particle"
+        },
+        {
+          "t": "みません",
+          "k": "verb"
+        }
+      ],
+      "romaji": "watashi wa yoru terebi o mimasen"
+    }
+  ],
+  "practice": [
+    {
+      "type": "order",
+      "tiles": [
+        "わたしは",
+        "パンを",
+        "たべます"
+      ],
+      "en": "I eat bread.",
+      "ar": "أنا باكل عيش."
+    },
+    {
+      "type": "order",
+      "tiles": [
+        "ユイさんは",
+        "さくらだいがくの",
+        "がくせいです"
+      ],
+      "en": "Yui is a student at Sakura University.",
+      "ar": "يوي طالبة في جامعة ساكورا."
+    },
+    {
+      "type": "order",
+      "tiles": [
+        "あした",
+        "がっこうに",
+        "いきます"
+      ],
+      "en": "(I) will go to school tomorrow.",
+      "ar": "هروح المدرسة بكرة."
+    },
+    {
+      "type": "order",
+      "tiles": [
+        "うちで",
+        "テレビを",
+        "みます"
+      ],
+      "en": "(I) watch TV at home.",
+      "ar": "بتفرج على التليفزيون في البيت."
+    },
+    {
+      "type": "order",
+      "tiles": [
+        "オマルさんは",
+        "なにを",
+        "のみますか"
+      ],
+      "en": "What does Omar drink?",
+      "ar": "عمر بيشرب إيه؟"
+    },
+    {
+      "type": "order",
+      "tiles": [
+        "これは",
+        "だれの",
+        "かさですか"
+      ],
+      "en": "Whose umbrella is this?",
+      "ar": "دي شمسية مين؟"
+    },
+    {
+      "type": "order",
+      "tiles": [
+        "わたしは",
+        "としょかんで",
+        "にほんごを",
+        "べんきょうします"
+      ],
+      "en": "I study Japanese at the library.",
+      "ar": "أنا بذاكر ياباني في المكتبة."
+    },
+    {
+      "type": "order",
+      "tiles": [
+        "リナさんは",
+        "どようびに",
+        "えいがを",
+        "みます"
+      ],
+      "en": "Lina watches a movie on Saturday.",
+      "ar": "لينا بتتفرج على فيلم يوم السبت."
+    },
+    {
+      "type": "fill",
+      "jp": "パン＿＿たべます。",
+      "options": [
+        "を",
+        "で",
+        "に",
+        "か"
+      ],
+      "answer": 0,
+      "en": "(I) eat bread.",
+      "ar": "باكل عيش.",
+      "hint": {
+        "en": "Which particle marks the thing you eat?",
+        "ar": "أنهي أداة بتعلّم على الحاجة اللي بتاكلها؟"
+      }
+    },
+    {
+      "type": "fill",
+      "jp": "としょかん＿＿べんきょうします。",
+      "options": [
+        "で",
+        "を",
+        "の",
+        "か"
+      ],
+      "answer": 0,
+      "en": "(I) study at the library.",
+      "ar": "بذاكر في المكتبة.",
+      "hint": {
+        "en": "The place where an action happens takes…",
+        "ar": "المكان اللي بيحصل فيه الفعل بياخد…"
+      }
+    },
+    {
+      "type": "fill",
+      "jp": "わたし＿＿オマルです。",
+      "options": [
+        "は",
+        "を",
+        "で",
+        "に"
+      ],
+      "answer": 0,
+      "en": "I'm Omar.",
+      "ar": "أنا عمر."
+    },
+    {
+      "type": "fill",
+      "jp": "がっこう＿＿いきます。",
+      "options": [
+        "に",
+        "を",
+        "の",
+        "で"
+      ],
+      "answer": 0,
+      "en": "(I) go to school.",
+      "ar": "بروح المدرسة."
+    },
+    {
+      "type": "fill",
+      "jp": "ユイさんは がくせいです＿＿。",
+      "options": [
+        "か",
+        "を",
+        "に",
+        "で"
+      ],
+      "answer": 0,
+      "en": "Is Yui a student?",
+      "ar": "يوي طالبة؟",
+      "hint": {
+        "en": "One small sound turns it into a question.",
+        "ar": "صوت صغير واحد بيحولها لسؤال."
+      }
+    },
+    {
+      "type": "fill",
+      "jp": "コーヒーを ＿＿。",
+      "options": [
+        "のみます",
+        "コーヒー",
+        "わたし",
+        "は"
+      ],
+      "answer": 0,
+      "en": "(I) drink coffee.",
+      "ar": "بشرب قهوة.",
+      "hint": {
+        "en": "What always comes last?",
+        "ar": "إيه اللي دايمًا بيجي في الآخر؟"
+      }
+    },
+    {
+      "type": "mc",
+      "prompt": {
+        "en": "Where does the verb go in a Japanese sentence?",
+        "ar": "الفعل بيتحط فين في الجملة اليابانية؟"
+      },
+      "options": [
+        {
+          "en": "At the very end",
+          "ar": "في الآخر خالص"
+        },
+        {
+          "en": "At the beginning",
+          "ar": "في الأول"
+        },
+        {
+          "en": "Right after the subject",
+          "ar": "بعد الفاعل على طول"
+        },
+        {
+          "en": "Anywhere",
+          "ar": "في أي حتة"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mc",
+      "prompt": {
+        "en": "Which sentence is in the correct order?",
+        "ar": "أنهي جملة ترتيبها صح؟"
+      },
+      "options": [
+        "わたしは パンを たべます。",
+        "わたしは たべます パンを。",
+        "たべます わたしは パンを。",
+        "パンは わたしを たべます。"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mc",
+      "prompt": {
+        "en": "How do you turn 「がくせいです」 into a question?",
+        "ar": "إزاي تحوّل 「がくせいです」 لسؤال؟"
+      },
+      "options": [
+        "がくせいですか。",
+        "かがくせいです。",
+        "ですがくせいか。",
+        "がくせいかです。"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mc",
+      "prompt": {
+        "en": "In 「うちで テレビを みます」, what does で show?",
+        "ar": "في 「うちで テレビを みます」، で بتوضح إيه؟"
+      },
+      "options": [
+        {
+          "en": "The place where you do the action",
+          "ar": "المكان اللي بتعمل فيه الحاجة"
+        },
+        {
+          "en": "The thing you watch",
+          "ar": "الحاجة اللي بتتفرج عليها"
+        },
+        {
+          "en": "The time",
+          "ar": "الوقت"
+        },
+        {
+          "en": "That it is a question",
+          "ar": "إنها سؤال"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mc",
+      "prompt": {
+        "en": "「パンを たべます。」 has no \"I\". What does it mean?",
+        "ar": "「パンを たべます。」 مفيهاش \"أنا\". معناها إيه؟"
+      },
+      "options": [
+        {
+          "en": "(I) eat bread.",
+          "ar": "(أنا) باكل عيش."
+        },
+        {
+          "en": "Bread eats.",
+          "ar": "العيش بياكل."
+        },
+        {
+          "en": "Eat the bread!",
+          "ar": "كُل العيش!"
+        },
+        {
+          "en": "There is bread.",
+          "ar": "فيه عيش."
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mc",
+      "prompt": {
+        "en": "Which particle marks the object (the thing you eat, drink or watch)?",
+        "ar": "أنهي أداة بتعلّم على المفعول به (الحاجة اللي بتاكلها أو تشربها أو تتفرج عليها)؟"
+      },
+      "options": [
+        "を",
+        "は",
+        "で",
+        "か"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mc",
+      "prompt": {
+        "en": "What does this mean?",
+        "ar": "معناها إيه؟"
+      },
+      "jp": "ユイさんは なにを のみますか。",
+      "options": [
+        {
+          "en": "What does Yui drink?",
+          "ar": "يوي بتشرب إيه؟"
+        },
+        {
+          "en": "Yui drinks coffee.",
+          "ar": "يوي بتشرب قهوة."
+        },
+        {
+          "en": "Does Yui drink coffee?",
+          "ar": "يوي بتشرب قهوة؟"
+        },
+        {
+          "en": "Where does Yui drink?",
+          "ar": "يوي بتشرب فين؟"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mc",
+      "prompt": {
+        "en": "Japanese has no \"a / the\" and no plural -s. So 「ほん」 can mean…",
+        "ar": "اليابانية مفيهاش \"الـ\" ولا جمع. يبقى 「ほん」 ممكن تبقى…"
+      },
+      "options": [
+        {
+          "en": "a book, the book, or books",
+          "ar": "كتاب، أو الكتاب، أو كتب"
+        },
+        {
+          "en": "only one book",
+          "ar": "كتاب واحد بس"
+        },
+        {
+          "en": "only \"the book\"",
+          "ar": "\"الكتاب\" بس"
+        },
+        {
+          "en": "only books (plural)",
+          "ar": "كتب بس (جمع)"
+        }
+      ],
+      "answer": 0
+    }
+  ]
+}

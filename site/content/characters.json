@@ -1,0 +1,11 @@
+{
+  "_note": "One entry per dialogue character. Each character keeps one VOICEVOX voice everywhere; never reuse a voice (or the narrator's).",
+  "narrator": {"voice": "冥鳴ひまり", "gender": "f"},
+  "characters": {
+    "yui":    {"names": ["Yui", "ユイ"], "gender": "f", "emoji": "👧", "voice": "春日部つむぎ"},
+    "lina":   {"names": ["Lina", "リナ"], "gender": "f", "emoji": "🧕🏽", "voice": "四国めたん"},
+    "tanaka": {"names": ["Ms. Tanaka", "たなかせんせい", "田中先生"], "gender": "f", "emoji": "👩‍🏫", "voice": "九州そら"},
+    "omar":   {"names": ["Omar", "オマル"], "gender": "m", "emoji": "🧔🏽", "voice": "玄野武宏"},
+    "ken":    {"names": ["Ken", "ケン"], "gender": "m", "emoji": "👦", "voice": "白上虎太郎"}
+  }
+}

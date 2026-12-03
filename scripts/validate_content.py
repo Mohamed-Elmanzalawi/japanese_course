@@ -6,6 +6,7 @@ keys identical in en.json and ar.json.
 """
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "site"
@@ -14,6 +15,29 @@ errors = []
 
 def err(where, msg):
     errors.append(f"{where}: {msg}")
+
+
+# Arabic on this site is Egyptian (مصري). These words only appear in فصحى.
+MSA = re.compile(r"(?<![\w])(عندما|ماذا|لماذا|كيف|أين|متى|هذا|هذه|هؤلاء|ذلك|تلك|الذي|التي|الذين|سوف|ليس|ليست|لم|لن|يجب|يمكن|يمكنك|أيضًا|أيضا|فقط|الآن|غدًا|نعم|إذا|لكن|جدًا|جدا)(?![\w])")
+
+
+def egyptian(text, where):
+    m = MSA.findall(str(text))
+    if m:
+        err(where, f"فصحى word(s) {m} in Arabic, use Egyptian: {str(text)[:60]}")
+
+
+def all_arabic(obj, where):
+    """Run the Egyptian check on every "ar" value anywhere in a document."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k == "ar" and isinstance(v, str):
+                egyptian(v, where)
+            else:
+                all_arabic(v, f"{where}.{k}")
+    elif isinstance(obj, list):
+        for i, x in enumerate(obj):
+            all_arabic(x, f"{where}[{i}]")
 
 
 def bi(obj, where):
@@ -67,9 +91,15 @@ def check_item(item, where):
         bi(item["hint"], where + ".hint")
 
 
+CHAR_NAMES = {}
+
+
 def check_lesson(path, seen_ids):
     d = json.loads(path.read_text(encoding="utf-8"))
     w = path.name
+    all_arabic(d, w)
+    if d.get("culture"):
+        bi(d["culture"].get("title"), w + ".culture.title"); bi(d["culture"].get("body"), w + ".culture.body")
     for key in ("id", "num", "title", "jp", "book", "scene", "goals", "dialogue", "vocab", "grammar", "practice"):
         if key not in d:
             err(w, f"missing {key}")
@@ -80,6 +110,8 @@ def check_lesson(path, seen_ids):
         bi(ln, f"{w}.dialogue[{i}]")
         if ln.get("speaker") not in ("a", "b"):
             err(f"{w}.dialogue[{i}]", "speaker must be a|b")
+        if ln.get("name") not in CHAR_NAMES:
+            err(f"{w}.dialogue[{i}]", f"name {ln.get('name')!r} is not in content/characters.json (needed for a consistent voice)")
     for i, v in enumerate(d.get("vocab", [])):
         where = f"{w}.vocab[{i}]"
         bi(v, where)
@@ -113,7 +145,68 @@ def keys(d, p=""):
             yield p + k
 
 
+def check_examples(exs, where):
+    for j, ex in enumerate(exs):
+        bi(ex, f"{where}[{j}]")
+        if not ex.get("parts"):
+            err(f"{where}[{j}]", "missing parts")
+
+
+def check_basics():
+    b = ROOT / "content/basics"
+    st = json.loads((b / "structure.json").read_text(encoding="utf-8"))
+    all_arabic(st, "structure")
+    for k in ("title", "intro"):
+        bi(st.get(k), f"structure.{k}")
+    for i, r in enumerate(st.get("rules", [])):
+        bi(r.get("title"), f"structure.rules[{i}].title"); bi(r.get("body"), f"structure.rules[{i}].body")
+    for i, bd in enumerate(st.get("builds", [])):
+        bi(bd.get("title"), f"structure.builds[{i}].title"); bi(bd.get("explain"), f"structure.builds[{i}].explain")
+        check_examples(bd.get("frames", []), f"structure.builds[{i}].frames")
+    check_examples(st.get("compare", []), "structure.compare")
+    for i, it in enumerate(st.get("practice", [])):
+        check_item(it, f"structure.practice[{i}]")
+    pa = json.loads((b / "particles.json").read_text(encoding="utf-8"))
+    all_arabic(pa, "particles")
+    for k in ("title", "intro"):
+        bi(pa.get(k), f"particles.{k}")
+    for i, p in enumerate(pa.get("particles", [])):
+        for k in ("name", "job", "explain"):
+            bi(p.get(k), f"particles[{i}].{k}")
+        if p.get("mistake"):
+            bi(p["mistake"], f"particles[{i}].mistake")
+        check_examples(p.get("examples", []), f"particles[{i}].examples")
+    for i, pr in enumerate(pa.get("pairs", [])):
+        bi(pr.get("title"), f"pairs[{i}].title"); bi(pr.get("explain"), f"pairs[{i}].explain")
+        check_examples(pr.get("examples", []), f"pairs[{i}].examples")
+    for i, it in enumerate(pa.get("practice", [])):
+        check_item(it, f"particles.practice[{i}]")
+
+
+def load_characters():
+    c = json.loads((ROOT / "content/characters.json").read_text(encoding="utf-8"))
+    voices = [c["narrator"]["voice"]]
+    for key, ch in c["characters"].items():
+        for n in ch["names"]:
+            CHAR_NAMES[n] = key
+        voices.append(ch["voice"])
+        if ch.get("gender") not in ("f", "m"):
+            err(f"characters.{key}", "gender must be f|m")
+    if len(set(voices)) != len(voices):
+        err("characters.json", f"each character (and the narrator) needs a different voice: {voices}")
+
+
+def leaves(d, p=""):
+    for k, v in d.items():
+        if isinstance(v, dict):
+            yield from leaves(v, p + k + ".")
+        else:
+            yield p + k, v
+
+
 def main():
+    load_characters()
+    check_basics()
     idx = json.loads((ROOT / "content/lessons/index.json").read_text(encoding="utf-8"))
     seen = set()
     for l in idx["lessons"]:
@@ -124,6 +217,9 @@ def main():
         check_lesson(p, seen)
     en = json.loads((ROOT / "i18n/en.json").read_text(encoding="utf-8"))
     ar = json.loads((ROOT / "i18n/ar.json").read_text(encoding="utf-8"))
+    for k, v in leaves(ar):
+        egyptian(v, f"i18n/ar.json:{k}")
+    all_arabic(idx, "index.json")
     diff = set(keys(en)) ^ set(keys(ar))
     if diff:
         err("i18n", f"key mismatch: {sorted(diff)}")

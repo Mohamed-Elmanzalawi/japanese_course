@@ -12,6 +12,7 @@ import { renderLesson } from './views/lesson.js';
 import { renderKana } from './views/kana.js';
 import { renderReview } from './views/review.js';
 import { renderAbout } from './views/about.js';
+import { renderBasics } from './views/basics.js';
 
 function updateHeader() {
   document.querySelector('#xp b').textContent = store.get().xp;
@@ -44,6 +45,7 @@ async function main() {
   route('kana', renderKana);
   route('review', renderReview);
   route('about', renderAbout);
+  route('basics', renderBasics);
   fallback(renderHome);
 
   document.querySelectorAll('.langswitch button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));

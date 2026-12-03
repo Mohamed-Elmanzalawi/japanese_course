@@ -10,13 +10,20 @@ let voice = null;
 let warned = false;
 
 // ---------- recorded clips ----------
+// index.json: { voices: { narrator: "VOICEVOX:…", yui: "VOICEVOX:…" }, clips: { narrator: { text: file }, yui: {…} } }
 let clips = {};
-let credit = null;
+let credits = [];
 const ready = fetch('audio/index.json', { cache: 'no-cache' })
   .then(r => (r.ok ? r.json() : {}))
-  .then(d => { clips = d.clips || {}; credit = d.credit || null; })
+  .then(d => {
+    const c = d.clips || {};
+    // older single-voice format: { text: file }
+    clips = Object.values(c).some(v => typeof v === 'string') ? { narrator: c } : c;
+    credits = [...new Set(Object.values(d.voices || {}).concat(d.credit ? [d.credit] : []))];
+  })
   .catch(() => {});
-export const voiceCredit = async () => { await ready; return credit; };
+/** List of voice credits, e.g. ["VOICEVOX:冥鳴ひまり", …] */
+export const voiceCredits = async () => { await ready; return credits; };
 
 const player = new Audio();
 player.preload = 'auto';
@@ -77,7 +84,7 @@ function warn() {
  * Speak Japanese text. Resolves when finished.
  * rate: 0.55 = slow … 0.9 = normal (browser-voice scale).
  */
-export function speak(text, { rate, btn } = {}) {
+export function speak(text, { rate, btn, voice } = {}) {
   return new Promise(async resolve => {
     stopSpeech();
     const s = norm(text);
@@ -86,7 +93,8 @@ export function speak(text, { rate, btn } = {}) {
     const done = () => { if (finished) return; finished = true; btn?.classList.remove('playing'); resolve(); };
     btn?.classList.add('playing');
     await ready;
-    const file = clips[s];
+    // the character's own voice first, then the narrator's recording of the same text
+    const file = clips[voice || 'narrator']?.[s] || clips.narrator?.[s];
     if (file) {
       try {
         const url = await clipURL(file);
@@ -114,8 +122,8 @@ export function bindSpeak(root) {
   root.querySelectorAll('[data-say]').forEach(b => {
     if (b._spk) return;
     b._spk = true;
-    b.addEventListener('click', e => { e.stopPropagation(); speak(b.dataset.say, { btn: b }); });
+    b.addEventListener('click', e => { e.stopPropagation(); speak(b.dataset.say, { btn: b, voice: b.dataset.voice }); });
   });
 }
-export const speakBtn = (text, label = '🔊') =>
-  `<button class="speak" type="button" data-say="${String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}" aria-label="Play">${label}</button>`;
+export const speakBtn = (text, label = '🔊', voice = '') =>
+  `<button class="speak" type="button" data-say="${String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"${voice ? ` data-voice="${voice}"` : ''} aria-label="Play">${label}</button>`;

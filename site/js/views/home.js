@@ -12,6 +12,8 @@ export async function courseMap() {
   const node = (href, cls, orb, title, sub) =>
     `<a class="map-node ${cls}" href="${href}" style="--i:${i++}"><span class="orb">${orb}</span><span class="label"><b>${title}</b><small>${sub}</small></span></a><div class="map-link"></div>`;
   let html = node('#/kana', kanaStarted ? 'done' : (!firstOpen || firstOpen.num === 0 ? 'current' : ''), `<span class="jp" style="font-weight:800">あ</span>`, esc(t('home.kanaTitle')), esc(t('home.kanaSub')));
+  const basicsSeen = Object.keys(store.lesson('basics').tabs).length;
+  html += node('#/basics', basicsSeen >= 4 ? 'done' : '', '🧭', esc(t('basics.title')), esc(t('basics.intro')).slice(0, 70) + '…');
   for (const l of idx.lessons) {
     const cls = store.lessonDone(l.id) ? 'done' : (l === firstOpen && kanaStarted ? 'current' : '');
     const pct = store.lessonPct(l.id);

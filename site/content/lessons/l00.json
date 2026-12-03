@@ -22,7 +22,7 @@
       {"speaker": "a", "name": "Ms. Tanaka", "jp": "みなさん、おはようございます。みてください。ろく、なな、はち。", "kana": "みなさん、おはようございます。みてください。ろく、なな、はち。", "romaji": "minasan, ohayou gozaimasu. mite kudasai. roku, nana, hachi.", "en": "Good morning, everyone. Please look. Six, seven, eight.", "ar": "صباح الخير يا جماعة. بصّوا لو سمحتم. ستة، سبعة، تمانية."},
       {"speaker": "b", "name": "Omar", "jp": "すみません。わかりません。ゆっくりおねがいします。", "kana": "すみません。わかりません。ゆっくりおねがいします。", "romaji": "sumimasen. wakarimasen. yukkuri onegaishimasu.", "en": "Excuse me. I don't understand. Slowly, please.", "ar": "لو سمحتي، أنا مش فاهم. بالراحة لو سمحتي."},
       {"speaker": "a", "name": "Ms. Tanaka", "jp": "はい。ろく……なな……はち。", "kana": "はい。ろく……なな……はち。", "romaji": "hai. roku... nana... hachi.", "en": "Sure. Six... seven... eight.", "ar": "ماشي. ستة... سبعة... تمانية."},
-      {"speaker": "b", "name": "Omar", "jp": "あ、わかりました！ありがとうございます。", "kana": "あ、わかりました！ありがとうございます。", "romaji": "a, wakarimashita! arigatou gozaimasu.", "en": "Oh, I got it! Thank you very much.", "ar": "آه، فهمت! شكرًا جدًا."}
+      {"speaker": "b", "name": "Omar", "jp": "あ、わかりました！ありがとうございます。", "kana": "あ、わかりました！ありがとうございます。", "romaji": "a, wakarimashita! arigatou gozaimasu.", "en": "Oh, I got it! Thank you very much.", "ar": "آه، فهمت! شكرًا أوي."}
     ]
   },
   "vocab": [
@@ -34,7 +34,7 @@
     {"id": "l00v006", "jp": "おやすみ", "kana": "おやすみ", "romaji": "oyasumi", "en": "good night (casual)", "ar": "تصبح على خير (عادي)", "emoji": "😴", "cat": "greetings"},
     {"id": "l00v007", "jp": "おやすみなさい", "kana": "おやすみなさい", "romaji": "oyasuminasai", "en": "good night (polite)", "ar": "تصبح على خير (بأدب)", "emoji": "🛌", "cat": "greetings"},
     {"id": "l00v008", "jp": "ありがとう", "kana": "ありがとう", "romaji": "arigatou", "en": "thank you (casual)", "ar": "شكرًا (عادي)", "emoji": "🙏", "cat": "greetings"},
-    {"id": "l00v009", "jp": "ありがとうございます", "kana": "ありがとうございます", "romaji": "arigatou gozaimasu", "en": "thank you (polite)", "ar": "شكرًا جدًا (بأدب)", "emoji": "💐", "cat": "greetings"},
+    {"id": "l00v009", "jp": "ありがとうございます", "kana": "ありがとうございます", "romaji": "arigatou gozaimasu", "en": "thank you (polite)", "ar": "شكرًا أوي (بأدب)", "emoji": "💐", "cat": "greetings"},
     {"id": "l00v010", "jp": "すみません", "kana": "すみません", "romaji": "sumimasen", "en": "excuse me / I'm sorry", "ar": "لو سمحت / آسف", "emoji": "🙇", "cat": "expressions"},
     {"id": "l00v011", "jp": "はい", "kana": "はい", "romaji": "hai", "en": "yes", "ar": "أيوه", "emoji": "✅", "cat": "expressions"},
     {"id": "l00v012", "jp": "いいえ", "kana": "いいえ", "romaji": "iie", "en": "no / not at all", "ar": "لأ / ولا يهمك", "emoji": "🙅", "cat": "expressions"},
@@ -103,7 +103,7 @@
         {"en": "When in doubt, use the polite form. It's never rude.", "ar": "لو مش متأكد، استعمل الشكل المؤدب، عمره ما هيبقى قلة ذوق."}
       ],
       "examples": [
-        {"parts": [{"t": "ありがとう", "k": "other"}, {"t": "ございます", "k": "other"}], "romaji": "arigatou gozaimasu", "en": "Thank you. (to a teacher)", "ar": "شكرًا جدًا. (لمدرّس)"},
+        {"parts": [{"t": "ありがとう", "k": "other"}, {"t": "ございます", "k": "other"}], "romaji": "arigatou gozaimasu", "en": "Thank you. (to a teacher)", "ar": "شكرًا أوي. (لمدرّس)"},
         {"parts": [{"t": "ありがとう", "k": "other"}], "romaji": "arigatou", "en": "Thanks! (to a friend)", "ar": "شكرًا! (لصاحبك)"},
         {"parts": [{"t": "おかえり", "k": "other"}, {"t": "なさい", "k": "other"}], "romaji": "okaerinasai", "en": "Welcome back. (polite)", "ar": "حمد الله على السلامة. (بأدب)"},
         {"parts": [{"t": "おやすみ", "k": "other"}], "romaji": "oyasumi", "en": "Night! (to your brother)", "ar": "تصبح على خير! (لأخوك)"}
@@ -193,7 +193,7 @@
     {"type": "mc", "prompt": {"en": "You finally understand the explanation. What do you say?", "ar": "أخيرًا فهمت الشرح. تقول إيه؟"}, "options": ["わかりました", "わかりません", "ちょっとまってください", "ただいま"], "answer": 0},
     {"type": "fill", "jp": "おはよう＿＿。", "options": ["なさい", "ございます", "ください", "でした"], "answer": 1, "en": "Good morning. (polite)", "ar": "صباح الخير. (بأدب)"},
     {"type": "fill", "jp": "おやすみ＿＿。", "options": ["ございます", "ください", "なさい", "でした"], "answer": 2, "en": "Good night. (polite)", "ar": "تصبح على خير. (بأدب)"},
-    {"type": "fill", "jp": "ありがとう＿＿。", "options": ["ございます", "なさい", "ください", "します"], "answer": 0, "en": "Thank you very much.", "ar": "شكرًا جدًا."},
+    {"type": "fill", "jp": "ありがとう＿＿。", "options": ["ございます", "なさい", "ください", "します"], "answer": 0, "en": "Thank you very much.", "ar": "شكرًا أوي."},
     {"type": "fill", "jp": "ちょっとまって＿＿。", "options": ["ございます", "なさい", "でした", "ください"], "answer": 3, "en": "Please wait a moment.", "ar": "استنى شوية لو سمحت."},
     {"type": "fill", "jp": "もういちど＿＿します。", "options": ["ありがとう", "おねがい", "すみません", "いただき"], "answer": 1, "en": "Once more, please.", "ar": "تاني لو سمحت."},
     {"type": "fill", "jp": "ごちそうさま＿＿。", "options": ["でした", "ください", "なさい", "ございます"], "answer": 0, "en": "Thank you for the meal.", "ar": "شكرًا على الأكل."},

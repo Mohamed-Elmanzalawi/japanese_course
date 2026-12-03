@@ -41,6 +41,13 @@ Any human-language string is an object: `{"en": "...", "ar": "..."}`. Japanese s
 ```
 `speaker` is `"a"` or `"b"`. Use original characters: **Yui** (Japanese student, speaker a), **Omar** (international student from Egypt, speaker b), **Ken** (Japanese), **Ms. Tanaka / たなかせんせい** (teacher), **Lina** (from Jordan).
 
+### Characters and voices (`site/content/characters.json`)
+Every `name` used in a dialogue must be listed in `characters.json` (the validator checks this). Each character has an avatar emoji, a gender (`f`/`m`) and its **own** VOICEVOX voice, so a character sounds the same in every line of every lesson:
+```json
+"yui": {"names": ["Yui", "ユイ"], "gender": "f", "emoji": "👧", "voice": "春日部つむぎ"}
+```
+To add a character, give them a voice that **no other character (and not the narrator) uses**, matching their gender. Everything that isn't a dialogue line (vocab, examples, exercises, Basics) is read by the `narrator` voice. If you change a voice, its lines are re-recorded on the next deploy, and the About page credits every voice used.
+
 ### Vocab
 ```json
 {"id": "l01v001", "jp": "学生", "kana": "がくせい", "romaji": "gakusei",
@@ -82,3 +89,39 @@ Part kinds `k`: `noun | particle | verb | copula | adj | question | time | numbe
 | `listen` | `say` (Japanese spoken by TTS), `options` (Japanese strings or {en,ar}), `answer` (index) |
 
 Aim for a mix of roughly 12 mc, 10 fill, 8 order, 6 type, 6 listen. Keep sentences short and only use vocabulary from this lesson or earlier lessons.
+
+---
+
+# Basics content (`site/content/basics/`)
+
+Same rules: original writing, `{"en","ar"}` objects (Egyptian Arabic), Japanese as plain strings, `parts` use the same kinds as grammar examples, and practice items use the same PracticeItem types. Use only vocabulary from Lessons 0–3 (plus very common words).
+
+## `structure.json`: how a Japanese sentence is built
+```json
+{
+  "title": {"en","ar"}, "intro": {"en","ar"},
+  "rules": [ {"emoji": "🏁", "title": {"en","ar"}, "body": {"en","ar"}} ],          // 5–7 key rules
+  "builds": [                                                                        // 3–4 animated "growing sentence" demos
+    {"title": {"en","ar"}, "explain": {"en","ar"},
+     "frames": [ {"parts": [{"t": "たべます", "k": "verb"}], "romaji": "tabemasu", "en": "(I) eat.", "ar": "باكل."} ]}  // 3–5 frames, each adds a piece
+  ],
+  "compare": [ {"en": "I eat bread at home.", "ar": "...", "parts": [...], "romaji": "..."} ],  // English order vs Japanese order, 3–4
+  "practice": [ PracticeItem ]                                                       // 15–20, mostly order + fill + mc
+}
+```
+
+## `particles.json`: every particle on one page
+```json
+{
+  "title": {"en","ar"}, "intro": {"en","ar"},
+  "particles": [
+    {"p": "は", "read": "wa", "emoji": "🏷️", "lesson": "l01",          // lesson id that introduces it, or null if later in Genki
+     "name": {"en": "topic marker", "ar": "..."}, "job": {"en": "short one-line job", "ar": "..."},
+     "explain": {"en","ar"}, "mistake": {"en","ar"},                     // mistake optional: a common learner error
+     "examples": [ {"parts": [...], "romaji": "...", "en": "...", "ar": "..."} ]}   // 2–3 examples
+  ],
+  "pairs": [ {"a": "に", "b": "で", "title": {"en","ar"}, "explain": {"en","ar"}, "examples": [ ...2 examples... ]} ],
+  "practice": [ PracticeItem ]                                           // 20+, mostly fill with particle options
+}
+```
+Particles: は, が, を, に, へ, で, の, も, か, と, ね, よ. Pairs: は vs が, に vs で, に vs へ, の (possession) vs no particle.

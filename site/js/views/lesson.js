@@ -51,8 +51,9 @@ export async function renderLesson(app, route) {
 }
 
 // ---------------- Intro ----------------
-function intro({ data, body, complete, nextBtn }) {
+async function intro({ data, body, complete, nextBtn }) {
   const d = data.dialogue;
+  const who = await loadCharacters();
   body.innerHTML = `
     <div class="grid grid-2" style="align-items:start">
       ${scene(data.scene)}
@@ -67,11 +68,11 @@ function intro({ data, body, complete, nextBtn }) {
         <button class="btn small" data-playall>▶ ${esc(t('lesson.playAll'))}</button></div>
       <div class="dialogue" style="margin-top:1rem">
         ${d.lines.map((ln, i) => `<div class="bubble-row ${ln.speaker}" style="--i:${i}" data-line="${i}">
-          <div class="avatar">${avatar(ln.name)}</div>
+          <div class="avatar">${who(ln.name).emoji}</div>
           <div class="bubble"><div class="who">${esc(ln.name)}</div>
             <div class="row" style="gap:.5rem;flex-wrap:nowrap"><div style="flex:1"><div class="line-jp" lang="ja">${esc(ln.jp)}</div>
             ${ln.kana && ln.kana !== ln.jp ? `<div class="line-kana" lang="ja">${esc(ln.kana)}</div>` : ''}
-            <div class="romaji">${esc(ln.romaji)}</div></div>${speakBtn(ln.kana || ln.jp)}</div>
+            <div class="romaji">${esc(ln.romaji)}</div></div>${speakBtn(ln.kana || ln.jp, '🔊', who(ln.name).key)}</div>
             <div class="line-tr">${esc(L(ln))}</div></div></div>`).join('')}
       </div>
     </div>
@@ -87,7 +88,7 @@ function intro({ data, body, complete, nextBtn }) {
     for (let i = 0; i < d.lines.length && !stop; i++) {
       rows[i].scrollIntoView({ block: 'center', behavior: 'smooth' });
       rows[i].querySelector('.bubble').style.boxShadow = '0 0 0 3px var(--yellow)';
-      await speak(d.lines[i].kana || d.lines[i].jp, { btn: rows[i].querySelector('.speak') });
+      await speak(d.lines[i].kana || d.lines[i].jp, { btn: rows[i].querySelector('.speak'), voice: who(d.lines[i].name).key });
       rows[i].querySelector('.bubble').style.boxShadow = '';
     }
     complete('intro', e.target);
@@ -96,10 +97,12 @@ function intro({ data, body, complete, nextBtn }) {
   return () => { stop = true; };
 }
 
-const AVATARS = { yui: '👧', omar: '🧔🏽', lina: '🧕🏽', ken: '👦', tanaka: '👩‍🏫', 'たなか': '👩‍🏫' };
-function avatar(name = '') {
-  const k = Object.keys(AVATARS).find(a => name.toLowerCase().includes(a));
-  return k ? AVATARS[k] : '🙂';
+/** Dialogue characters (content/characters.json): one avatar and one voice each. */
+async function loadCharacters() {
+  const c = await getJSON('content/characters.json');
+  const byName = {};
+  for (const [key, ch] of Object.entries(c.characters)) for (const n of ch.names) byName[n] = { key, ...ch };
+  return name => byName[name] || { key: 'narrator', emoji: '🙂' };
 }
 
 // ---------------- Vocabulary ----------------
@@ -169,7 +172,9 @@ function vocab({ data, id, body, complete, nextBtn }) {
 function grammar({ data, body, complete, nextBtn }) {
   const kinds = ['noun', 'particle', 'verb', 'copula', 'adj', 'question', 'time', 'number'];
   const checked = new Set();
-  body.innerHTML = `<div class="legend">${kinds.map(k => `<span style="background:var(--k-${k})">${esc(t('kinds.' + k))}</span>`).join('')}</div>
+  body.innerHTML = `<div class="row small" style="margin-bottom:.8rem;gap:.4rem"><span class="muted">${esc(t('basics.seeAlso'))}</span>
+      ${[['structure', '🧱'], ['particles', '🔗'], ['numbers', '🔢'], ['time', '🕒']].map(([k, i]) => `<a class="chip" href="#/basics/${k}" style="text-decoration:none">${i} ${esc(t('basics.' + k))}</a>`).join('')}</div>
+    <div class="legend">${kinds.map(k => `<span style="background:var(--k-${k})">${esc(t('kinds.' + k))}</span>`).join('')}</div>
     ${data.grammar.map((g, gi) => `<article class="card gcard" style="animation-delay:${gi * 120}ms" data-g="${gi}">
       <h3><span class="gnum">${gi + 1}</span>${esc(L(g.title))}<span class="spacer"></span>${g.book ? `<span class="badge book">📖 ${esc(g.book)}</span>` : ''}</h3>
       ${g.pattern ? `<div class="pattern" lang="ja">${esc(g.pattern)}</div>` : ''}

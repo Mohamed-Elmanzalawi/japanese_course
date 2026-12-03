@@ -2,10 +2,11 @@ import { t } from '../i18n.js';
 import { esc } from '../util.js';
 import { GENKI_URL, showBookReminder } from '../components/book-reminder.js';
 import { BOOK_SVG } from '../components/scenes.js';
-import { voiceCredit } from '../tts.js';
+import { voiceCredits } from '../tts.js';
 
 export async function renderAbout(app) {
-  const credit = await voiceCredit();
+  const credits = await voiceCredits();
+  const credit = credits.join('، ');
   app.innerHTML = `<div class="card" style="max-width:760px;margin:0 auto">
     ${BOOK_SVG}
     <h1 class="center">${esc(t('about.title'))}</h1>

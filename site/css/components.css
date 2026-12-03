@@ -255,3 +255,22 @@ html[dir="rtl"] #toasts { transform: translateX(50%); }
 .empty-state .big { font-size: 4rem; display: block; animation: bob 3s ease-in-out infinite; }
 .culture { background: linear-gradient(135deg, #fff, #f3fff9); }
 .culture .ce { font-size: 2.6rem; float: inline-end; animation: bob 3s ease-in-out infinite; }
+
+/* ---------- basics ---------- */
+.particle-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: .7rem; margin: 1rem 0; }
+.particle-tile { border: 2px solid transparent; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); padding: .8rem .5rem; display: flex; flex-direction: column; align-items: center; gap: .1rem; transition: transform .25s var(--bounce), border-color .2s; }
+.particle-tile:hover { transform: translateY(-4px); }
+.particle-tile.on { border-color: var(--red); background: #fff6f6; }
+.particle-tile .pe { font-size: 1.6rem; }
+.particle-tile .pp { font-family: var(--font-jp); font-size: 2.2rem; font-weight: 800; color: var(--red); line-height: 1.1; }
+.particle-tile .pr { font-size: .75rem; color: var(--muted); font-weight: 800; }
+.particle-tile b { font-size: .8rem; text-align: center; }
+.numgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: .5rem; direction: ltr; }
+.numgrid.week, .numgrid.cal { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.numcell { aspect-ratio: auto; min-height: 76px; padding: .4rem .2rem; gap: .1rem; }
+.numcell.special { box-shadow: 0 0 0 3px var(--yellow), 0 3px 0 var(--line); }
+.numcell.special::after { content: "⭐"; position: absolute; top: 2px; inset-inline-end: 4px; font-size: .7rem; }
+.numcell .jp { color: var(--ink2); font-weight: 700; }
+.numtool input[type="number"] { font-size: 1.6rem; font-weight: 800; }
+select { font: inherit; font-weight: 800; padding: .4rem .6rem; border-radius: 10px; border: 2px solid var(--line); background: #fff; }
+@media (max-width: 560px) { .numgrid.cal .jp { font-size: .55rem !important; } .numgrid.week .k { font-size: .9rem !important; } }

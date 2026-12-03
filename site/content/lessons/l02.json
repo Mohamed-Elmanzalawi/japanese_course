@@ -24,7 +24,7 @@
       {"speaker": "a", "name": "Ken", "jp": "ありがとうございます。にせんごひゃくえんです。", "kana": "ありがとうございます。にせんごひゃくえんです。", "romaji": "arigatou gozaimasu. nisen gohyaku en desu.", "en": "Thank you. That's 2,500 yen.", "ar": "شكرًا. الحساب ألفين وخمسمية ين."},
       {"speaker": "b", "name": "Omar", "jp": "はい。あのう、郵便局はどこですか。", "kana": "はい。あのう、ゆうびんきょくはどこですか。", "romaji": "hai. anou, yuubinkyoku wa doko desu ka.", "en": "Here you go. Um, where is the post office?", "ar": "اتفضل. آه، هو مكتب البريد فين؟"},
       {"speaker": "a", "name": "Ken", "jp": "郵便局ですか。あそこですよ。", "kana": "ゆうびんきょくですか。あそこですよ。", "romaji": "yuubinkyoku desu ka. asoko desu yo.", "en": "The post office? It's over there.", "ar": "مكتب البريد؟ هو هناك أهو."},
-      {"speaker": "b", "name": "Omar", "jp": "どうもありがとうございます。", "kana": "どうもありがとうございます。", "romaji": "doumo arigatou gozaimasu.", "en": "Thank you very much.", "ar": "شكرًا جدًا."}
+      {"speaker": "b", "name": "Omar", "jp": "どうもありがとうございます。", "kana": "どうもありがとうございます。", "romaji": "doumo arigatou gozaimasu.", "en": "Thank you very much.", "ar": "شكرًا أوي."}
     ]
   },
   "vocab": [
@@ -125,7 +125,7 @@
         "ar": "نفس التلات مناطق بتنفع مع الأماكن: <b>ここ</b> (هنا، جنبي)، و<b>そこ</b> (هناك، جنبك)، و<b>あそこ</b> (هناك بعيد). واسأل \"فين؟\" بـ <b>どこ</b>: <span class=\"jp\">トイレ は どこ ですか</span>، أهم جملة في أي سفرية!"
       },
       "tips": [
-        {"en": "Pattern: こ = near me, そ = near you, あ = far, ど = question. You'll see it again and again!", "ar": "النمط: こ = جنبي، そ = جنبك، あ = بعيد، ど = سؤال. هتشوفه كتير جدًا!"}
+        {"en": "Pattern: こ = near me, そ = near you, あ = far, ど = question. You'll see it again and again!", "ar": "النمط: こ = جنبي، そ = جنبك، あ = بعيد، ど = سؤال. هتشوفه كتير أوي!"}
       ],
       "examples": [
         {"parts": [{"t": "トイレ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "どこ", "k": "question"}, {"t": "です", "k": "copula"}, {"t": "か", "k": "particle"}], "romaji": "toire wa doko desu ka", "en": "Where is the restroom?", "ar": "الحمّام فين؟"},

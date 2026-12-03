@@ -87,7 +87,7 @@ export function memoryGame(root, { pairs, onEnd, jpBoth = false }) {
 }
 
 // ---------------- Timed question loop (shared by speed / clock / price / verbs) ----------------
-function timedLoop(root, { seconds = 60, makeItem, title, onEnd, again }) {
+export function timedLoop(root, { seconds = 60, makeItem, title, onEnd, again }) {
   document.body.dataset.busy = '1';
   let score = 0, left = seconds, alive = true;
   root.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:.8rem">
@@ -120,7 +120,7 @@ function timedLoop(root, { seconds = 60, makeItem, title, onEnd, again }) {
 }
 
 // ---------------- Speed round ----------------
-function speedRound(root, { vocab, onEnd }) {
+export function speedRound(root, { vocab, onEnd }) {
   const prompt = { en: t('quiz.meaningOf'), ar: t('quiz.meaningOf') };
   return timedLoop(root, {
     title: t('games.speed'), onEnd, again: () => speedRound(root, { vocab, onEnd }),
@@ -133,7 +133,7 @@ function speedRound(root, { vocab, onEnd }) {
 }
 
 // ---------------- Clock game (Lesson 1) ----------------
-function clockSVG(h, m) {
+export function clockSVG(h, m) {
   const ha = (h % 12) * 30 + m / 2, ma = m * 6;
   return `<svg class="clock" viewBox="0 0 200 200" aria-label="${timeDigits(h, m)}">
     <circle cx="100" cy="100" r="92" fill="#fff" stroke="#1f2a44" stroke-width="6"/>
@@ -142,7 +142,7 @@ function clockSVG(h, m) {
     <line class="hand" x1="100" y1="100" x2="100" y2="28" stroke="#e8505b" stroke-width="5" stroke-linecap="round" style="transform:rotate(${ma}deg)"/>
     <circle cx="100" cy="100" r="7" fill="#e8505b"/></svg>`;
 }
-function clockGame(root, { onEnd }) {
+export function clockGame(root, { onEnd } = {}) {
   const prompt = { en: t('games.clockQ'), ar: t('games.clockQ') };
   return timedLoop(root, {
     title: t('games.clock'), onEnd, again: () => clockGame(root, { onEnd }),
