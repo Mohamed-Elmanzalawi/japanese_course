@@ -220,6 +220,67 @@ def leaves(d, p=""):
             yield p + k, v
 
 
+KANJI_CH = re.compile(r"[\u3400-\u9FFF々]")
+
+
+def check_readings():
+    """Every kanji shown in Japanese text must get a reading on top (util.ruby() in the site)."""
+    t = "〜～"
+    read = {}
+    idx = json.loads((ROOT / "content/lessons/index.json").read_text(encoding="utf-8"))
+    lessons = {l["id"]: json.loads((ROOT / "content/lessons" / f"{l['id']}.json").read_text(encoding="utf-8")) for l in idx["lessons"]}
+    for d in lessons.values():
+        for v in d.get("vocab", []):
+            if KANJI_CH.search(v["jp"]):
+                read.setdefault(v["jp"].strip(t), v["kana"])
+                if v.get("masu"):  # same rule as site/js/components/readings.js: 読む/よむ + よみます → 読み = よみ
+                    n = 0
+                    while n < len(v["kana"]) - 1 and v["jp"][-1 - n] == v["kana"][-1 - n]:
+                        n += 1
+                    stem_k, stem_r, masu_stem = v["jp"][:len(v["jp"]) - n], v["kana"][:len(v["kana"]) - n], v["masu"][:-2]
+                    if masu_stem.startswith(stem_r):
+                        read.setdefault(stem_k + masu_stem[len(stem_r):], masu_stem)
+    for k, e in json.loads((ROOT / "content/glossary.json").read_text(encoding="utf-8")).items():
+        if not k.startswith("_") and KANJI_CH.search(k) and isinstance(e, dict) and e.get("kana") and e.get("ruby") is not False:
+            read.setdefault(k.strip(t), e["kana"])
+    maxw = max(map(len, read))
+
+    def uncovered(text):
+        i, out = 0, []
+        while i < len(text):
+            for n in range(min(maxw, len(text) - i), 0, -1):
+                if text[i:i + n] in read:
+                    i += n
+                    break
+            else:
+                if KANJI_CH.match(text[i]):
+                    out.append(text[i])
+                i += 1
+        return out
+
+    def jp_strings(v, where):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                if k in ("en", "ar", "romaji", "title", "explain", "tips", "body", "goals", "hint", "prompt", "name", "job",
+                         "mistake", "intro", "culture", "book", "vocab", "kana"):
+                    continue
+                yield from jp_strings(x, f"{where}.{k}")
+        elif isinstance(v, list):
+            for i, x in enumerate(v):
+                yield from jp_strings(x, f"{where}[{i}]")
+        elif isinstance(v, str) and KANJI_CH.search(v):
+            yield where, v
+
+    files = dict(lessons)
+    for f in ("structure", "particles"):
+        files[f] = json.loads((ROOT / f"content/basics/{f}.json").read_text(encoding="utf-8"))
+    for name, d in files.items():
+        for where, text in jp_strings(d, name):
+            miss = uncovered(text)
+            if miss:
+                err(where, f"kanji {''.join(miss)!r} in {text!r} has no reading: add the word to a lesson's vocab or to content/glossary.json (with kana)")
+
+
 def check_glossary(show=False):
     where = "content/glossary.json"
     gloss = json.loads((ROOT / where).read_text(encoding="utf-8"))
@@ -232,6 +293,8 @@ def check_glossary(show=False):
         egyptian(e["ar"], f"{where}:{k}")
         if re.search(r"[\u3400-\u9FFF々]", k) and not e.get("kana"):
             err(f"{where}:{k}", "has kanji: add its reading as kana")
+        if "ruby" in e and e["ruby"] is not False:
+            err(f"{where}:{k}", '"ruby" can only be false (no reading shown above the kanji)')
         if "alone" in e and e["alone"] is not True:
             err(f"{where}:{k}", '"alone" must be true')
         if "say" in e and not (e["say"] is False or isinstance(e["say"], str)):
@@ -267,6 +330,7 @@ def main():
         err("i18n", f"key mismatch: {sorted(diff)}")
     json.loads((ROOT / "content/kana.json").read_text(encoding="utf-8"))
     check_glossary(show="--gloss" in sys.argv)
+    check_readings()
     if errors:
         print("\n".join(errors))
         print(f"\n✗ {len(errors)} problem(s)")

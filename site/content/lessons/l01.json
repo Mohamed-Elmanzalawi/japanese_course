@@ -81,8 +81,8 @@
       "pattern": "X は Y です",
       "book": "Lesson 1 · Grammar 1",
       "explain": {
-        "en": "<b>は</b> marks the <b>topic</b>: what you are talking about. <b>です</b> at the end means “is / am / are” and keeps the sentence polite. Note: the particle は is written with <span class=\"jp\">は</span> but pronounced <b>“wa”</b>.",
-        "ar": "الأداة <b>は</b> بتحدد <b>الموضوع</b>، يعني الحاجة اللي بنتكلم عنها. و<b>です</b> في آخر الجملة معناها «يبقى» وبتخلي الكلام مؤدب. خد بالك: الأداة بتتكتب <span class=\"jp\">は</span> بس بتتنطق <b>«وا»</b>."
+        "en": "A <b>particle</b> is a tiny word that comes right after another word and shows its job in the sentence. <b>は</b> marks the <b>topic</b>: what you are talking about. <b>です</b> at the end means “is / am / are” and keeps the sentence polite. Note: the particle は is written with <span class=\"jp\">は</span> but pronounced <b>“wa”</b>.",
+        "ar": "<b>الأداة</b> كلمة صغيرة بتيجي بعد كلمة تانية على طول وبتوضّح شغلتها في الجملة. الأداة <b>は</b> بتحدد <b>الموضوع</b>، يعني الحاجة اللي بنتكلم عنها. و<b>です</b> في آخر الجملة معناها «يبقى» وبتخلي الكلام مؤدب. خد بالك: الأداة بتتكتب <span class=\"jp\">は</span> بس بتتنطق <b>«وا»</b>."
       },
       "tips": [
         {"en": "Japanese often drops “I” when it's obvious: just say <span class=\"jp\">がくせいです</span>.", "ar": "في الياباني كتير بيشيلوا «أنا» لو مفهومة: قول بس <span class=\"jp\">がくせいです</span>."},
@@ -122,8 +122,8 @@
       "pattern": "A の B",
       "book": "Lesson 1 · Grammar 3",
       "explain": {
-        "en": "<b>の</b> connects two nouns. The first noun describes the second: it can show ownership (<span class=\"jp\">わたしの なまえ</span>, my name), membership (<span class=\"jp\">さくらだいがくの がくせい</span>, a Sakura University student) or a subject (<span class=\"jp\">にほんごの せんせい</span>, a Japanese teacher).",
-        "ar": "الأداة <b>の</b> بتربط بين اسمين، والاسم الأول بيوصف التاني: ممكن تبقى ملكية (<span class=\"jp\">わたしの なまえ</span> = اسمي)، أو انتماء (<span class=\"jp\">さくらだいがくの がくせい</span> = طالب في جامعة ساكورا)، أو مادة (<span class=\"jp\">にほんごの せんせい</span> = مدرّس ياباني)."
+        "en": "<b>の</b> connects two nouns. The first noun describes the second: it can show ownership (<span class=\"jp\">わたしの なまえ</span>, my name), membership (<span class=\"jp\">さくらだいがくの がくせい</span>, a Sakura University student) or a subject (<span class=\"jp\">にほんごの せんせい</span>, a Japanese teacher). (A <b>noun</b> is a word for a person, thing or place: がくせい, だいがく, なまえ.)",
+        "ar": "الأداة <b>の</b> بتربط بين اسمين، والاسم الأول بيوصف التاني: ممكن تبقى ملكية (<span class=\"jp\">わたしの なまえ</span> = اسمي)، أو انتماء (<span class=\"jp\">さくらだいがくの がくせい</span> = طالب في جامعة ساكورا)، أو مادة (<span class=\"jp\">にほんごの せんせい</span> = مدرّس ياباني). (<b>الاسم</b> هو كلمة لشخص أو حاجة أو مكان: がくせい، だいがく، なまえ.)"
       },
       "tips": [
         {"en": "The order is the reverse of English “of”: <span class=\"jp\">A の B</span> = “B of A”, so <span class=\"jp\">ユイさんの でんわ</span> = “the phone of Yui” (Yui's phone).", "ar": "الترتيب بالعكس عن العربي: <span class=\"jp\">A の B</span> = «B بتاع A». مثلًا: <span class=\"jp\">ユイさんの でんわ</span> = تليفون يوي."}
@@ -142,8 +142,8 @@
       "pattern": "(ごぜん/ごご) 〇じ(はん)です",
       "book": "Lesson 1 · Time",
       "explain": {
-        "en": "Add <b>じ</b> to a number for “o'clock” and <b>はん</b> for “half past”. Put <b>ごぜん</b> (a.m.) or <b>ごご</b> (p.m.) in front. Watch the three special ones: 4 o'clock is <b>よじ</b>, 7 o'clock is <b>しちじ</b>, 9 o'clock is <b>くじ</b>. Ask with <span class=\"jp\">いま なんじですか</span>.",
-        "ar": "زوّد <b>じ</b> بعد الرقم يبقى معناها «الساعة …»، وزوّد <b>はん</b> يبقى «… ونص». وحط <b>ごぜん</b> (الصبح) أو <b>ごご</b> (بعد الضهر/بالليل) قبلها. خد بالك من الساعات الخاصة: أربعة <b>よじ</b>، وسبعة <b>しちじ</b>، وتسعة <b>くじ</b>. واسأل بـ<span class=\"jp\">いま なんじですか</span>."
+        "en": "Add <b>じ</b> to a number for “o'clock” and <b>はん</b> for “half past”. Put <b>ごぜん</b> (a.m.) or <b>ごご</b> (p.m.) in front. Watch the three special ones: 4 o'clock is <b>よじ</b>, 7 o'clock is <b>しちじ</b>, 9 o'clock is <b>くじ</b>. Ask with <span class=\"jp\">いま なんじですか</span>. In the pattern, 〇 stands for a number.",
+        "ar": "زوّد <b>じ</b> بعد الرقم يبقى معناها «الساعة …»، وزوّد <b>はん</b> يبقى «… ونص». وحط <b>ごぜん</b> (الصبح) أو <b>ごご</b> (بعد الضهر/بالليل) قبلها. خد بالك من الساعات الخاصة: أربعة <b>よじ</b>، وسبعة <b>しちじ</b>، وتسعة <b>くじ</b>. واسأل بـ<span class=\"jp\">いま なんじですか</span>. في القالب، 〇 معناها رقم."
       },
       "tips": [
         {"en": "Minutes use ふん or ぷん: ごふん (5 min), じゅっぷん (10 min), にじゅっぷん (20 min). The full list and a clock you can play with are in <b>Basics → Time & dates</b>.", "ar": "الدقايق بتبقى ふん أو ぷん: ごふん (٥ دقايق)، じゅっぷん (١٠ دقايق)، にじゅっぷん (٢٠ دقيقة). القايمة كلها وساعة تلعب بيها موجودين في <b>الأساسيات ← الوقت والتواريخ</b>."},

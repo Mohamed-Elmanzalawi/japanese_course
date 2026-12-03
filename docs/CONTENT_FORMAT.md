@@ -147,5 +147,6 @@ The meaning is looked up in this order:
 - `romaji`, `en`, `ar` are required (Egyptian Arabic, as everywhere). `kana` is required when the word has kanji.
 - `say`: `false` for marks and fragments that can't be read aloud; or the kana to read, if different from the word.
 - `alone: true`: use this meaning only when the word stands alone, not as a piece of a longer word (さん alone is "Mr./Ms.", inside さんじゅう it is "three").
+- `ruby: false`: don't use this entry's kana as furigana. Use it for a kanji whose reading changes with the word (日 is にち in 15日 but よっか in 14日).
 
 `python3 scripts/validate_content.py` fails if any Japanese in the text has no meaning; add `--gloss` to print how every word is looked up, and check that the splits make sense. New entries are recorded by the narrator voice on the next deploy. The site's copy of this lookup is `site/js/components/gloss.js`, and the build scripts use `scripts/glossary_lib.py`: change both together.

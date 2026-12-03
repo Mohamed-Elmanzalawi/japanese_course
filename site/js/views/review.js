@@ -1,6 +1,6 @@
 // Spaced-repetition review across all lessons' vocabulary.
 import { t } from '../i18n.js';
-import { esc, L, jp, getJSON, shuffle } from '../util.js';
+import { esc, L, jp, ruby, getJSON, shuffle } from '../util.js';
 import * as store from '../store.js';
 import { speak, speakBtn, bindSpeak } from '../tts.js';
 import { confetti, xpFloat } from '../components/ui.js';
@@ -44,7 +44,7 @@ function session(app, words) {
     app.innerHTML = `<div class="qwrap"><div class="qtop"><div class="qprogress"><i style="width:${(i / words.length) * 100}%"></i></div><b>${i + 1}/${words.length}</b></div>
       <div class="card qcard center">
         <div class="flash-emoji">${v.emoji || ''}</div>
-        <div class="flash-word" lang="ja">${esc(v.jp)}</div>
+        <div class="flash-word" lang="ja">${ruby(v.jp)}</div>
         ${speakBtn(v.kana)}
         <div data-ans class="hidden" style="margin-top:1rem">
           ${v.jp !== v.kana ? `<div>${jp(v.kana)}</div>` : ''}<div class="romaji">${esc(v.romaji)}</div>

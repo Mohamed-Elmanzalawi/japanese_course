@@ -1,6 +1,6 @@
 // Generic exercise runner used by Practice, Quiz, Review and Kana drills.
 // Item types: mc | fill | order | type | listen  (see docs/CONTENT_FORMAT.md)
-import { esc, L, jp, optLabel, shuffle } from '../util.js';
+import { esc, L, jp, ruby, optLabel, shuffle } from '../util.js';
 import { t } from '../i18n.js';
 import { speak, speakBtn, bindSpeak } from '../tts.js';
 import { toHiragana, toHiraganaFinal, normalizeKana } from '../kana-convert.js';
@@ -192,12 +192,12 @@ export function renderItem(card, item, done) {
       const chosen = [];
       tiles.forEach(({ t: txt }, idx) => {
         const b = document.createElement('button');
-        b.className = 'tile'; b.textContent = txt; b.style.animationDelay = `${idx * 50}ms`;
+        b.className = 'tile'; b.innerHTML = ruby(txt); b.dataset.t = txt; b.style.animationDelay = `${idx * 50}ms`;
         b.onclick = () => {
           if (b.classList.contains('used')) return;
           b.classList.add('used');
           const c = document.createElement('button');
-          c.className = 'tile'; c.textContent = txt;
+          c.className = 'tile'; c.innerHTML = ruby(txt); c.dataset.t = txt;
           c.onclick = () => { if (check.dataset.locked) return; c.remove(); b.classList.remove('used'); chosen.splice(chosen.indexOf(txt), 1); check.disabled = chosen.length !== item.tiles.length; };
           line.append(c); chosen.push(txt);
           check.disabled = chosen.length !== item.tiles.length;
@@ -209,7 +209,7 @@ export function renderItem(card, item, done) {
         line.innerHTML = ''; chosen.length = 0; pool.querySelectorAll('.tile').forEach(x => x.classList.remove('used')); check.disabled = true;
       };
       check.onclick = () => {
-        const order = [...line.children].map(c => c.textContent);
+        const order = [...line.children].map(c => c.dataset.t);
         const got = order.join('');
         // "free" items: the verb (last tile) stays last; the pieces before it may come in any order
         const sorted = a => [...a].sort().join('|');

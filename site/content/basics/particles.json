@@ -277,7 +277,7 @@
     {"lesson": "l03", "type": "fill", "jp": "いいです＿＿。", "options": ["ね", "を", "に", "で"], "answer": 0, "en": "That's nice, isn't it?", "ar": "حلو، صح؟"},
     {"lesson": "l02", "type": "fill", "jp": "トイレは あそこです＿＿。", "options": ["よ", "を", "に", "の"], "answer": 0, "en": "The toilet is over there (just so you know).", "ar": "الحمام هناك أهو."},
     {"lesson": "l01", "type": "fill", "jp": "にほんご＿＿せんせい", "options": ["の", "を", "で", "に"], "answer": 0, "en": "the Japanese-language teacher", "ar": "مدرّس الياباني"},
-    {"lesson": "l03", "type": "fill", "jp": "あした、きょうと＿＿いきます。", "options": ["へ", "を", "で", "の"], "answer": 0, "en": "Tomorrow I'll go to Kyoto.", "ar": "بكرة هروح كيوتو."},
+    {"lesson": "l03", "type": "fill", "jp": "あした、にほん＿＿いきます。", "options": ["へ", "を", "で", "の"], "answer": 0, "en": "Tomorrow I'll go to Japan.", "ar": "بكرة هروح اليابان."},
     {"lesson": "l03", "type": "fill", "jp": "まいにち にほんご＿＿べんきょうします。", "options": ["を", "で", "に", "へ"], "answer": 0, "en": "I study Japanese every day.", "ar": "بذاكر ياباني كل يوم."},
     {"lesson": "l03", "type": "fill", "jp": "にちようび＿＿テニスを します。", "options": ["に", "を", "の", "か"], "answer": 0, "en": "I play tennis on Sunday.", "ar": "بلعب تنس يوم الحد."},
     {"lesson": "l03", "type": "fill", "jp": "きっさてん＿＿コーヒーを のみます。", "options": ["で", "に", "を", "へ"], "answer": 0, "en": "I drink coffee at a café.", "ar": "بشرب قهوة في الكافيه."},

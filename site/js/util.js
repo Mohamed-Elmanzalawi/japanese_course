@@ -22,8 +22,36 @@ export function L(v) {
   return v[lang()] ?? v.en ?? '';
 }
 
-/** Japanese text that never flips in RTL. */
-export const jp = (s, cls = '') => `<span lang="ja" dir="ltr" class="jp ${cls}">${esc(s)}</span>`;
+// ---------- readings above kanji (furigana) ----------
+// The course doesn't teach kanji, so every kanji word it knows (lesson vocab + glossary) shows its
+// kana reading on top. Filled by components/readings.js at start-up.
+const KANJI = /[\u3400-\u9FFF々]/;
+let READ = null, MAXW = 1;
+export function setReadings(map) { READ = map; MAXW = Math.max(1, ...[...map.keys()].map(k => k.length)); }
+function rubyWord(w, kana) {
+  // keep kana that the word and its reading share (行く/いく, お茶/おちゃ) outside the ruby
+  let a = 0, b = 0;
+  while (a < w.length - 1 && w[a] === kana[a]) a++;
+  while (b < w.length - a - 1 && w[w.length - 1 - b] === kana[kana.length - 1 - b]) b++;
+  return esc(w.slice(0, a)) + `<ruby>${esc(w.slice(a, w.length - b))}<rt>${esc(kana.slice(a, kana.length - b))}</rt></ruby>` + esc(w.slice(w.length - b));
+}
+/** Escaped HTML of Japanese text, with readings over the kanji words the course knows. */
+export function ruby(s) {
+  s = String(s ?? '');
+  if (!READ || !KANJI.test(s)) return esc(s);
+  let out = '', i = 0;
+  outer: while (i < s.length) {
+    for (let len = Math.min(MAXW, s.length - i); len > 0; len--) {
+      const w = s.slice(i, i + len);
+      if (READ.has(w)) { out += rubyWord(w, READ.get(w)); i += len; continue outer; }
+    }
+    out += esc(s[i]); i++;
+  }
+  return out;
+}
+
+/** Japanese text that never flips in RTL (kanji get their reading on top). */
+export const jp = (s, cls = '') => `<span lang="ja" dir="ltr" class="jp ${cls}">${ruby(s)}</span>`;
 
 /** Render an option label: Japanese string or bilingual object. */
 export function optLabel(o) {

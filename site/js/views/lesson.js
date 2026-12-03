@@ -1,6 +1,6 @@
 // Lesson page: Intro · Vocabulary · Grammar · Practice · Quiz · Games
 import { t } from '../i18n.js';
-import { esc, L, jp, getJSON, shuffle, sample, choices, smooth } from '../util.js';
+import { esc, L, jp, ruby, getJSON, shuffle, sample, choices, smooth } from '../util.js';
 import * as store from '../store.js';
 import { speak, speakBtn, bindSpeak, SENTENCE_SPEED } from '../tts.js';
 import { scene } from '../components/scenes.js';
@@ -13,7 +13,7 @@ import { notFoundView, loadErrorView } from '../router.js';
 const TABS = store.TABS;
 // vocab category label in the current language (falls back to the raw name)
 const catName = c => { const k = `vocabCat.${c}`, v = t(k); return v === k ? c : v; };
-const verbKind = k => t('lesson.verbKind', { k });
+const verbKind = k => t('lesson.verbKinds.' + k);
 
 export async function renderLesson(app, route) {
   const [id, tabRaw] = route.parts;
@@ -32,7 +32,7 @@ export async function renderLesson(app, route) {
       <div>
         <div class="row">${bookBadge(data.book)}${store.lessonDone(id) ? `<span class="badge done">✓ ${esc(t('lesson.completed'))}</span>` : ''}</div>
         <h1>${esc(t('lesson.lesson', { n: data.num }))} · ${esc(L(data.title))}</h1>
-        <div class="jp" lang="ja" style="font-size:1.2rem">${esc(data.jp)}</div>
+        <div class="jp" lang="ja" style="font-size:1.2rem">${ruby(data.jp)}</div>
       </div>
       <div data-ring>${ring(store.lessonPct(id))}</div>
     </div>
@@ -184,11 +184,12 @@ function vocab({ data, id, body, complete, nextBtn }) {
 
 // ---------------- Grammar ----------------
 function grammar({ data, body, complete, nextBtn }) {
-  const kinds = ['noun', 'particle', 'verb', 'copula', 'adj', 'question', 'time', 'number'];
+  const used = new Set(data.grammar.flatMap(g => (g.examples || []).flatMap(ex => (ex.parts || []).map(p => p.k))));
+  const kinds = ['noun', 'particle', 'verb', 'copula', 'adj', 'question', 'time', 'number'].filter(k => used.has(k));
   const checked = new Set();
   body.innerHTML = `<div class="row small" style="margin-bottom:.8rem;gap:.4rem"><span class="muted">${esc(t('basics.seeAlso'))}</span>
       ${[['structure', '🧱'], ['particles', '🔗'], ['numbers', '🔢'], ['time', '🕒']].map(([k, i]) => `<a class="chip" href="#/basics/${k}" style="text-decoration:none">${i} ${esc(t('basics.' + k))}</a>`).join('')}</div>
-    <div class="legend">${kinds.map(k => `<span style="--c:var(--k-${k})">${esc(t('kinds.' + k))}</span>`).join('')}</div>
+    <div class="legend" data-nogloss>${kinds.map(k => `<span style="--c:var(--k-${k})">${esc(t('kinds.' + k))}</span>`).join('')}</div>
     ${data.grammar.map((g, gi) => `<article class="card gcard" style="animation-delay:${gi * 120}ms" data-g="${gi}">
       <h3><span class="gnum">${gi + 1}</span>${esc(L(g.title))}<span class="spacer"></span>${g.book ? `<span class="badge book">📖 ${esc(g.book)}</span>` : ''}</h3>
       ${g.pattern ? `<div class="pattern" lang="ja">${esc(g.pattern)}</div>` : ''}
@@ -205,7 +206,7 @@ function grammar({ data, body, complete, nextBtn }) {
     let k = 0;
     const show = () => {
       const ex = g.examples[k];
-      box.innerHTML = `<div class="sentence">${ex.parts.map((p, pi) => `<span class="part" data-k="${p.k}" style="--i:${pi}" lang="ja">${esc(p.t)}<small>${esc(t('kinds.' + p.k))}</small></span>`).join('')}</div>
+      box.innerHTML = `<div class="sentence">${ex.parts.map((p, pi) => `<span class="part" data-k="${p.k}" style="--i:${pi}" lang="ja">${ruby(p.t)}<small>${esc(t('kinds.' + p.k))}</small></span>`).join('')}</div>
         <div class="ex-tr"><div class="romaji">${esc(ex.romaji)}</div><b>${esc(L(ex))}</b></div>
         <div class="ex-nav"><button class="btn secondary small" data-p aria-label="${esc(t('a11y.prev'))}">‹</button>${speakBtn(ex.parts.map(p => p.t).join(''), '🔊', '', SENTENCE_SPEED)}
           <div class="dots">${g.examples.map((_, d) => `<i class="${d === k ? 'on' : ''}"></i>`).join('')}</div>

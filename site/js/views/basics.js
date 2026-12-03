@@ -1,6 +1,6 @@
 // Basics: sentence structure · particles · numbers · time & dates
 import { t } from '../i18n.js';
-import { esc, L, jp, getJSON, shuffle, sample, pick, sleep, smooth } from '../util.js';
+import { esc, L, jp, ruby, getJSON, shuffle, sample, pick, sleep, smooth } from '../util.js';
 import * as store from '../store.js';
 import { speak, speakBtn, bindSpeak, SENTENCE_SPEED } from '../tts.js';
 import { runQuiz } from '../components/quiz.js';
@@ -49,7 +49,7 @@ function hub(app) {
 
 // ---------- shared bits ----------
 const sentence = (parts, cls = '') => `<div class="sentence ${cls}">${parts.map((p, i) =>
-  `<span class="part" data-k="${p.k}" style="--i:${i}" lang="ja">${esc(p.t)}<small>${esc(t('kinds.' + p.k))}</small></span>`).join('')}</div>`;
+  `<span class="part" data-k="${p.k}" style="--i:${i}" lang="ja">${ruby(p.t)}<small>${esc(t('kinds.' + p.k))}</small></span>`).join('')}</div>`;
 const joinParts = parts => parts.map(p => p.t).join('');
 const exampleBlock = ex => `<div class="card flat" style="margin:.6rem 0">${sentence(ex.parts)}
   <div class="ex-tr"><div class="romaji">${esc(ex.romaji || '')}</div><b>${esc(L(ex))}</b> ${speakBtn(joinParts(ex.parts), '🔊', '', SENTENCE_SPEED)}</div></div>`;
@@ -117,7 +117,7 @@ async function structure(body) {
     const show = (i, say) => {
       const f = b.frames[i];
       const prev = new Set(i ? b.frames[i - 1].parts.map(p => p.t) : []);
-      stage.innerHTML = `<div class="sentence">${f.parts.map((p, j) => `<span class="part" data-k="${p.k}" lang="ja" style="${prev.has(p.t) ? 'animation:none' : `--i:0;box-shadow:0 0 0 3px var(--yellow)`}">${esc(p.t)}<small>${esc(t('kinds.' + p.k))}</small></span>`).join('')}</div>
+      stage.innerHTML = `<div class="sentence">${f.parts.map((p, j) => `<span class="part" data-k="${p.k}" lang="ja" style="${prev.has(p.t) ? 'animation:none' : `--i:0;box-shadow:0 0 0 3px var(--yellow)`}">${ruby(p.t)}<small>${esc(t('kinds.' + p.k))}</small></span>`).join('')}</div>
         <div class="ex-tr"><div class="romaji">${esc(f.romaji || '')}</div><b>${esc(L(f))}</b></div>`;
       dots.innerHTML = b.frames.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('');
       if (say) speak(joinParts(f.parts), { speed: SENTENCE_SPEED });

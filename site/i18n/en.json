@@ -66,7 +66,11 @@
     "best": "Best score: {p}%",
     "completed": "Lesson complete!",
     "notFound": "Lesson not found.",
-    "verbKind": "{k}-verb"
+    "verbKinds": {
+      "u": "う-verb",
+      "ru": "る-verb",
+      "irr": "irregular verb"
+    }
   },
   "kinds": {
     "noun": "noun",
@@ -140,7 +144,7 @@
   },
   "kana": {
     "title": "Hiragana & Katakana",
-    "intro": "Japanese uses two phonetic alphabets. Hiragana is for native words and grammar, katakana for foreign words and names. Tap any character to hear it and watch how it's written.",
+    "intro": "Japanese is written with three scripts. Hiragana (for Japanese words and grammar) and katakana (for foreign words and names) are alphabets of sounds: learn them here first. The third, kanji, are Chinese characters that write a whole word (日本 = Japan); this course always shows their reading on top. Under each kana you'll see its romaji: the sound written in Latin letters. Tap any character to hear it and watch how it's written.",
     "hira": "Hiragana",
     "kata": "Katakana",
     "basic": "Basic",
@@ -173,7 +177,9 @@
     "ex_yoonT": "Step 3: combinations (two kana, one sound)",
     "ex_yoon": "Take a kana that ends in i (き, し, ち, に, ひ, み, り and their ゛゜ versions) and add a SMALL ゃ, ゅ or ょ. The two melt into one quick syllable: き + ゃ = きゃ (kya), said in one beat, not \"ki-ya\".",
     "ex_yoonNote": "Size matters: a small ゃ makes a combination (きゃ kya), a full-size や is its own sound (きや ki-ya).",
-    "tip4": "In katakana, the long line ー stretches the vowel before it: コーヒー is kōhī (coffee)."
+    "tip4": "In katakana, the long line ー stretches the vowel before it: コーヒー is koohii (coffee).",
+    "tip5": "Long vowels in hiragana are written with an extra vowel: おかあさん (okaasan), おにいさん (oniisan). え is usually stretched with い (せんせい, sensei) and お with う (がっこう, gakkou). Romaji writes them as two letters, and so do you when typing.",
+    "tip6": "Three kana sound different when they are used as particles (small grammar words): は is said wa, へ is said e, を is said o. You'll meet them in Lessons 1–3."
   },
   "review": {
     "title": "Spaced review",
@@ -271,7 +277,7 @@
     "months": "Months",
     "monthsTip": "Months are just number + がつ (月). Careful: April is しがつ, July is しちがつ, September is くがつ.",
     "dates": "Dates of the month",
-    "datesTip": "Days 1–10, 14, 20 and 24 have special readings (highlighted). The rest are number + にち.",
+    "datesTip": "Days 1–10, 14, 20 and 24 have special readings (highlighted). The rest are number + にち (日, \"day\"): 15日 = じゅうごにち.",
     "timeQuiz": "What time is it?",
     "dayQuiz": "Which day is this?",
     "monthQuiz": "Which month is this?",
@@ -333,8 +339,8 @@
     "home": "Home",
     "sports": "Sports",
     "verbs": "Verbs",
-    "adverbs": "Adverbs",
-    "suffixes": "Suffixes"
+    "adverbs": "How often / how much",
+    "suffixes": "Word endings (〜)"
   },
   "gloss": {
     "title": "Word help",

@@ -85,7 +85,8 @@
         "ar": "اليابانية بتقسّم الحاجات لتلات مناطق. <b>これ</b> قريب منّي، و<b>それ</b> قريب منك، و<b>あれ</b> بعيد عننا إحنا الاتنين. أمّا <b>どれ</b> فمعناها \"أنهي واحد؟\". الكلمات دي بتيجي لوحدها وبتاخد مكان الاسم."
       },
       "tips": [
-        {"en": "Add いくら ですか to ask a price: これ は いくら ですか。 \"How much is this?\"", "ar": "زوّد いくら ですか عشان تسأل عن السعر: これ は いくら ですか。 \"ده بكام؟\""}
+        {"en": "Add いくら ですか to ask a price: これ は いくら ですか。 \"How much is this?\"", "ar": "زوّد いくら ですか عشان تسأل عن السعر: これ は いくら ですか。 \"ده بكام؟\""},
+        {"en": "From this lesson, examples put spaces between words to help you read. Real Japanese is written without spaces.", "ar": "من الدرس ده، الأمثلة فيها مسافات بين الكلمات عشان تسهّل عليك القراية. الياباني الحقيقي بيتكتب من غير مسافات."}
       ],
       "examples": [
         {"parts": [{"t": "これ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "本", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "kore wa hon desu", "en": "This is a book.", "ar": "ده كتاب."},
@@ -145,7 +146,8 @@
         "ar": "حط <b>の</b> بعد だれ عشان تسأل \"بتاع مين؟\": <span class=\"jp\">だれ の かさ</span> = \"شمسية مين؟\". وعشان تقول \"كمان\" حط <b>も</b> مكان は: <span class=\"jp\">わたし も がくせい です</span> = \"أنا كمان طالب.\""
       },
       "tips": [
-        {"en": "も takes the place of は. Never say は も together.", "ar": "も بتاخد مكان は. عمرك ما تقول は و も مع بعض."}
+        {"en": "も takes the place of は. Never say は も together.", "ar": "も بتاخد مكان は. عمرك ما تقول は و も مع بعض."},
+        {"en": "When it's clear what you mean, drop the thing: これは だれのですか = \"Whose is this?\"", "ar": "لو الحاجة مفهومة، شيلها: これは だれのですか = «ده بتاع مين؟»"}
       ],
       "examples": [
         {"parts": [{"t": "これ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "だれ", "k": "question"}, {"t": "の", "k": "particle"}, {"t": "傘", "k": "noun"}, {"t": "です", "k": "copula"}, {"t": "か", "k": "particle"}], "romaji": "kore wa dare no kasa desu ka", "en": "Whose umbrella is this?", "ar": "الشمسية دي بتاعة مين؟"},
@@ -181,8 +183,8 @@
       "pattern": "いくら ですか → N えん です",
       "book": "Lesson 2 · Numbers",
       "explain": {
-        "en": "Build prices with <b>ひゃく</b> (100), <b>せん</b> (1,000) and <b>まん</b> (10,000). Watch the sound changes: 300 = <b>さんびゃく</b>, 600 = <b>ろっぴゃく</b>, 800 = <b>はっぴゃく</b>, 3,000 = <b>さんぜん</b>, 8,000 = <b>はっせん</b>. 10,000 is always <b>いちまん</b>, never just まん. Japanese counts big numbers in blocks of 10,000: 20,000 = にまん, 100,000 = じゅうまん.",
-        "ar": "الأسعار بتتبني بـ <b>ひゃく</b> (١٠٠) و<b>せん</b> (١٬٠٠٠) و<b>まん</b> (١٠٬٠٠٠). خلّي بالك من تغيير الأصوات: ٣٠٠ = <b>さんびゃく</b>، ٦٠٠ = <b>ろっぴゃく</b>، ٨٠٠ = <b>はっぴゃく</b>، ٣٬٠٠٠ = <b>さんぜん</b>، ٨٬٠٠٠ = <b>はっせん</b>. والـ ١٠٬٠٠٠ دايمًا <b>いちまん</b> مش まん لوحدها. اليابانية بتعدّ الأرقام الكبيرة بمجموعات من عشرة آلاف: ٢٠٬٠٠٠ = にまん، ١٠٠٬٠٠٠ = じゅうまん."
+        "en": "Build prices with <b>ひゃく</b> (100), <b>せん</b> (1,000) and <b>まん</b> (10,000). Watch the sound changes: 300 = <b>さんびゃく</b>, 600 = <b>ろっぴゃく</b>, 800 = <b>はっぴゃく</b>, 3,000 = <b>さんぜん</b>, 8,000 = <b>はっせん</b>. 10,000 is always <b>いちまん</b>, never just まん. Japanese counts big numbers in blocks of 10,000: 20,000 = にまん, 100,000 = じゅうまん. To ask for something in a shop, say thing + <b>を</b> + <b>ください</b>: <span class=\"jp\">その かばんを ください</span> = \"That bag, please.\" を is said \"o\" and marks the thing you want; Lesson 3 explains it fully.",
+        "ar": "الأسعار بتتبني بـ <b>ひゃく</b> (١٠٠) و<b>せん</b> (١٬٠٠٠) و<b>まん</b> (١٠٬٠٠٠). خلّي بالك من تغيير الأصوات: ٣٠٠ = <b>さんびゃく</b>، ٦٠٠ = <b>ろっぴゃく</b>، ٨٠٠ = <b>はっぴゃく</b>، ٣٬٠٠٠ = <b>さんぜん</b>، ٨٬٠٠٠ = <b>はっせん</b>. والـ ١٠٬٠٠٠ دايمًا <b>いちまん</b> مش まん لوحدها. اليابانية بتعدّ الأرقام الكبيرة بمجموعات من عشرة آلاف: ٢٠٬٠٠٠ = にまん، ١٠٠٬٠٠٠ = じゅうまん. عشان تطلب حاجة في محل، قول الحاجة + <b>を</b> + <b>ください</b>: <span class=\"jp\">その かばんを ください</span> = «الشنطة دي لو سمحت». を بتتنطق \"o\" وبتحدد الحاجة اللي عايزها، والدرس ٣ هيشرحها بالتفصيل."
       },
       "tips": [
         {"en": "To buy something, say: X を ください (\"X, please\"). おねがいします also works: コーヒー を おねがいします。", "ar": "عشان تشتري حاجة قول: X を ください (\"X لو سمحت\"). وكمان おねがいします تنفع: コーヒー を おねがいします。"},

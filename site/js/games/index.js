@@ -1,6 +1,6 @@
 // Mini-games. Each game takes (root, opts) and returns a cleanup function.
 import { t } from '../i18n.js';
-import { esc, L, jp, shuffle, sample, pick, choices, reducedMotion } from '../util.js';
+import { esc, L, jp, ruby, shuffle, sample, pick, choices, reducedMotion } from '../util.js';
 import * as store from '../store.js';
 import { speak } from '../tts.js';
 import { confetti, xpFloat } from '../components/ui.js';
@@ -75,7 +75,7 @@ export function memoryGame(root, { pairs, onEnd, jpBoth = false }) {
   const start = Date.now();
   root.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:.8rem"><b data-moves>${esc(t('games.moves', { n: 0 }))}</b><span class="timer" data-t>0s</span></div>
     <div class="memory">${cards.map((c, k) => `<button class="mcard" data-k="${k}" aria-label="${esc(t('games.card', { n: k + 1 }))}" style="animation:popIn .4s ${k * 30}ms var(--bounce) both"><div class="in">
-      <div class="f">🌸</div><div class="b ${c.jp ? 'jp' : ''}" ${c.jp ? 'lang="ja"' : ''}>${esc(c.txt)}</div></div></button>`).join('')}</div>`;
+      <div class="f">🌸</div><div class="b ${c.jp ? 'jp' : ''}" ${c.jp ? 'lang="ja"' : ''}>${c.jp ? ruby(c.txt) : esc(c.txt)}</div></div></button>`).join('')}</div>`;
   const timer = setInterval(() => { const n = root.querySelector('[data-t]'); if (n) n.textContent = `${Math.round((Date.now() - start) / 1000)}s`; }, 1000);
   root.querySelectorAll('.mcard').forEach(b => b.onclick = () => {
     if (lock || b.classList.contains('open') || b.classList.contains('matched')) return;

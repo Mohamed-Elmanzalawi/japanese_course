@@ -49,7 +49,7 @@ export async function renderKana(app, route) {
         <p class="small muted" style="margin-top:.8rem">🟩 ${esc(t('kana.mastery'))}</p>
       </div>
       <div class="card" data-gloss-letters><h3>💡 ${esc(t('kana.tips'))}</h3>
-        <div class="tip">${esc(t('kana.tip3'))}</div><div class="tip">${esc(t('kana.tip4'))}</div></div>
+        ${['tip3', 'tip4', 'tip5', 'tip6'].map(k => `<div class="tip">${esc(t('kana.' + k))}</div>`).join('')}</div>
     </div>
     <section class="section" data-drills>
       <h2 class="section-title">🎯 ${esc(t('kana.drills'))}</h2>

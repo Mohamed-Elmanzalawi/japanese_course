@@ -1,5 +1,5 @@
 {
- "_about": "Meanings for Japanese words that appear inside English/Arabic text. See docs/CONTENT_FORMAT.md (Glossary).",
+ "_about": "Meanings for Japanese words that appear inside English/Arabic text. See docs/CONTENT_FORMAT.md (Glossary). \"ruby\": false keeps the reading off the furigana list, for kanji read differently in different words.",
  "っ": {
   "romaji": "(small tsu)",
   "en": "small tsu: doubles the next consonant (きって kitte)",
@@ -521,5 +521,63 @@
   "romaji": "juubyou",
   "en": "ten seconds",
   "ar": "عشر ثواني"
+ },
+ "何": {
+  "kana": "なん",
+  "romaji": "nan",
+  "en": "what",
+  "ar": "إيه"
+ },
+ "たべ": {
+  "romaji": "tabe",
+  "en": "stem of たべる (to eat), the part before ます",
+  "ar": "جذر たべる (ياكل)، الجزء اللي قبل ます"
+ },
+ "のみ": {
+  "romaji": "nomi",
+  "en": "stem of のむ (to drink), the part before ます",
+  "ar": "جذر のむ (يشرب)، الجزء اللي قبل ます"
+ },
+ "みて": {
+  "romaji": "mite",
+  "en": "look (て form of みる)",
+  "ar": "بُص (صيغة て من みる)"
+ },
+ "きいて": {
+  "romaji": "kiite",
+  "en": "listen (て form of きく)",
+  "ar": "اسمع (صيغة て من きく)"
+ },
+ "まって": {
+  "romaji": "matte",
+  "en": "wait (て form of まつ)",
+  "ar": "استنى (صيغة て من まつ)"
+ },
+ "おかあさん": {
+  "romaji": "okaasan",
+  "en": "mother",
+  "ar": "ماما / الأم"
+ },
+ "おにいさん": {
+  "romaji": "oniisan",
+  "en": "older brother",
+  "ar": "الأخ الكبير"
+ },
+ "なんばん": {
+  "romaji": "nanban",
+  "en": "what number?",
+  "ar": "رقم كام؟"
+ },
+ "ひと": {
+  "romaji": "hito",
+  "en": "person",
+  "ar": "شخص / واحد"
+ },
+ "日": {
+  "kana": "にち",
+  "romaji": "nichi",
+  "en": "day (in dates: 15日 = the 15th)",
+  "ar": "يوم (في التواريخ: 15日 = يوم ١٥)",
+  "ruby": false
  }
 }

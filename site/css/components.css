@@ -141,6 +141,8 @@ body.hide-tr .line-tr { display: none; }
 .part[data-k="question"] { background: var(--k-question); }
 .part[data-k="time"] { background: var(--k-time); }
 .part[data-k="number"] { background: var(--k-number); }
+.part rt { color: rgba(255, 255, 255, .92); font-weight: 700; }
+.tile rt { color: var(--muted); }
 .part small { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); font-size: .6rem; color: var(--muted); font-family: var(--font); font-weight: 700; white-space: nowrap; margin-top: 2px; }
 .ex-tr { text-align: center; color: var(--ink2); margin-top: 1.2rem; }
 .ex-nav { display: flex; justify-content: center; align-items: center; gap: .6rem; margin-top: .6rem; }

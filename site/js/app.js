@@ -6,6 +6,7 @@ import { initUpdater } from './updater.js';
 import { modal, toast } from './components/ui.js';
 import { showBookReminder } from './components/book-reminder.js';
 import { initGloss } from './components/gloss.js';
+import { loadReadings } from './components/readings.js';
 import { speak } from './tts.js';
 import { esc } from './util.js';
 import { renderHome, renderLessons } from './views/home.js';
@@ -79,6 +80,8 @@ async function main() {
   store.onChange(updateHeader);
   updateHeader();
   initGloss();
+  // kanji readings: wait briefly so the first page already has them (the files are needed anyway)
+  await Promise.race([loadReadings().catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
   start();
   showBookReminder();
   initUpdater();

@@ -80,7 +80,8 @@
       },
       "tips": [
         {"en": "The final は in こんにちは and こんばんは is read \"wa\".", "ar": "حرف は اللي في آخر こんにちは و こんばんは بيتقري \"وا\"."},
-        {"en": "さようなら sounds a bit final; friends usually say じゃあね or またね.", "ar": "كلمة さようなら فيها إحساس وداع طويل شوية؛ الصحاب عادةً بيقولوا じゃあね أو またね."}
+        {"en": "さようなら sounds a bit final; friends usually say じゃあね or またね.", "ar": "كلمة さようなら فيها إحساس وداع طويل شوية؛ الصحاب عادةً بيقولوا じゃあね أو またね."},
+        {"en": "Name + です means \"I'm …\": オマルです = \"I'm Omar.\" Lesson 1 explains です properly.", "ar": "الاسم + です معناها «أنا …»: オマルです = «أنا عمر». الدرس ١ هيشرح です كويس."}
       ],
       "examples": [
         {"parts": [{"t": "おはよう", "k": "other"}, {"t": "ございます", "k": "other"}], "romaji": "ohayou gozaimasu", "en": "Good morning. (7 a.m.)", "ar": "صباح الخير. (الساعة سبعة الصبح)"},
@@ -136,8 +137,8 @@
       "pattern": "みて ＋ ください ／ ゆっくり ＋ おねがいします",
       "book": "Classroom expressions",
       "explain": {
-        "en": "Teachers often give instructions ending in <span class=\"jp\">ください</span> (\"please\"), like <span class=\"jp\">みてください</span> \"please look\". When <b>you</b> need help, put <span class=\"jp\">おねがいします</span> after what you want: <span class=\"jp\">ゆっくりおねがいします</span> \"slowly, please\".",
-        "ar": "المدرّسين كتير بيدّوا تعليمات بتخلص بـ <span class=\"jp\">ください</span> (لو سمحت)، زي <span class=\"jp\">みてください</span> «بُص لو سمحت». ولما <b>إنت</b> تحتاج مساعدة، حط <span class=\"jp\">おねがいします</span> بعد الحاجة اللي عايزها: <span class=\"jp\">ゆっくりおねがいします</span> «بالراحة لو سمحت»."
+        "en": "Teachers often give instructions ending in <span class=\"jp\">ください</span> (\"please\"), like <span class=\"jp\">みてください</span> \"please look\". When <b>you</b> need help, put <span class=\"jp\">おねがいします</span> after what you want: <span class=\"jp\">ゆっくりおねがいします</span> \"slowly, please\". Learn these as fixed phrases for now: the て form inside them (みて, きいて, まって) is taught later in Genki. The wavy line 〜 in a title marks where another word goes.",
+        "ar": "المدرّسين كتير بيدّوا تعليمات بتخلص بـ <span class=\"jp\">ください</span> (لو سمحت)، زي <span class=\"jp\">みてください</span> «بُص لو سمحت». ولما <b>إنت</b> تحتاج مساعدة، حط <span class=\"jp\">おねがいします</span> بعد الحاجة اللي عايزها: <span class=\"jp\">ゆっくりおねがいします</span> «بالراحة لو سمحت». احفظ دول كجُمَل جاهزة دلوقتي: صيغة て اللي جواهم (みて، きいて، まって) هتتشرح بعدين في Genki. والخط المتموّج 〜 في العنوان معناه إن فيه كلمة تانية بتيجي مكانه."
       },
       "tips": [
         {"en": "わかりました means \"I understand\" right now, even though it looks like past tense.", "ar": "わかりました معناها «فهمت» دلوقتي، حتى لو شكلها شبه الماضي."}
@@ -156,8 +157,8 @@
       "pattern": "四 = よん / し　七 = なな / しち　九 = きゅう / く",
       "book": "Numbers",
       "explain": {
-        "en": "Three numbers have two readings. For counting and phone numbers, people usually prefer <span class=\"jp\">よん</span>, <span class=\"jp\">なな</span> and <span class=\"jp\">きゅう</span>. The other readings <span class=\"jp\">し</span>, <span class=\"jp\">しち</span> and <span class=\"jp\">く</span> show up in fixed words you'll meet later, like months and clock times. Zero is <span class=\"jp\">ゼロ</span> in everyday speech or <span class=\"jp\">れい</span> in formal use.",
-        "ar": "فيه تلات أرقام ليهم قراءتين. وإنت بتعدّ وفي أرقام التليفون الناس عادةً بيفضّلوا <span class=\"jp\">よん</span> و<span class=\"jp\">なな</span> و<span class=\"jp\">きゅう</span>. أما القراءات التانية <span class=\"jp\">し</span> و<span class=\"jp\">しち</span> و<span class=\"jp\">く</span> فبتظهر في كلمات ثابتة هتتعلمها بعدين، زي الشهور والساعات. والصفر هو <span class=\"jp\">ゼロ</span> في الكلام العادي أو <span class=\"jp\">れい</span> في الاستعمال الرسمي."
+        "en": "Three numbers have two readings. For counting and phone numbers, people usually prefer <span class=\"jp\">よん</span>, <span class=\"jp\">なな</span> and <span class=\"jp\">きゅう</span>. The other readings <span class=\"jp\">し</span>, <span class=\"jp\">しち</span> and <span class=\"jp\">く</span> show up in fixed words you'll meet later, like months and clock times. Zero is <span class=\"jp\">ゼロ</span> in everyday speech or <span class=\"jp\">れい</span> in formal use. <b>Kanji</b>: you will also see these numbers written 一, 二, 三… Kanji are Chinese characters that write a whole word in one symbol (the third Japanese script, next to hiragana and katakana). This course doesn't teach kanji yet, so their reading is always shown on top in small kana.",
+        "ar": "فيه تلات أرقام ليهم قراءتين. وإنت بتعدّ وفي أرقام التليفون الناس عادةً بيفضّلوا <span class=\"jp\">よん</span> و<span class=\"jp\">なな</span> و<span class=\"jp\">きゅう</span>. أما القراءات التانية <span class=\"jp\">し</span> و<span class=\"jp\">しち</span> و<span class=\"jp\">く</span> فبتظهر في كلمات ثابتة هتتعلمها بعدين، زي الشهور والساعات. والصفر هو <span class=\"jp\">ゼロ</span> في الكلام العادي أو <span class=\"jp\">れい</span> في الاستعمال الرسمي. <b>الكانجي</b>: هتشوف الأرقام دي كمان مكتوبة كده 一، 二، 三… الكانجي حروف صينية بتكتب كلمة كاملة في رمز واحد (الكتابة اليابانية التالتة جنب الهيراجانا والكاتاكانا). الكورس ده لسه مش بيعلّم الكانجي، فدايمًا هتلاقي نطقها مكتوب فوقها بكانا صغيرة."
       },
       "tips": [
         {"en": "し also sounds like the word for \"death\", one reason people avoid it.", "ar": "し نطقها شبه كلمة «الموت»، وده من أسباب إن الناس بتتجنبها."}
@@ -198,7 +199,7 @@
     {"type": "fill", "jp": "もういちど＿＿します。", "options": ["ありがとう", "おねがい", "すみません", "いただき"], "answer": 1, "en": "Once more, please.", "ar": "تاني لو سمحت."},
     {"type": "fill", "jp": "ごちそうさま＿＿。", "options": ["でした", "ください", "なさい", "ございます"], "answer": 0, "en": "Thank you for the meal.", "ar": "شكرًا على الأكل."},
     {"type": "fill", "jp": "おかえり＿＿。", "options": ["ください", "でした", "なさい", "ございます"], "answer": 2, "en": "Welcome back. (polite)", "ar": "حمد الله على السلامة. (بأدب)"},
-    {"type": "fill", "jp": "わかり＿＿。", "options": ["なさい", "ください", "ございます", "ました"], "answer": 3, "en": "I understand.", "ar": "فهمت."},
+    {"type": "mc", "prompt": {"en": "How do you say \"I understand.\"?", "ar": "إزاي تقول «فهمت»؟"}, "options": ["わかりました。", "わかりません。", "おねがいします。", "ありがとう。"], "answer": 0},
     {"type": "fill", "jp": "いち、に、＿＿、よん", "options": ["ご", "さん", "なな", "じゅう"], "answer": 1, "en": "one, two, three, four", "ar": "واحد، اتنين، تلاتة، أربعة"},
     {"type": "fill", "jp": "はち、きゅう、＿＿", "options": ["じゅう", "ろく", "ゼロ", "に"], "answer": 0, "en": "eight, nine, ten", "ar": "تمانية، تسعة، عشرة"},
     {"type": "fill", "jp": "よろしくおねがい＿＿。", "options": ["ください", "します", "なさい", "でした"], "answer": 1, "en": "Glad to know you.", "ar": "اتشرفت بمعرفتك."},
