@@ -21,13 +21,13 @@
  "゛": {
   "romaji": "(dakuten)",
   "en": "dakuten: two dots that make the sound voiced (か ka becomes が ga)",
-  "ar": "داكوتن: نقطتين بيخلّوا الصوت تقيل (か ka تبقى が ga)",
+  "ar": "داكوتين: نقطتين بيخلّوا الصوت تقيل (か ka تبقى が ga)",
   "say": false
  },
  "゜": {
   "romaji": "(handakuten)",
   "en": "handakuten: a small circle that turns h into p (は ha becomes ぱ pa)",
-  "ar": "هانداكوتن: دايرة صغيرة بتحوّل الـ h لـ p (は ha تبقى ぱ pa)",
+  "ar": "هانداكوتين: دايرة صغيرة بتحوّل الـ h لـ p (は ha تبقى ぱ pa)",
   "say": false
  },
  "゛゜": {
@@ -494,5 +494,22 @@
   "en": "Mr. / Ms. (after someone else's name)",
   "ar": "أستاذ / أستاذة (بعد اسم حد تاني)",
   "alone": true
+ },
+ "ゅ": {
+  "romaji": "(small yu)",
+  "en": "small yu: joins an i-row kana (し + ゅ = しゅ shu)",
+  "ar": "يو صغيرة: بتتلزق في حرف من صف الـ i (し + ゅ = しゅ shu)",
+  "say": false
+ },
+ "ょ": {
+  "romaji": "(small yo)",
+  "en": "small yo: joins an i-row kana (ち + ょ = ちょ cho)",
+  "ar": "يو صغيرة: بتتلزق في حرف من صف الـ i (ち + ょ = ちょ cho)",
+  "say": false
+ },
+ "きや": {
+  "romaji": "ki ya",
+  "en": "ki + ya: two separate sounds (full-size や)",
+  "ar": "كي + يا: صوتين منفصلين (や كبيرة)"
  }
 }

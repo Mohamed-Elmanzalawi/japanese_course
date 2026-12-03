@@ -7,6 +7,8 @@ import { toHiragana, toHiraganaFinal, normalizeKana } from '../kana-convert.js';
 import { addXP } from '../store.js';
 import { xpFloat, confetti, petals } from './ui.js';
 
+const PARTICLE_SAY = { は: 'わ', へ: 'え', を: 'お' };
+
 /**
  * runQuiz(container, items, opts) → cleanup fn
  * opts: { title, xpEach=5, onAnswer(item, ok), onDone(result), retryMistakes=false, showResult=true }
@@ -144,7 +146,8 @@ function wireOptions(card, item, done) {
       if (blank) { blank.textContent = item.options[item.answer]; blank.style.borderColor = ok ? 'var(--green)' : 'var(--red)'; }
     }
     const o = item.options[k];
-    if (typeof o === 'string' && item.speakOptions !== false && /[぀-ヿ一-龯]/.test(o) && item.type !== 'fill') speak(o);
+    // A lone は/へ/を in an exercise is the particle (wa/e/o); in kana drills (_ch) it's the letter (ha/he/o).
+    if (typeof o === 'string' && item.speakOptions !== false && /[぀-ヿ一-龯]/.test(o) && item.type !== 'fill') speak(item._ch ? o : (PARTICLE_SAY[o] || o));
     done(ok);
   }));
 }

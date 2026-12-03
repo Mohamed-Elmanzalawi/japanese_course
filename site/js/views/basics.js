@@ -139,7 +139,7 @@ async function particles(body) {
       ${p.mistake ? `<div class="tip">⚠️ <b>${esc(t('basics.mistake'))}:</b> ${L(p.mistake)}</div>` : ''}
       ${p.examples.map(exampleBlock).join('')}</article>`;
     bindSpeak(detail);
-    speak(p.p);
+    speak({ wa: 'わ', e: 'え', o: 'お' }[p.read] || p.p); // said as a particle: は is "wa", not the letter "ha"
   };
   body.querySelectorAll('.particle-tile').forEach(b => b.onclick = () => { open(+b.dataset.p); detail.scrollIntoView({ behavior: smooth(), block: 'nearest' }); });
   open(0);

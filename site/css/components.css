@@ -287,9 +287,8 @@ html[dir="rtl"] .xpbar i { background: linear-gradient(to left, var(--yellow), v
 html[dir="rtl"] .qprogress i { background: linear-gradient(to left, var(--teal), var(--green)); }
 
 /* Tap-a-word glossary (components/gloss.js) */
-.jw { all: unset; display: inline; cursor: pointer; font-family: var(--font-jp); border-radius: 4px;
+.jw { cursor: pointer; font-family: var(--font-jp); border-radius: 4px; unicode-bidi: normal; /* flow with the sentence, like plain text */
   text-decoration: underline dotted var(--red); text-decoration-thickness: 2px; text-underline-offset: .28em; }
-.jw-group { unicode-bidi: isolate; }
 .jw:hover, .jw[aria-expanded="true"] { background: rgba(232, 80, 91, .1); }
 .jw:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .gloss-pop { position: absolute; z-index: 45; width: max-content; max-width: min(300px, calc(100vw - 16px)); background: var(--bg2); color: var(--ink);
@@ -306,3 +305,15 @@ html[dir="rtl"] .qprogress i { background: linear-gradient(to left, var(--teal),
 .gp-parts li { display: flex; flex-wrap: wrap; gap: .1rem .45rem; align-items: baseline; }
 .gp-parts [lang="ja"] { font-family: var(--font-jp); font-weight: 700; }
 .gp-parts .gp-r { color: var(--teal); font-weight: 700; }
+
+/* Kana page: "what is this group?" box above the chart */
+.kana-explain { background: var(--bg); border-radius: var(--r-sm); padding: .9rem 1rem; margin-bottom: 1rem; }
+.kana-explain h3 { margin: 0 0 .3rem; }
+.kana-explain p { margin: .3rem 0; }
+.kx-demos { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: .7rem 0 .4rem; }
+.kx-row { display: flex; align-items: center; gap: .35rem; }
+.kx-row .op { font-weight: 800; color: var(--muted); }
+.kx { border: 0; background: var(--bg2); border-radius: 10px; box-shadow: 0 2px 0 var(--line); min-width: 2.8rem; padding: .25rem .45rem; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+.kx:hover { transform: translateY(-2px); }
+.kx .k { font-family: var(--font-jp); font-size: 1.35rem; font-weight: 600; line-height: 1.15; }
+.kx .r { font-size: .72rem; color: var(--muted); font-weight: 700; }

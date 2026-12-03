@@ -13,7 +13,7 @@ const KANJI = /[㐀-鿿々]/;
 const PARTICLE_SAY = { wa: 'わ', e: 'え', o: 'お' };
 const MAX_PIECE = 12;
 // Places that already show Japanese on purpose, or where a tap would give an answer away.
-const SKIP = '[lang="ja"], .jw-group, [aria-hidden="true"], .qwrap, .qcard, a, button, input, textarea, select, option, label, svg, ruby, script, style, [contenteditable], [data-nogloss]';
+const SKIP = '[lang="ja"], [aria-hidden="true"], .qwrap, .qcard, a, button, input, textarea, select, option, label, svg, ruby, script, style, [contenteditable], [data-nogloss]';
 
 let dict = null;
 function loadDict() {
@@ -156,15 +156,14 @@ async function open(btn, { play = true, hover = false } = {}) {
 }
 
 // ---- wrapping Japanese text in #app ----
-// Words next to each other (これ・それ・あれ, パンを たべます) are kept in one left-to-right group,
-// so an Arabic (right-to-left) sentence doesn't reverse their order.
-const SEP = /^[\s・、。]+$/;
+// Each word is an inline span acting as a button (a real <button> is a solid box inside the line,
+// which would scramble the word order of mixed Arabic/Japanese text).
 function wordButton(text) {
-  const b = document.createElement('button');
-  b.type = 'button';
+  const b = document.createElement('span');
   b.className = 'jw';
   b.lang = 'ja';
-  b.dir = 'ltr';
+  b.tabIndex = 0;
+  b.setAttribute('role', 'button');
   b.setAttribute('aria-haspopup', 'dialog');
   b.setAttribute('aria-expanded', 'false');
   b.textContent = text;
@@ -174,29 +173,11 @@ function wrapText(node) {
   const text = node.nodeValue;
   const runs = [...text.matchAll(JP_RUN)].filter(m => m[0].replace(/[〜～]/g, ''));
   if (!runs.length) return;
-  const groups = [];
-  for (const m of runs) {
-    const g = groups.at(-1);
-    if (g && SEP.test(text.slice(g.end, m.index))) { g.runs.push(m); g.end = m.index + m[0].length; }
-    else groups.push({ start: m.index, end: m.index + m[0].length, runs: [m] });
-  }
   const frag = document.createDocumentFragment();
   let last = 0;
-  for (const g of groups) {
-    frag.append(text.slice(last, g.start));
-    let host = frag;
-    if (g.runs.length > 1) {
-      host = document.createElement('span');
-      host.className = 'jw-group';
-      host.dir = 'ltr';
-      frag.append(host);
-    }
-    let at = g.start;
-    for (const m of g.runs) {
-      host.append(text.slice(at, m.index), wordButton(m[0]));
-      at = m.index + m[0].length;
-    }
-    last = g.end;
+  for (const m of runs) {
+    frag.append(text.slice(last, m.index), wordButton(m[0]));
+    last = m.index + m[0].length;
   }
   frag.append(text.slice(last));
   node.replaceWith(frag);
@@ -254,7 +235,10 @@ export function initGloss(app = document.getElementById('app')) {
   document.addEventListener('pointerdown', e => {
     if (pop && !pop.contains(e.target) && !e.target.closest?.('.jw')) closeGloss();
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && pop) closeGloss({ focus: true }); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && pop) closeGloss({ focus: true });
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('jw')) { e.preventDefault(); e.target.click(); }
+  });
   addEventListener('hashchange', () => closeGloss());
   addEventListener('resize', () => { if (pop) (opener?.isConnected ? place(opener) : closeGloss()); }); // phones resize when the address bar hides
   addEventListener('scroll', () => { if (pop && Math.abs(scrollY - openY) > 120) closeGloss(); }, { passive: true });

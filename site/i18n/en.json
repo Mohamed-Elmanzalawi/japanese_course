@@ -162,10 +162,18 @@
     "d_twinsSub": "tricky similar pairs",
     "mastery": "Colored bars show how well you know each character.",
     "tips": "Tips",
-    "tip1": "Dakuten (゛) makes sounds voiced: か ka → が ga. Handakuten (゜) turns h into p: は ha → ぱ pa.",
-    "tip2": "Small ゃゅょ combine with an i-row kana: き + ゃ = きゃ kya.",
-    "tip3": "A small っ doubles the next consonant: きって kitte. In katakana, ー makes a vowel long: コーヒー kōhī.",
-    "pickMore": "Pick at least 4 kana: tick more rows above."
+    "tip3": "A small っ (half-size つ) isn't said: it makes a tiny pause and doubles the next consonant. きって is kitte, not kitsute.",
+    "pickMore": "Pick at least 4 kana: tick more rows above.",
+    "ex_basicT": "Step 1: the basic sounds",
+    "ex_basic": "Each kana is one syllable: a vowel (a, i, u, e, o) or a consonant + a vowel. The chart goes in rows: the あ row is the five vowels, the か row adds k (ka, ki, ku, ke, ko), and so on. ん (n) is the only one with no vowel. Learn these first: everything else is built from them.",
+    "ex_basicNote": "A few don't follow the pattern exactly: し shi, ち chi, つ tsu, ふ fu. Tap any example to hear it.",
+    "ex_dakutenT": "Step 2: dakuten ゛ and handakuten ゜",
+    "ex_dakuten": "No new shapes here: you add a small mark to a kana you already know. Two dots (゛, called dakuten) make the sound \"voiced\" (your throat buzzes): k becomes g, s becomes z, t becomes d, h becomes b. A small circle (゜, called handakuten) is used only on the は row and turns h into p.",
+    "ex_dakutenNote": "じ and ぢ both sound like ji, and ず and づ both sound like zu. ぢ and づ are rare: when you hear ji or zu, it's almost always じ or ず.",
+    "ex_yoonT": "Step 3: combinations (two kana, one sound)",
+    "ex_yoon": "Take a kana that ends in i (き, し, ち, に, ひ, み, り and their ゛゜ versions) and add a SMALL ゃ, ゅ or ょ. The two melt into one quick syllable: き + ゃ = きゃ (kya), said in one beat, not \"ki-ya\".",
+    "ex_yoonNote": "Size matters: a small ゃ makes a combination (きゃ kya), a full-size や is its own sound (きや ki-ya).",
+    "tip4": "In katakana, the long line ー stretches the vowel before it: コーヒー is kōhī (coffee)."
   },
   "review": {
     "title": "Spaced review",

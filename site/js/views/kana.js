@@ -7,6 +7,17 @@ import { modal, toast } from '../components/ui.js';
 import { playStrokes } from '../components/stroke-player.js';
 import { runQuiz } from '../components/quiz.js';
 import { memoryGame, kanaRain } from '../games/index.js';
+import { toKatakana } from '../kana-convert.js';
+
+// Worked examples for the "what is this group?" box above the chart (hiragana; katakana is derived).
+const DEMOS = {
+  basic: [[['あ', 'a'], ['い', 'i'], ['う', 'u'], ['え', 'e'], ['お', 'o']], [['か', 'ka'], ['き', 'ki'], ['く', 'ku'], ['け', 'ke'], ['こ', 'ko']]],
+  dakuten: [[['か', 'ka'], '→', ['が', 'ga']], [['さ', 'sa'], '→', ['ざ', 'za']], [['た', 'ta'], '→', ['だ', 'da']],
+    [['は', 'ha'], '→', ['ば', 'ba']], [['は', 'ha'], '→', ['ぱ', 'pa']]],
+  yoon: [[['き', 'ki'], '+', ['ゃ', 'ya'], '=', ['きゃ', 'kya']], [['し', 'shi'], '+', ['ゅ', 'yu'], '=', ['しゅ', 'shu']],
+    [['ち', 'chi'], '+', ['ょ', 'yo'], '=', ['ちょ', 'cho']], [['きゃ', 'kya'], '≠', ['きや', 'ki-ya']]],
+};
+const BIG = { ゃ: 'や', ゅ: 'ゆ', ょ: 'よ', ャ: 'ヤ', ュ: 'ユ', ョ: 'ヨ' };
 
 const ROW_KEY = 'jc.kanaRows';
 
@@ -29,15 +40,16 @@ export async function renderKana(app, route) {
     <div class="row" style="margin-bottom:1rem">
       <div class="seg"><button class="btn small" data-script="h">${esc(t('kana.hira'))} あ</button>
         <button class="btn small" data-script="k" style="margin-inline-start:.3rem">${esc(t('kana.kata'))} ア</button></div>
-      <div class="seg">${['basic', 'dakuten', 'yoon'].map(g => `<button data-grp="${g}">${esc(t('kana.' + g))}</button>`).join('')}</div>
+      <div class="seg">${['basic', 'dakuten', 'yoon'].map((g, i) => `<button data-grp="${g}">${i + 1}. ${esc(t('kana.' + g))}</button>`).join('')}</div>
     </div>
     <div class="grid" style="grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);align-items:start" data-cols>
       <div class="card">
+        <div class="kana-explain" data-explain data-gloss-letters></div>
         <div class="kana-grid" data-grid></div>
         <p class="small muted" style="margin-top:.8rem">🟩 ${esc(t('kana.mastery'))}</p>
       </div>
       <div class="card" data-gloss-letters><h3>💡 ${esc(t('kana.tips'))}</h3>
-        <div class="tip">${esc(t('kana.tip1'))}</div><div class="tip">${esc(t('kana.tip2'))}</div><div class="tip">${esc(t('kana.tip3'))}</div></div>
+        <div class="tip">${esc(t('kana.tip3'))}</div><div class="tip">${esc(t('kana.tip4'))}</div></div>
     </div>
     <section class="section" data-drills>
       <h2 class="section-title">🎯 ${esc(t('kana.drills'))}</h2>
@@ -68,6 +80,17 @@ export async function renderKana(app, route) {
     app.querySelectorAll('[data-grp]').forEach(b => b.classList.toggle('on', b.dataset.grp === group));
     app.querySelectorAll('[data-script]').forEach(b => b.classList.toggle('secondary', b.dataset.script !== script));
     history.replaceState(null, '', link(script, group));
+    drawExplain();
+  };
+  // Explain each group before its chart: what the marks / small kana do, with examples you can tap.
+  const explain = app.querySelector('[data-explain]');
+  const drawExplain = () => {
+    const k = s => (script === 'k' ? toKatakana(s) : s);
+    const chip = ([ch, r]) => `<button type="button" class="kx" data-say="${k(BIG[ch] || ch)}"><span class="k" lang="ja">${k(ch)}</span><span class="r">${r}</span></button>`;
+    explain.innerHTML = `<h3>${esc(t(`kana.ex_${group}T`))}</h3><p>${esc(t(`kana.ex_${group}`))}</p>
+      <div class="kx-demos" dir="ltr">${DEMOS[group].map(row => `<div class="kx-row">${row.map(x => (typeof x === 'string' ? `<span class="op">${x}</span>` : chip(x))).join('')}</div>`).join('')}</div>
+      ${t(`kana.ex_${group}Note`) !== `kana.ex_${group}Note` ? `<p class="small muted">${esc(t(`kana.ex_${group}Note`))}</p>` : ''}`;
+    explain.querySelectorAll('.kx').forEach(b => b.onclick = () => speak(b.dataset.say, { btn: b }));
   };
   drawChart();
   app.querySelectorAll('[data-grp]').forEach(b => b.onclick = () => { group = b.dataset.grp; drawChart(); });

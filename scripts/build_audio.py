@@ -16,9 +16,12 @@ Usage:
 
 Env: VOICEVOX_URL (default http://127.0.0.1:50021)
 """
+import array
 import concurrent.futures as cf
 import hashlib
+import io
 import json
+import math
 import os
 import pathlib
 import re
@@ -27,6 +30,7 @@ import subprocess
 import sys
 import urllib.parse
 import urllib.request
+import wave
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import glossary_lib  # noqa: E402
@@ -41,6 +45,8 @@ BACKUP = {"f": ["冥鳴ひまり", "春日部つむぎ", "四国めたん", "九
           "m": ["玄野武宏", "白上虎太郎", "青山龍星", "剣崎雌雄", "雀松朱司", "麒ヶ島宗麟"]}
 NAME_TO_KEY = {n: key for key, ch in CHARS["characters"].items() for n in ch["names"]}
 JP = re.compile(r"[぀-ヿ一-鿿]")
+_KANA = json.loads((SITE / "content/kana.json").read_text(encoding="utf-8"))
+KANA_LETTERS = {ch for g in ("basic", "dakuten", "yoon") for row in _KANA[g] for ch in row["h"] + row["k"] if ch}
 
 
 def norm(text):
@@ -57,6 +63,8 @@ def clip_name(voice, text):
     """File name from the voice *name* and text: changing a character's voice re-records its lines."""
     name = VOICE_OF[voice]
     key = norm(text) if name == LEGACY_VOICE else f"{name}|{norm(text)}"
+    if norm(text) in KANA_LETTERS:
+        key = "letter3|" + key  # recorded with the clearer single-letter recipe in synth()
     return hashlib.sha1(key.encode("utf-8")).hexdigest()[:16] + ".mp3"
 
 
@@ -219,7 +227,7 @@ def collect():
         add_item(it)
     pa = json.loads((SITE / "content/basics/particles.json").read_text(encoding="utf-8"))
     for pt in pa["particles"]:
-        add(pt["p"])
+        add({"wa": "わ", "e": "え", "o": "お"}.get(pt["read"], pt["p"]))  # said as a particle
         for ex in pt["examples"]:
             add_parts(ex)
     for pr in pa["pairs"]:
@@ -275,6 +283,32 @@ def resolve_voices():
     return {k: (style_id(n), n) for k, n in chosen.items()}
 
 
+def to_katakana(s):
+    return "".join(chr(ord(c) + 0x60) if "ぁ" <= c <= "ゖ" else c for c in s)
+
+
+LETTER_LOUDNESS = 3500  # peak short-time RMS that single-letter clips are scaled up to
+
+
+def post_synthesis(query, speaker):
+    req = urllib.request.Request(f"{ENGINE}/synthesis?speaker={speaker}", data=json.dumps(query).encode(),
+                                 headers={"Content-Type": "application/json"}, method="POST")
+    return urllib.request.urlopen(req, timeout=300).read()
+
+
+def loudness(wav_bytes):
+    """Peak 10 ms RMS of a 16-bit mono WAV (0 if it can't be read)."""
+    try:
+        w = wave.open(io.BytesIO(wav_bytes))
+        a = array.array("h", w.readframes(w.getnframes()))
+        if sys.byteorder == "big":
+            a.byteswap()
+        win = max(1, w.getframerate() // 100)
+        return max((math.sqrt(sum(x * x for x in a[i:i + win]) / win) for i in range(0, len(a) - win, win)), default=0)
+    except Exception:
+        return 0
+
+
 def synth(voice, text, speaker):
     q = urllib.parse.urlencode({"text": text, "speaker": speaker})
     req = urllib.request.Request(f"{ENGINE}/audio_query?{q}", method="POST")
@@ -282,9 +316,24 @@ def synth(voice, text, speaker):
     query["outputSamplingRate"] = 24000
     query["prePhonemeLength"] = 0.05
     query["postPhonemeLength"] = 0.15
-    req = urllib.request.Request(f"{ENGINE}/synthesis?speaker={speaker}", data=json.dumps(query).encode(),
-                                 headers={"Content-Type": "application/json"}, method="POST")
-    wav = urllib.request.urlopen(req, timeout=300).read()
+    if norm(text) in KANA_LETTERS:
+        # A lone kana is read as a word otherwise (は → "wa", へ → "e") and its vowel is very short.
+        # Give the exact reading and hold the vowel a little, so learners hear it clearly.
+        q = urllib.parse.urlencode({"text": to_katakana(norm(text)) + "'", "speaker": speaker, "is_kana": "true"})
+        req = urllib.request.Request(f"{ENGINE}/accent_phrases?{q}", method="POST")
+        query["accent_phrases"] = json.load(urllib.request.urlopen(req, timeout=120))
+        for phrase in query["accent_phrases"]:
+            for m in phrase["moras"]:
+                if m.get("vowel") in ("a", "i", "u", "e", "o", "N"):
+                    m["vowel_length"] = max(m["vowel_length"], 0.42)
+                    if m["pitch"] > 0:
+                        m["pitch"] += 0.3  # this voice is faint at its lowest pitch (あ and う were barely audible)
+        query["prePhonemeLength"] = 0.1
+        # Even out loudness between letters: measure once, then scale.
+        peak = loudness(post_synthesis(query, speaker))
+        if peak:
+            query["volumeScale"] = max(1.0, min(2.5, LETTER_LOUDNESS / peak))
+    wav = post_synthesis(query, speaker)
     out = AUDIO / clip_name(voice, text)
     tmp = out.with_suffix(".tmp.mp3")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", "pipe:0", "-ac", "1", "-b:a", "48k", str(tmp)],
