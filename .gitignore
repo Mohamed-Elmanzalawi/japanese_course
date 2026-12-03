@@ -10,3 +10,4 @@ __pycache__/
 .vscode/
 # generated at deploy time
 site/version.json
+site/audio/

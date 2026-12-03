@@ -1,5 +1,11 @@
 {
-  "nav": {"home": "Home", "kana": "Kana", "lessons": "Lessons", "review": "Review", "about": "About"},
+  "nav": {
+    "home": "Home",
+    "kana": "Kana",
+    "lessons": "Lessons",
+    "review": "Review",
+    "about": "About"
+  },
   "footer": {
     "book": "This site is an unofficial free companion to the textbook Genki I (3rd ed.). Please buy the book: it is the real course.",
     "buy": "Get Genki",
@@ -31,14 +37,20 @@
   },
   "lesson": {
     "lesson": "Lesson {n}",
-    "intro": "Intro", "vocab": "Vocabulary", "grammar": "Grammar", "practice": "Practice", "quiz": "Quiz", "games": "Games",
+    "intro": "Intro",
+    "vocab": "Vocabulary",
+    "grammar": "Grammar",
+    "practice": "Practice",
+    "quiz": "Quiz",
+    "games": "Games",
     "goals": "By the end you can…",
     "dialogue": "Mini dialogue",
     "playAll": "Play all",
     "showTr": "Show translation",
     "culture": "Culture corner",
     "next": "Next: {tab}",
-    "cards": "Cards", "list": "List",
+    "cards": "Cards",
+    "list": "List",
     "flip": "Tap to flip",
     "learned": "Got it",
     "again": "Again",
@@ -54,7 +66,17 @@
     "completed": "Lesson complete!",
     "notFound": "Lesson not found."
   },
-  "kinds": {"noun": "noun", "particle": "particle", "verb": "verb", "copula": "です", "adj": "adjective", "question": "question", "time": "time", "number": "number", "other": "other"},
+  "kinds": {
+    "noun": "noun",
+    "particle": "particle",
+    "verb": "verb",
+    "copula": "です",
+    "adj": "adjective",
+    "question": "question",
+    "time": "time",
+    "number": "number",
+    "other": "other"
+  },
   "quiz": {
     "quit": "Quit",
     "continue": "Continue",
@@ -83,12 +105,18 @@
   },
   "games": {
     "pick": "Pick a game",
-    "memory": "Memory match", "memorySub": "Flip cards to find pairs",
-    "speed": "Speed round", "speedSub": "60 seconds, as many as you can",
-    "clock": "What time is it?", "clockSub": "Read the clock in Japanese",
-    "price": "How much?", "priceSub": "Read prices in yen",
-    "verbs": "Verb dojo", "verbsSub": "ます / ません forms, fast",
-    "rain": "Kana rain", "rainSub": "Type the romaji before it lands",
+    "memory": "Memory match",
+    "memorySub": "Flip cards to find pairs",
+    "speed": "Speed round",
+    "speedSub": "60 seconds, as many as you can",
+    "clock": "What time is it?",
+    "clockSub": "Read the clock in Japanese",
+    "price": "How much?",
+    "priceSub": "Read prices in yen",
+    "verbs": "Verb dojo",
+    "verbsSub": "ます / ません forms, fast",
+    "rain": "Kana rain",
+    "rainSub": "Type the romaji before it lands",
     "back": "All games",
     "moves": "Moves: {n}",
     "time": "Time",
@@ -103,22 +131,31 @@
     "clockQ": "What time is it?",
     "priceQ": "How do you say this price?",
     "verbQ": "Choose the {form} form",
-    "aff": "polite (ます)", "neg": "negative (ません)"
+    "aff": "polite (ます)",
+    "neg": "negative (ません)"
   },
   "kana": {
     "title": "Hiragana & Katakana",
     "intro": "Japanese uses two phonetic alphabets. Hiragana is for native words and grammar, katakana for foreign words and names. Tap any character to hear it and watch how it's written.",
-    "hira": "Hiragana", "kata": "Katakana",
-    "basic": "Basic", "dakuten": "Dakuten ゛゜", "yoon": "Combinations",
+    "hira": "Hiragana",
+    "kata": "Katakana",
+    "basic": "Basic",
+    "dakuten": "Dakuten ゛゜",
+    "yoon": "Combinations",
     "replay": "Replay",
     "strokes": "{n} strokes",
     "drills": "Practice",
     "rows": "Rows to practice",
-    "all": "All", "none": "None",
-    "d_read": "Read it", "d_readSub": "kana → romaji",
-    "d_find": "Find it", "d_findSub": "romaji → kana",
-    "d_listen": "Hear it", "d_listenSub": "sound → kana",
-    "d_twins": "Look-alikes", "d_twinsSub": "tricky similar pairs",
+    "all": "All",
+    "none": "None",
+    "d_read": "Read it",
+    "d_readSub": "kana → romaji",
+    "d_find": "Find it",
+    "d_findSub": "romaji → kana",
+    "d_listen": "Hear it",
+    "d_listenSub": "sound → kana",
+    "d_twins": "Look-alikes",
+    "d_twinsSub": "tricky similar pairs",
     "mastery": "Colored bars show how well you know each character.",
     "tips": "Tips",
     "tip1": "Dakuten (゛) makes sounds voiced: か ka → が ga. Handakuten (゜) turns h into p: は ha → ぱ pa.",
@@ -146,16 +183,22 @@
     "resetConfirm": "Delete all your XP and progress? This cannot be undone.",
     "close": "Close"
   },
-  "tts": {"noVoice": "No Japanese voice found on this device. Install one (e.g. in system language settings) to hear audio. Chrome and Safari usually include one."},
-  "update": {"ready": "New content is available!", "refresh": "Refresh"},
+  "tts": {
+    "noVoice": "No Japanese voice found on this device. Install one (e.g. in system language settings) to hear audio. Chrome and Safari usually include one."
+  },
+  "update": {
+    "ready": "New content is available!",
+    "refresh": "Refresh"
+  },
   "about": {
     "title": "About Nihongo Path",
     "p1": "A free, open practice site that follows the lesson order of the Genki I (3rd edition) textbook. It is made for people who own the book and want extra practice that is fun and visual.",
-    "p2": "Everything here (vocabulary lists, explanations, dialogues and exercises) is written fresh. It is not copied from the book. The audio is your browser's Japanese text-to-speech voice.",
+    "p2": "Everything here (vocabulary lists, explanations, dialogues and exercises) is written fresh. It is not copied from the book. The Japanese audio is recorded with the free VOICEVOX speech engine; if a clip is missing, your browser's own voice is used.",
     "p3": "Please support the authors by buying Genki. The publisher offers the official audio free to book owners.",
     "credits": "Credits",
     "kvg": "Stroke-order data: KanjiVG by Ulrich Apel, licensed CC BY-SA 3.0.",
     "fonts": "Fonts: Noto Sans JP, Nunito and Cairo (Google Fonts, SIL Open Font License).",
-    "privacy": "Your progress is stored only in this browser (localStorage). Nothing is sent anywhere."
+    "privacy": "Your progress is stored only in this browser (localStorage). Nothing is sent anywhere.",
+    "voice": "Japanese voice: {credit} (free VOICEVOX speech engine)."
   }
 }

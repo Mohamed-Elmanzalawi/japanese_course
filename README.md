@@ -4,7 +4,7 @@ A free, animated practice site that follows the lesson order of **Genki I (3rd e
 
 **🌐 View the website: https://mohamed-elmanzalawi.github.io/japanese_course/**
 
-> 📖 This is an **unofficial companion for people who own the book**. Please buy Genki. All content here is original, and no book text or audio is included. Audio uses the browser's built-in Japanese text-to-speech.
+> 📖 This is an **unofficial companion for people who own the book**. Please buy Genki. All content here is original, and no book text or audio is included. Japanese audio is recorded automatically with the free [VOICEVOX](https://voicevox.hiroshiba.jp) engine during deploy.
 
 ## Run locally
 No build step. Python is enough:

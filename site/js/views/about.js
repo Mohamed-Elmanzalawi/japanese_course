@@ -2,8 +2,10 @@ import { t } from '../i18n.js';
 import { esc } from '../util.js';
 import { GENKI_URL, showBookReminder } from '../components/book-reminder.js';
 import { BOOK_SVG } from '../components/scenes.js';
+import { voiceCredit } from '../tts.js';
 
-export function renderAbout(app) {
+export async function renderAbout(app) {
+  const credit = await voiceCredit();
   app.innerHTML = `<div class="card" style="max-width:760px;margin:0 auto">
     ${BOOK_SVG}
     <h1 class="center">${esc(t('about.title'))}</h1>
@@ -16,6 +18,7 @@ export function renderAbout(app) {
     </div>
     <h3>${esc(t('about.credits'))}</h3>
     <ul><li>${esc(t('about.kvg'))} <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">kanjivg.tagaini.net</a></li>
+      ${credit ? `<li>${esc(t('about.voice', { credit }))} <a href="https://voicevox.hiroshiba.jp" target="_blank" rel="noopener">voicevox.hiroshiba.jp</a></li>` : ''}
       <li>${esc(t('about.fonts'))}</li><li>${esc(t('about.privacy'))}</li></ul>
   </div>`;
   app.querySelector('[data-show]').onclick = () => showBookReminder(true);

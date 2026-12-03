@@ -15,6 +15,18 @@ self.addEventListener('fetch', e => {
   if (!sameOrigin && !isFont) return;
   if (url.pathname.endsWith('/version.json')) return; // always straight to network
 
+  if (sameOrigin && /\/audio\/[0-9a-f]+\.mp3$/.test(url.pathname)) {
+    // Voice clips are named by content hash, so a cached copy is always right.
+    e.respondWith(caches.open(CACHE).then(async c => {
+      const hit = await c.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      const res = await fetch(req);
+      if (res.ok) c.put(req, res.clone());
+      return res;
+    }));
+    return;
+  }
+
   if (isFont) {
     // Fonts never change: cache-first.
     e.respondWith(caches.open(CACHE).then(async c => {
