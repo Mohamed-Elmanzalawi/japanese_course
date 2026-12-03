@@ -1,0 +1,254 @@
+{
+  "id": "l01",
+  "num": 1,
+  "title": {"en": "Introducing Yourself", "ar": "التعريف بالنفس"},
+  "jp": "はじめまして",
+  "book": "Genki I · Lesson 1",
+  "scene": "campus",
+  "goals": [
+    {"en": "Say your name, nationality and major", "ar": "أن تذكر اسمك وجنسيتك وتخصصك"},
+    {"en": "Ask and answer simple yes/no questions", "ar": "أن تسأل وتجيب عن أسئلة بسيطة بنعم أو لا"},
+    {"en": "Tell the time and ask “What time is it?”", "ar": "أن تقول الوقت وتسأل «كم الساعة؟»"},
+    {"en": "Say your age, school year and phone number", "ar": "أن تذكر عمرك وسنتك الدراسية ورقم هاتفك"},
+    {"en": "Count from 1 to 100", "ar": "أن تعدّ من ١ إلى ١٠٠"}
+  ],
+  "dialogue": {
+    "title": {"en": "Meeting on campus", "ar": "لقاء في الحرم الجامعي"},
+    "lines": [
+      {"speaker": "a", "name": "Yui", "jp": "あのう、すみません。今 何時ですか。", "kana": "あのう、すみません。いま なんじですか。", "romaji": "anou, sumimasen. ima nanji desu ka.", "en": "Um, excuse me. What time is it now?", "ar": "عفوًا، لو سمحت. كم الساعة الآن؟"},
+      {"speaker": "b", "name": "Omar", "jp": "十時半です。", "kana": "じゅうじはんです。", "romaji": "juujihan desu.", "en": "It's ten thirty.", "ar": "الساعة العاشرة والنصف."},
+      {"speaker": "a", "name": "Yui", "jp": "ありがとうございます。留学生ですか。", "kana": "ありがとうございます。りゅうがくせいですか。", "romaji": "arigatougozaimasu. ryuugakusei desu ka.", "en": "Thank you. Are you an international student?", "ar": "شكرًا جزيلًا. هل أنت طالب دولي؟"},
+      {"speaker": "b", "name": "Omar", "jp": "はい、エジプト人です。オマルです。はじめまして。", "kana": "はい、エジプトじんです。オマルです。はじめまして。", "romaji": "hai, ejiputojin desu. omaru desu. hajimemashite.", "en": "Yes, I'm Egyptian. I'm Omar. Nice to meet you.", "ar": "نعم، أنا مصري. أنا عمر. تشرفت بمعرفتك."},
+      {"speaker": "a", "name": "Yui", "jp": "ユイです。さくら大学の二年生です。よろしくおねがいします。", "kana": "ユイです。さくらだいがくの にねんせいです。よろしくおねがいします。", "romaji": "yui desu. sakuradaigaku no ninensei desu. yoroshikuonegaishimasu.", "en": "I'm Yui. I'm a second-year student at Sakura University. Pleased to meet you.", "ar": "أنا يوي. طالبة في السنة الثانية في جامعة ساكورا. سعيدة بالتعرف إليك."},
+      {"speaker": "b", "name": "Omar", "jp": "よろしくおねがいします。ユイさんの専攻は何ですか。", "kana": "よろしくおねがいします。ユイさんの せんこうは なんですか。", "romaji": "yoroshikuonegaishimasu. yui san no senkou wa nan desu ka.", "en": "Pleased to meet you too. What is your major, Yui?", "ar": "وأنا كذلك. ما تخصصك يا يوي؟"},
+      {"speaker": "a", "name": "Yui", "jp": "経済です。オマルさんは？", "kana": "けいざいです。オマルさんは？", "romaji": "keizai desu. omaru san wa?", "en": "Economics. How about you, Omar?", "ar": "الاقتصاد. وأنت يا عمر؟"},
+      {"speaker": "b", "name": "Omar", "jp": "工学です。三年生です。", "kana": "こうがくです。さんねんせいです。", "romaji": "kougaku desu. sannensei desu.", "en": "Engineering. I'm a third-year student.", "ar": "الهندسة. أنا في السنة الثالثة."},
+      {"speaker": "a", "name": "Yui", "jp": "そうですか。オマルさんは何さいですか。", "kana": "そうですか。オマルさんは なんさいですか。", "romaji": "sou desu ka. omaru san wa nansai desu ka.", "en": "I see. How old are you, Omar?", "ar": "حقًّا؟ كم عمرك يا عمر؟"},
+      {"speaker": "b", "name": "Omar", "jp": "二十一さいです。", "kana": "にじゅういっさいです。", "romaji": "nijuuissai desu.", "en": "I'm twenty-one.", "ar": "عمري واحد وعشرون عامًا."}
+    ]
+  },
+  "vocab": [
+    {"id": "l01v001", "jp": "私", "kana": "わたし", "romaji": "watashi", "en": "I, me", "ar": "أنا", "emoji": "🙋", "cat": "people"},
+    {"id": "l01v002", "jp": "学生", "kana": "がくせい", "romaji": "gakusei", "en": "student", "ar": "طالب", "emoji": "🧑‍🎓", "cat": "people"},
+    {"id": "l01v003", "jp": "先生", "kana": "せんせい", "romaji": "sensei", "en": "teacher", "ar": "معلّم / أستاذ", "emoji": "👩‍🏫", "cat": "people"},
+    {"id": "l01v004", "jp": "大学", "kana": "だいがく", "romaji": "daigaku", "en": "university", "ar": "جامعة", "emoji": "🏫", "cat": "places"},
+    {"id": "l01v005", "jp": "留学生", "kana": "りゅうがくせい", "romaji": "ryuugakusei", "en": "international student", "ar": "طالب دولي (وافد)", "emoji": "🌍", "cat": "people"},
+    {"id": "l01v006", "jp": "会社員", "kana": "かいしゃいん", "romaji": "kaishain", "en": "office worker", "ar": "موظّف في شركة", "emoji": "💼", "cat": "people"},
+    {"id": "l01v007", "jp": "医者", "kana": "いしゃ", "romaji": "isha", "en": "doctor", "ar": "طبيب", "emoji": "🩺", "cat": "people"},
+    {"id": "l01v008", "jp": "友だち", "kana": "ともだち", "romaji": "tomodachi", "en": "friend", "ar": "صديق", "emoji": "🤝", "cat": "people"},
+    {"id": "l01v009", "jp": "名前", "kana": "なまえ", "romaji": "namae", "en": "name", "ar": "اسم", "emoji": "📛", "cat": "things"},
+    {"id": "l01v010", "jp": "電話", "kana": "でんわ", "romaji": "denwa", "en": "telephone", "ar": "هاتف", "emoji": "☎️", "cat": "things"},
+    {"id": "l01v011", "jp": "電話番号", "kana": "でんわばんごう", "romaji": "denwabangou", "en": "phone number", "ar": "رقم الهاتف", "emoji": "📱", "cat": "things"},
+    {"id": "l01v012", "jp": "専攻", "kana": "せんこう", "romaji": "senkou", "en": "major (field of study)", "ar": "تخصّص دراسي", "emoji": "📚", "cat": "school"},
+    {"id": "l01v013", "jp": "経済", "kana": "けいざい", "romaji": "keizai", "en": "economics", "ar": "اقتصاد", "emoji": "💹", "cat": "school"},
+    {"id": "l01v014", "jp": "文学", "kana": "ぶんがく", "romaji": "bungaku", "en": "literature", "ar": "أدب", "emoji": "📖", "cat": "school"},
+    {"id": "l01v015", "jp": "工学", "kana": "こうがく", "romaji": "kougaku", "en": "engineering", "ar": "هندسة", "emoji": "⚙️", "cat": "school"},
+    {"id": "l01v016", "jp": "医学", "kana": "いがく", "romaji": "igaku", "en": "medicine (field of study)", "ar": "الطب (مجال دراسي)", "emoji": "🧬", "cat": "school"},
+    {"id": "l01v017", "jp": "歴史", "kana": "れきし", "romaji": "rekishi", "en": "history", "ar": "تاريخ", "emoji": "🏛️", "cat": "school"},
+    {"id": "l01v018", "jp": "コンピューター", "kana": "コンピューター", "romaji": "konpyuutaa", "en": "computer", "ar": "حاسوب", "emoji": "💻", "cat": "school"},
+    {"id": "l01v019", "jp": "日本", "kana": "にほん", "romaji": "nihon", "en": "Japan", "ar": "اليابان", "emoji": "🇯🇵", "cat": "countries"},
+    {"id": "l01v020", "jp": "エジプト", "kana": "エジプト", "romaji": "ejiputo", "en": "Egypt", "ar": "مصر", "emoji": "🇪🇬", "cat": "countries"},
+    {"id": "l01v021", "jp": "ヨルダン", "kana": "ヨルダン", "romaji": "yorudan", "en": "Jordan", "ar": "الأردن", "emoji": "🇯🇴", "cat": "countries"},
+    {"id": "l01v022", "jp": "サウジアラビア", "kana": "サウジアラビア", "romaji": "saujiarabia", "en": "Saudi Arabia", "ar": "السعودية", "emoji": "🇸🇦", "cat": "countries"},
+    {"id": "l01v023", "jp": "アメリカ", "kana": "アメリカ", "romaji": "amerika", "en": "USA", "ar": "أمريكا", "emoji": "🇺🇸", "cat": "countries"},
+    {"id": "l01v024", "jp": "イギリス", "kana": "イギリス", "romaji": "igirisu", "en": "Britain (UK)", "ar": "بريطانيا", "emoji": "🇬🇧", "cat": "countries"},
+    {"id": "l01v025", "jp": "中国", "kana": "ちゅうごく", "romaji": "chuugoku", "en": "China", "ar": "الصين", "emoji": "🇨🇳", "cat": "countries"},
+    {"id": "l01v026", "jp": "韓国", "kana": "かんこく", "romaji": "kankoku", "en": "Korea", "ar": "كوريا", "emoji": "🇰🇷", "cat": "countries"},
+    {"id": "l01v027", "jp": "〜人", "kana": "〜じん", "romaji": "jin", "en": "… person (nationality)", "ar": "… (جنسية الشخص)", "emoji": "🧑", "cat": "suffixes"},
+    {"id": "l01v028", "jp": "〜語", "kana": "〜ご", "romaji": "go", "en": "… language", "ar": "لغة …", "emoji": "🗣️", "cat": "suffixes"},
+    {"id": "l01v029", "jp": "日本語", "kana": "にほんご", "romaji": "nihongo", "en": "Japanese language", "ar": "اللغة اليابانية", "emoji": "🎌", "cat": "languages"},
+    {"id": "l01v030", "jp": "アラビア語", "kana": "アラビアご", "romaji": "arabiago", "en": "Arabic language", "ar": "اللغة العربية", "emoji": "✍️", "cat": "languages"},
+    {"id": "l01v031", "jp": "英語", "kana": "えいご", "romaji": "eigo", "en": "English language", "ar": "اللغة الإنجليزية", "emoji": "🔤", "cat": "languages"},
+    {"id": "l01v032", "jp": "〜年生", "kana": "〜ねんせい", "romaji": "nensei", "en": "…-year student", "ar": "طالب في السنة …", "emoji": "🎒", "cat": "suffixes"},
+    {"id": "l01v033", "jp": "〜さい", "kana": "〜さい", "romaji": "sai", "en": "… years old", "ar": "… سنة من العمر", "emoji": "🎂", "cat": "suffixes"},
+    {"id": "l01v034", "jp": "はたち", "kana": "はたち", "romaji": "hatachi", "en": "twenty years old", "ar": "عشرون عامًا من العمر", "emoji": "🎉", "cat": "numbers"},
+    {"id": "l01v035", "jp": "〜時", "kana": "〜じ", "romaji": "ji", "en": "… o'clock", "ar": "الساعة …", "emoji": "🕐", "cat": "time"},
+    {"id": "l01v036", "jp": "〜半", "kana": "〜はん", "romaji": "han", "en": "half past", "ar": "… والنصف", "emoji": "🕧", "cat": "time"},
+    {"id": "l01v037", "jp": "今", "kana": "いま", "romaji": "ima", "en": "now", "ar": "الآن", "emoji": "⏰", "cat": "time"},
+    {"id": "l01v038", "jp": "何時", "kana": "なんじ", "romaji": "nanji", "en": "what time", "ar": "كم الساعة", "emoji": "🕰️", "cat": "question words"},
+    {"id": "l01v039", "jp": "何さい", "kana": "なんさい", "romaji": "nansai", "en": "how old", "ar": "كم العمر", "emoji": "❓", "cat": "question words"},
+    {"id": "l01v040", "jp": "午前", "kana": "ごぜん", "romaji": "gozen", "en": "a.m. (morning)", "ar": "صباحًا", "emoji": "🌅", "cat": "time"},
+    {"id": "l01v041", "jp": "午後", "kana": "ごご", "romaji": "gogo", "en": "p.m. (afternoon)", "ar": "مساءً / بعد الظهر", "emoji": "🌇", "cat": "time"},
+    {"id": "l01v042", "jp": "はい", "kana": "はい", "romaji": "hai", "en": "yes", "ar": "نعم", "emoji": "✅", "cat": "expressions"},
+    {"id": "l01v043", "jp": "いいえ", "kana": "いいえ", "romaji": "iie", "en": "no", "ar": "لا", "emoji": "❌", "cat": "expressions"},
+    {"id": "l01v044", "jp": "はじめまして", "kana": "はじめまして", "romaji": "hajimemashite", "en": "Nice to meet you (first greeting)", "ar": "تشرفت بمعرفتك (عند أول لقاء)", "emoji": "👋", "cat": "expressions"},
+    {"id": "l01v045", "jp": "よろしくおねがいします", "kana": "よろしくおねがいします", "romaji": "yoroshikuonegaishimasu", "en": "Pleased to meet you / I look forward to working with you", "ar": "سعيد بالتعرف إليك / أرجو حسن التعاون", "emoji": "🙇", "cat": "expressions"}
+  ],
+  "grammar": [
+    {
+      "id": "l01g1",
+      "title": {"en": "X は Y です: “X is Y”", "ar": "X は Y です: «X هو Y»"},
+      "pattern": "X は Y です",
+      "book": "Lesson 1 · Grammar 1",
+      "explain": {
+        "en": "<b>は</b> marks the <b>topic</b>: what you are talking about. <b>です</b> at the end means “is / am / are” and keeps the sentence polite. Note: the particle は is written with <span class=\"jp\">は</span> but pronounced <b>“wa”</b>.",
+        "ar": "الأداة <b>は</b> تحدّد <b>الموضوع</b>، أي الشيء الذي نتحدث عنه. و<b>です</b> في آخر الجملة تعني «يكون» وتجعل الجملة مهذّبة. انتبه: الأداة تُكتب <span class=\"jp\">は</span> لكنها تُنطق <b>«وا»</b>."
+      },
+      "tips": [
+        {"en": "Japanese often drops “I” when it's obvious: just say <span class=\"jp\">がくせいです</span>.", "ar": "كثيرًا ما تُحذف «أنا» في اليابانية إذا كانت واضحة: قل فقط <span class=\"jp\">がくせいです</span>."},
+        {"en": "There is no “a/an/the” and no singular/plural change.", "ar": "لا توجد أدوات تعريف أو تنكير، ولا يتغيّر الاسم بين المفرد والجمع."}
+      ],
+      "examples": [
+        {"parts": [{"t": "わたし", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "がくせい", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "watashi wa gakusei desu", "en": "I am a student.", "ar": "أنا طالب."},
+        {"parts": [{"t": "オマルさん", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "エジプトじん", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "omaru san wa ejiputojin desu", "en": "Omar is Egyptian.", "ar": "عمر مصري."},
+        {"parts": [{"t": "たなかせんせい", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "にほんじん", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "tanaka sensei wa nihonjin desu", "en": "Ms. Tanaka (the teacher) is Japanese.", "ar": "الأستاذة تاناكا يابانية."},
+        {"parts": [{"t": "せんこう", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "れきし", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "senkou wa rekishi desu", "en": "(My) major is history.", "ar": "تخصصي التاريخ."}
+      ],
+      "check": {"type": "fill", "jp": "わたし＿＿リナです。", "options": ["は", "か", "の", "も"], "answer": 0, "en": "I am Lina.", "ar": "أنا لينا."}
+    },
+    {
+      "id": "l01g2",
+      "title": {"en": "Questions with か", "ar": "الأسئلة بالأداة か"},
+      "pattern": "X は Y ですか",
+      "book": "Lesson 1 · Grammar 2",
+      "explain": {
+        "en": "To make a question, just add <b>か</b> to the end of a sentence; the word order stays the same. Your voice usually rises at the end. Answer with <b>はい</b> (yes) or <b>いいえ</b> (no). <span class=\"jp\">はい、そうです</span> means “Yes, that's right.”",
+        "ar": "لتكوين سؤال، أضف <b>か</b> في آخر الجملة فقط، ويبقى ترتيب الكلمات كما هو. وعادةً يرتفع الصوت في النهاية. أجب بـ<b>はい</b> (نعم) أو <b>いいえ</b> (لا). وعبارة <span class=\"jp\">はい、そうです</span> تعني «نعم، هذا صحيح»."
+      },
+      "tips": [
+        {"en": "Question words like <span class=\"jp\">なん</span> (what) and <span class=\"jp\">なんじ</span> (what time) go where the answer would go.", "ar": "كلمات الاستفهام مثل <span class=\"jp\">なん</span> (ماذا) و<span class=\"jp\">なんじ</span> (كم الساعة) توضع في مكان الجواب نفسه."}
+      ],
+      "examples": [
+        {"parts": [{"t": "ユイさん", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "がくせい", "k": "noun"}, {"t": "です", "k": "copula"}, {"t": "か", "k": "question"}], "romaji": "yui san wa gakusei desu ka", "en": "Is Yui a student?", "ar": "هل يوي طالبة؟"},
+        {"parts": [{"t": "はい", "k": "other"}, {"t": "そう", "k": "other"}, {"t": "です", "k": "copula"}], "romaji": "hai, sou desu", "en": "Yes, that's right.", "ar": "نعم، هذا صحيح."},
+        {"parts": [{"t": "せんこう", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "なん", "k": "question"}, {"t": "です", "k": "copula"}, {"t": "か", "k": "question"}], "romaji": "senkou wa nan desu ka", "en": "What is (your) major?", "ar": "ما تخصّصك؟"},
+        {"parts": [{"t": "ケンさん", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "りゅうがくせい", "k": "noun"}, {"t": "です", "k": "copula"}, {"t": "か", "k": "question"}], "romaji": "ken san wa ryuugakusei desu ka", "en": "Is Ken an international student?", "ar": "هل كين طالب دولي؟"}
+      ],
+      "check": {"type": "mc", "prompt": {"en": "Which sentence is a question?", "ar": "أيّ جملة هي سؤال؟"}, "options": ["いしゃですか。", "いしゃです。", "いしゃは。", "はい、いしゃです。"], "answer": 0}
+    },
+    {
+      "id": "l01g3",
+      "title": {"en": "Noun の Noun: linking nouns", "ar": "اسم の اسم: ربط الأسماء"},
+      "pattern": "A の B",
+      "book": "Lesson 1 · Grammar 3",
+      "explain": {
+        "en": "<b>の</b> connects two nouns. The first noun describes the second: it can show ownership (<span class=\"jp\">わたしの なまえ</span>, my name), membership (<span class=\"jp\">さくらだいがくの がくせい</span>, a Sakura University student) or a subject (<span class=\"jp\">にほんごの せんせい</span>, a Japanese teacher).",
+        "ar": "الأداة <b>の</b> تربط بين اسمين، والاسم الأول يصف الثاني: قد تدلّ على الملكية (<span class=\"jp\">わたしの なまえ</span> = اسمي)، أو الانتماء (<span class=\"jp\">さくらだいがくの がくせい</span> = طالب في جامعة ساكورا)، أو المادة (<span class=\"jp\">にほんごの せんせい</span> = معلّم اللغة اليابانية)."
+      },
+      "tips": [
+        {"en": "The order is the reverse of English “of”: <span class=\"jp\">A の B</span> = “B of A”, so <span class=\"jp\">ユイさんの でんわ</span> = “the phone of Yui” (Yui's phone).", "ar": "الترتيب معكوس مقارنةً بالإضافة العربية: <span class=\"jp\">A の B</span> = «B الخاص بـA». مثال: <span class=\"jp\">ユイさんの でんわ</span> = هاتف يوي."}
+      ],
+      "examples": [
+        {"parts": [{"t": "わたし", "k": "noun"}, {"t": "の", "k": "particle"}, {"t": "なまえ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "オマル", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "watashi no namae wa omaru desu", "en": "My name is Omar.", "ar": "اسمي عمر."},
+        {"parts": [{"t": "さくらだいがく", "k": "noun"}, {"t": "の", "k": "particle"}, {"t": "がくせい", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "sakuradaigaku no gakusei desu", "en": "I'm a Sakura University student.", "ar": "أنا طالب في جامعة ساكورا."},
+        {"parts": [{"t": "アラビアご", "k": "noun"}, {"t": "の", "k": "particle"}, {"t": "せんせい", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "arabiago no sensei desu", "en": "I'm an Arabic teacher.", "ar": "أنا معلّم لغة عربية."},
+        {"parts": [{"t": "リナさん", "k": "noun"}, {"t": "の", "k": "particle"}, {"t": "せんこう", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "いがく", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "rina san no senkou wa igaku desu", "en": "Lina's major is medicine.", "ar": "تخصّص لينا الطب."}
+      ],
+      "check": {"type": "fill", "jp": "ケンさん＿＿でんわばんごう", "options": ["は", "の", "か", "です"], "answer": 1, "en": "Ken's phone number", "ar": "رقم هاتف كين"}
+    },
+    {
+      "id": "l01g4",
+      "title": {"en": "Telling time: 〜じ and 〜はん", "ar": "قول الوقت: 〜じ و〜はん"},
+      "pattern": "(ごぜん/ごご) 〇じ(はん)です",
+      "book": "Lesson 1 · Time",
+      "explain": {
+        "en": "Add <b>じ</b> to a number for “o'clock” and <b>はん</b> for “half past”. Put <b>ごぜん</b> (a.m.) or <b>ごご</b> (p.m.) in front. Watch the three special ones: 4 o'clock is <b>よじ</b>, 7 o'clock is <b>しちじ</b>, 9 o'clock is <b>くじ</b>. Ask with <span class=\"jp\">いま なんじですか</span>.",
+        "ar": "أضف <b>じ</b> إلى الرقم لتعني «الساعة …»، وأضف <b>はん</b> لتعني «… والنصف». وضَع <b>ごぜん</b> (صباحًا) أو <b>ごご</b> (مساءً) قبلها. انتبه للأوقات الخاصة: الرابعة <b>よじ</b>، والسابعة <b>しちじ</b>، والتاسعة <b>くじ</b>. واسأل بـ<span class=\"jp\">いま なんじですか</span>."
+      },
+      "tips": [
+        {"en": "1–12 o'clock: いちじ, にじ, さんじ, よじ, ごじ, ろくじ, しちじ, はちじ, くじ, じゅうじ, じゅういちじ, じゅうにじ.", "ar": "من ١ إلى ١٢: いちじ، にじ، さんじ، よじ، ごじ، ろくじ، しちじ، はちじ، くじ، じゅうじ، じゅういちじ، じゅうにじ."}
+      ],
+      "examples": [
+        {"parts": [{"t": "いま", "k": "time"}, {"t": "なんじ", "k": "question"}, {"t": "です", "k": "copula"}, {"t": "か", "k": "question"}], "romaji": "ima nanji desu ka", "en": "What time is it now?", "ar": "كم الساعة الآن؟"},
+        {"parts": [{"t": "よじ", "k": "time"}, {"t": "です", "k": "copula"}], "romaji": "yoji desu", "en": "It's four o'clock.", "ar": "الساعة الرابعة."},
+        {"parts": [{"t": "ごご", "k": "time"}, {"t": "くじはん", "k": "time"}, {"t": "です", "k": "copula"}], "romaji": "gogo kujihan desu", "en": "It's 9:30 p.m.", "ar": "الساعة التاسعة والنصف مساءً."},
+        {"parts": [{"t": "ごぜん", "k": "time"}, {"t": "しちじ", "k": "time"}, {"t": "です", "k": "copula"}], "romaji": "gozen shichiji desu", "en": "It's 7 a.m.", "ar": "الساعة السابعة صباحًا."}
+      ],
+      "check": {"type": "mc", "prompt": {"en": "How do you say 9:00?", "ar": "كيف تقول الساعة ٩:٠٠؟"}, "options": ["きゅうじ", "くじ", "きゅじ", "くうじ"], "answer": 1}
+    },
+    {
+      "id": "l01g5",
+      "title": {"en": "Numbers 11–100 and phone numbers", "ar": "الأرقام من ١١ إلى ١٠٠ وأرقام الهاتف"},
+      "pattern": "〇じゅう〇",
+      "book": "Lesson 1 · Numbers",
+      "explain": {
+        "en": "Japanese numbers are like building blocks: <b>じゅう</b> is 10, so 11 is <span class=\"jp\">じゅういち</span> (10+1), 20 is <span class=\"jp\">にじゅう</span> (2×10), and 35 is <span class=\"jp\">さんじゅうご</span> (3×10+5). 100 is <b>ひゃく</b>. For phone numbers, read each digit and put <b>の</b> where the dash is.",
+        "ar": "الأرقام اليابانية مثل قطع البناء: <b>じゅう</b> تعني ١٠، فـ١١ هي <span class=\"jp\">じゅういち</span> (١٠+١)، و٢٠ هي <span class=\"jp\">にじゅう</span> (٢×١٠)، و٣٥ هي <span class=\"jp\">さんじゅうご</span> (٣×١٠+٥). و١٠٠ هي <b>ひゃく</b>. وفي أرقام الهاتف اقرأ كل رقم وحده، وضع <b>の</b> مكان الشَّرطة."
+      },
+      "tips": [
+        {"en": "4 is usually よん and 7 is usually なな in bigger numbers: 47 = <span class=\"jp\">よんじゅうなな</span>. 0 is ゼロ or れい.", "ar": "الرقم ٤ يُقال غالبًا よん، و٧ يُقال なな في الأعداد الأكبر: ٤٧ = <span class=\"jp\">よんじゅうなな</span>. والصفر ゼロ أو れい."}
+      ],
+      "examples": [
+        {"parts": [{"t": "じゅうはち", "k": "number"}], "romaji": "juuhachi", "en": "18", "ar": "١٨"},
+        {"parts": [{"t": "よんじゅうなな", "k": "number"}], "romaji": "yonjuunana", "en": "47", "ar": "٤٧"},
+        {"parts": [{"t": "きゅうじゅうきゅう", "k": "number"}], "romaji": "kyuujuukyuu", "en": "99", "ar": "٩٩"},
+        {"parts": [{"t": "でんわばんごう", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "ゼロきゅうゼロ", "k": "number"}, {"t": "の", "k": "particle"}, {"t": "さんにいち", "k": "number"}, {"t": "の", "k": "particle"}, {"t": "よんごろく", "k": "number"}, {"t": "です", "k": "copula"}], "romaji": "denwabangou wa zerokyuuzero no sanniichi no yongoroku desu", "en": "The phone number is 090-321-456.", "ar": "رقم الهاتف هو ٠٩٠-٣٢١-٤٥٦."}
+      ],
+      "check": {"type": "mc", "prompt": {"en": "Which one is 64?", "ar": "أيّها يعني ٦٤؟"}, "options": ["よんじゅうろく", "ろくじゅうよん", "ろくよん", "ろくじゅうし"], "answer": 1}
+    },
+    {
+      "id": "l01g6",
+      "title": {"en": "Age: 〜さい", "ar": "العمر: 〜さい"},
+      "pattern": "〇さいです",
+      "book": "Lesson 1 · Age",
+      "explain": {
+        "en": "Add <b>さい</b> to a number to give an age. Some sounds change: 1 → <b>いっさい</b>, 8 → <b>はっさい</b>, 10 → <b>じゅっさい</b>. Twenty has a special word: <b>はたち</b>. Ask with <span class=\"jp\">なんさいですか</span> (how old are you?).",
+        "ar": "أضف <b>さい</b> إلى الرقم لذكر العمر. بعض الأصوات تتغير: ١ ← <b>いっさい</b>، ٨ ← <b>はっさい</b>، ١٠ ← <b>じゅっさい</b>. وللعشرين كلمة خاصة: <b>はたち</b>. واسأل بـ<span class=\"jp\">なんさいですか</span> (كم عمرك؟)."
+      },
+      "tips": [
+        {"en": "21 is <span class=\"jp\">にじゅういっさい</span>, 18 is <span class=\"jp\">じゅうはっさい</span>: the change happens to the last digit.", "ar": "٢١ هي <span class=\"jp\">にじゅういっさい</span>، و١٨ هي <span class=\"jp\">じゅうはっさい</span>: التغيير يحدث في الرقم الأخير."}
+      ],
+      "examples": [
+        {"parts": [{"t": "オマルさん", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "なんさい", "k": "question"}, {"t": "です", "k": "copula"}, {"t": "か", "k": "question"}], "romaji": "omaru san wa nansai desu ka", "en": "How old is Omar?", "ar": "كم عمر عمر؟"},
+        {"parts": [{"t": "はたち", "k": "number"}, {"t": "です", "k": "copula"}], "romaji": "hatachi desu", "en": "I'm twenty.", "ar": "عمري عشرون عامًا."},
+        {"parts": [{"t": "リナさん", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "じゅうはっさい", "k": "number"}, {"t": "です", "k": "copula"}], "romaji": "rina san wa juuhassai desu", "en": "Lina is eighteen.", "ar": "لينا عمرها ثمانية عشر عامًا."},
+        {"parts": [{"t": "ケンさん", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "にじゅういっさい", "k": "number"}, {"t": "です", "k": "copula"}], "romaji": "ken san wa nijuuissai desu", "en": "Ken is twenty-one.", "ar": "كين عمره واحد وعشرون عامًا."}
+      ],
+      "check": {"type": "mc", "prompt": {"en": "How do you say “8 years old”?", "ar": "كيف تقول «ثماني سنوات»؟"}, "options": ["はちさい", "やさい", "はっさい", "はっつさい"], "answer": 2}
+    }
+  ],
+  "culture": {
+    "emoji": "🙇",
+    "title": {"en": "Names, さん and bowing", "ar": "الأسماء ولاحقة さん والانحناء"},
+    "body": {
+      "en": "When you meet someone in Japan, you usually give your family name first and add a small bow. People call each other by family name + <span class=\"jp\">さん</span> (Mr./Ms.). <b>Never</b> add さん to your own name: say <span class=\"jp\">オマルです</span>, not <span class=\"jp\">オマルさんです</span>. Teachers are called <span class=\"jp\">〜せんせい</span> instead of 〜さん.",
+      "ar": "عند التعارف في اليابان يذكر الناس عادةً اسم العائلة أولًا مع انحناءة خفيفة. ويُنادى الشخص باسم عائلته مع <span class=\"jp\">さん</span> (السيد/السيدة). <b>لا تضف</b> さん إلى اسمك أنت أبدًا: قل <span class=\"jp\">オマルです</span> وليس <span class=\"jp\">オマルさんです</span>. أما المعلّمون فيُنادَون بـ<span class=\"jp\">〜せんせい</span> بدلًا من 〜さん."
+    }
+  },
+  "practice": [
+    {"type": "mc", "prompt": {"en": "What does this word mean?", "ar": "ما معنى هذه الكلمة؟"}, "jp": "がくせい", "options": [{"en": "student", "ar": "طالب"}, {"en": "teacher", "ar": "معلّم"}, {"en": "doctor", "ar": "طبيب"}, {"en": "friend", "ar": "صديق"}], "answer": 0},
+    {"type": "mc", "prompt": {"en": "How do you say “teacher”?", "ar": "كيف تقول «معلّم»؟"}, "options": ["がくせい", "せんせい", "いしゃ", "ともだち"], "answer": 1},
+    {"type": "mc", "prompt": {"en": "Which word means “an Egyptian (person)”?", "ar": "أيّ كلمة تعني «شخص مصري»؟"}, "options": ["エジプトご", "エジプト", "エジプトじん", "エジプトの"], "answer": 2},
+    {"type": "mc", "prompt": {"en": "What does this word mean?", "ar": "ما معنى هذه الكلمة؟"}, "jp": "アラビアご", "options": [{"en": "Saudi Arabia", "ar": "السعودية"}, {"en": "an Arab person", "ar": "شخص عربي"}, {"en": "Arabic teacher", "ar": "معلّم العربية"}, {"en": "the Arabic language", "ar": "اللغة العربية"}], "answer": 3},
+    {"type": "mc", "prompt": {"en": "How do you ask “What time is it now?”", "ar": "كيف تسأل «كم الساعة الآن؟»"}, "options": ["いま なんさいですか。", "いま なんじですか。", "いま なんですか。", "いま なんねんせいですか。"], "answer": 1},
+    {"type": "mc", "prompt": {"en": "How do you say 4:00?", "ar": "كيف تقول الساعة ٤:٠٠؟"}, "options": ["よじ", "しじ", "よんじ", "よっじ"], "answer": 0},
+    {"type": "mc", "prompt": {"en": "How do you say 9:30?", "ar": "كيف تقول الساعة ٩:٣٠؟"}, "options": ["きゅうじはん", "くじさん", "くじはん", "きゅうはん"], "answer": 2},
+    {"type": "mc", "prompt": {"en": "Which special word means “twenty years old”?", "ar": "ما الكلمة الخاصة التي تعني «عشرون عامًا»؟"}, "options": ["にさい", "ふたつさい", "にじゅうじ", "はたち"], "answer": 3},
+    {"type": "mc", "prompt": {"en": "What does this sentence mean?", "ar": "ما معنى هذه الجملة؟"}, "jp": "わたしの せんこうは れきしです。", "options": [{"en": "I am a history teacher.", "ar": "أنا معلّم تاريخ."}, {"en": "My major is history.", "ar": "تخصّصي التاريخ."}, {"en": "History is my friend.", "ar": "التاريخ صديقي."}, {"en": "Is my major history?", "ar": "هل تخصّصي التاريخ؟"}], "answer": 1},
+    {"type": "mc", "prompt": {"en": "How do you say “a third-year student”?", "ar": "كيف تقول «طالب في السنة الثالثة»؟"}, "options": ["さんさい", "さんねんせい", "さんじ", "さんじん"], "answer": 1},
+    {"type": "mc", "prompt": {"en": "How do you say “one year old”?", "ar": "كيف تقول «عمره سنة واحدة»؟"}, "options": ["いちさい", "ひとさい", "いっさい", "いちじ"], "answer": 2},
+    {"type": "mc", "prompt": {"en": "Someone asks “がくせいですか”. You ARE a student. What do you say?", "ar": "سألك أحدهم «がくせいですか». أنت طالب فعلًا. ماذا تقول؟"}, "options": ["はい、がくせいです。", "いいえ、がくせいです。", "はい、がくせいですか。", "がくせいの はいです。"], "answer": 0},
+    {"type": "mc", "prompt": {"en": "Which one is correct when you introduce yourself?", "ar": "أيّ عبارة صحيحة عندما تعرّف بنفسك؟"}, "options": ["オマルさんです。", "オマルです。", "オマルさんですか。", "オマルのさんです。"], "answer": 1},
+    {"type": "fill", "jp": "わたし＿＿オマルです。", "options": ["の", "か", "は", "も"], "answer": 2, "en": "I am Omar.", "ar": "أنا عمر."},
+    {"type": "fill", "jp": "ユイさんは がくせいです＿＿。", "options": ["か", "は", "の", "を"], "answer": 0, "en": "Is Yui a student?", "ar": "هل يوي طالبة؟"},
+    {"type": "fill", "jp": "さくらだいがく＿＿がくせいです。", "options": ["は", "の", "か", "を"], "answer": 1, "en": "I'm a student at Sakura University.", "ar": "أنا طالب في جامعة ساكورا."},
+    {"type": "fill", "jp": "わたし＿＿せんこうは ぶんがくです。", "options": ["は", "か", "に", "の"], "answer": 3, "en": "My major is literature.", "ar": "تخصّصي الأدب."},
+    {"type": "fill", "jp": "いま さんじ＿＿です。", "options": ["さい", "はん", "ご", "じん"], "answer": 1, "en": "It's 3:30 now.", "ar": "الساعة الآن الثالثة والنصف."},
+    {"type": "fill", "jp": "オマルさんは エジプト＿＿です。", "options": ["じん", "ご", "さい", "じ"], "answer": 0, "en": "Omar is Egyptian.", "ar": "عمر مصري."},
+    {"type": "fill", "jp": "たなかせんせいは にほん＿＿の せんせいです。", "options": ["じん", "じ", "ご", "さい"], "answer": 2, "en": "Ms. Tanaka is a Japanese-language teacher.", "ar": "الأستاذة تاناكا معلّمة لغة يابانية."},
+    {"type": "fill", "jp": "リナさんは じゅうきゅう＿＿です。", "options": ["じ", "さい", "ねんせい", "じん"], "answer": 1, "en": "Lina is nineteen years old.", "ar": "عمر لينا تسعة عشر عامًا."},
+    {"type": "fill", "jp": "ケンさんは にねん＿＿です。", "options": ["さい", "じ", "せい", "ご"], "answer": 2, "en": "Ken is a second-year student.", "ar": "كين في السنة الثانية."},
+    {"type": "fill", "jp": "でんわばんごうは なんばん＿＿。", "options": ["です", "ですか", "の", "は"], "answer": 1, "en": "What is (your) phone number?", "ar": "ما رقم هاتفك؟"},
+    {"type": "order", "tiles": ["わたし", "は", "りゅうがくせい", "です"], "en": "I am an international student.", "ar": "أنا طالب دولي."},
+    {"type": "order", "tiles": ["いま", "なんじ", "ですか"], "en": "What time is it now?", "ar": "كم الساعة الآن؟"},
+    {"type": "order", "tiles": ["ユイさん", "は", "にねんせい", "ですか"], "en": "Is Yui a second-year student?", "ar": "هل يوي في السنة الثانية؟"},
+    {"type": "order", "tiles": ["オマルさん", "の", "せんこう", "は", "こうがく", "です"], "en": "Omar's major is engineering.", "ar": "تخصّص عمر الهندسة."},
+    {"type": "order", "tiles": ["たなかせんせい", "は", "にほんじん", "です"], "en": "Ms. Tanaka is Japanese.", "ar": "الأستاذة تاناكا يابانية."},
+    {"type": "order", "tiles": ["リナさん", "は", "ヨルダンじん", "です"], "en": "Lina is Jordanian.", "ar": "لينا أردنية."},
+    {"type": "order", "tiles": ["さくらだいがく", "の", "がくせい", "です"], "en": "I'm a Sakura University student.", "ar": "أنا طالب في جامعة ساكورا."},
+    {"type": "order", "tiles": ["ケンさん", "の", "でんわばんごう", "は", "なんばん", "ですか"], "en": "What is Ken's phone number?", "ar": "ما رقم هاتف كين؟"},
+    {"type": "type", "prompt": {"en": "Type “student” in hiragana", "ar": "اكتب «طالب» بالهيراغانا"}, "answer": "がくせい"},
+    {"type": "type", "prompt": {"en": "Type “teacher” in hiragana", "ar": "اكتب «معلّم» بالهيراغانا"}, "answer": "せんせい"},
+    {"type": "type", "prompt": {"en": "Type “friend” in hiragana", "ar": "اكتب «صديق» بالهيراغانا"}, "answer": "ともだち"},
+    {"type": "type", "prompt": {"en": "Type “Japanese language” in hiragana", "ar": "اكتب «اللغة اليابانية» بالهيراغانا"}, "answer": "にほんご"},
+    {"type": "type", "prompt": {"en": "Type “four o'clock” in hiragana", "ar": "اكتب «الساعة الرابعة» بالهيراغانا"}, "answer": "よじ"},
+    {"type": "type", "prompt": {"en": "Type the special word for “20 years old”", "ar": "اكتب الكلمة الخاصة بـ«عشرين عامًا»"}, "answer": "はたち"},
+    {"type": "type", "prompt": {"en": "Type “history” in hiragana", "ar": "اكتب «التاريخ» بالهيراغانا"}, "answer": "れきし"},
+    {"type": "listen", "say": "いしゃ", "options": [{"en": "office worker", "ar": "موظّف"}, {"en": "doctor", "ar": "طبيب"}, {"en": "student", "ar": "طالب"}, {"en": "friend", "ar": "صديق"}], "answer": 1},
+    {"type": "listen", "say": "くじはん", "options": ["9:00", "7:30", "9:30", "4:30"], "answer": 2},
+    {"type": "listen", "say": "さんねんせい", "options": [{"en": "three years old", "ar": "ثلاث سنوات من العمر"}, {"en": "third-year student", "ar": "طالب في السنة الثالثة"}, {"en": "three o'clock", "ar": "الساعة الثالثة"}, {"en": "three friends", "ar": "ثلاثة أصدقاء"}], "answer": 1},
+    {"type": "listen", "say": "かんこくじん", "options": [{"en": "Korean person", "ar": "شخص كوري"}, {"en": "Chinese person", "ar": "شخص صيني"}, {"en": "Korean language", "ar": "اللغة الكورية"}, {"en": "Japanese person", "ar": "شخص ياباني"}], "answer": 0},
+    {"type": "listen", "say": "ろくじゅうご", "options": ["56", "605", "16", "65"], "answer": 3},
+    {"type": "listen", "say": "ゼロきゅうゼロの いちにさんよんの ごろくななはち", "options": ["080-1234-5678", "090-1234-5678", "090-1243-5678", "090-1234-5687"], "answer": 1}
+  ]
+}

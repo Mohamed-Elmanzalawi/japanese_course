@@ -1,0 +1,35 @@
+@keyframes pageIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+html[dir="rtl"] .qcard { animation-name: slideInRtl; }
+@keyframes slideInRtl { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes popIn { 0% { opacity: 0; transform: scale(.6); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+@keyframes dropIn { 0% { opacity: 0; transform: translateY(-40px) rotate(-8deg); } 100% { opacity: 1; transform: none; } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(6deg); } }
+@keyframes glow { 0%, 100% { box-shadow: 0 6px 0 var(--red-d), 0 0 0 0 rgba(232, 80, 91, .5); } 50% { box-shadow: 0 6px 0 var(--red-d), 0 0 0 14px rgba(232, 80, 91, 0); } }
+@keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(232, 80, 91, .5); } 100% { box-shadow: 0 0 0 14px rgba(232, 80, 91, 0); } }
+@keyframes xpUp { 0% { opacity: 0; transform: translateY(0) scale(.6); } 20% { opacity: 1; transform: translateY(-10px) scale(1.2); } 100% { opacity: 0; transform: translateY(-80px) scale(1); } }
+@keyframes burst { to { transform: scale(2.2); opacity: 0; } }
+@keyframes swing { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes petal { 0% { transform: translate(0, -10%) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(-60px, 110vh) rotate(540deg); opacity: .2; } }
+@keyframes wave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-18deg); } 75% { transform: rotate(14deg); } }
+@keyframes bow { 0%, 60%, 100% { transform: rotate(0); } 30% { transform: rotate(18deg); } }
+@keyframes drift { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes steam { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: .8; } 100% { opacity: 0; transform: translateY(-16px); } }
+
+/* scene helpers (used by inline SVG scenes) */
+.anim-wave { animation: wave 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.anim-bow { animation: bow 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.anim-bob { animation: bob 3s ease-in-out infinite; transform-box: fill-box; }
+.anim-drift { animation: drift 9s ease-in-out infinite alternate; }
+.anim-blink { animation: blink 4s infinite; transform-box: fill-box; transform-origin: center; }
+.anim-steam { animation: steam 2.4s ease-out infinite; }
+.anim-swing { animation: swing 3s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
+.petal { position: fixed; top: -20px; z-index: 0; pointer-events: none; width: 12px; height: 10px; background: #ffc0cf; border-radius: 12px 0 12px 0; animation: petal linear forwards; opacity: .9; }

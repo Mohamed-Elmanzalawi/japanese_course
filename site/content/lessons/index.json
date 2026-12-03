@@ -1,0 +1,19 @@
+{
+  "lessons": [
+    {"id": "l00", "num": 0, "emoji": "👋", "jp": "あいさつ", "title": {"en": "Greetings & First Words", "ar": "التحيات والكلمات الأولى"}},
+    {"id": "l01", "num": 1, "emoji": "🧑‍🎓", "jp": "はじめまして", "title": {"en": "Introducing Yourself", "ar": "التعريف بالنفس"}},
+    {"id": "l02", "num": 2, "emoji": "🛍️", "jp": "かいもの", "title": {"en": "Shopping & Things", "ar": "التسوّق والأشياء"}},
+    {"id": "l03", "num": 3, "emoji": "🎬", "jp": "よてい", "title": {"en": "Plans & Daily Life", "ar": "الخطط والحياة اليومية"}}
+  ],
+  "comingSoon": [
+    {"num": 4, "emoji": "🗓️", "title": {"en": "Past tense & where things are", "ar": "الماضي وأماكن الأشياء"}},
+    {"num": 5, "emoji": "🏝️", "title": {"en": "Adjectives & travel", "ar": "الصفات والسفر"}},
+    {"num": 6, "emoji": "📅", "title": {"en": "The te-form", "ar": "صيغة て"}},
+    {"num": 7, "emoji": "👨‍👩‍👧", "title": {"en": "Family & describing people", "ar": "العائلة ووصف الأشخاص"}},
+    {"num": 8, "emoji": "🍢", "title": {"en": "Short forms & parties", "ar": "الصيغ القصيرة والحفلات"}},
+    {"num": 9, "emoji": "🎭", "title": {"en": "Past short forms", "ar": "صيغ الماضي القصيرة"}},
+    {"num": 10, "emoji": "❄️", "title": {"en": "Comparisons & holiday plans", "ar": "المقارنة وخطط العطلة"}},
+    {"num": 11, "emoji": "🎒", "title": {"en": "Wishes & experiences", "ar": "الرغبات والتجارب"}},
+    {"num": 12, "emoji": "🤒", "title": {"en": "Feeling sick & advice", "ar": "المرض والنصائح"}}
+  ]
+}

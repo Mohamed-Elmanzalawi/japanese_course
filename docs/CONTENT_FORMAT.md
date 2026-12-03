@@ -1,0 +1,77 @@
+# Lesson content format
+
+Each lesson lives in `site/content/lessons/lNN.json` (for example `l01.json`) and is listed in `site/content/lessons/index.json`.
+
+## Copyright rule (important)
+All text is **original**. The lessons follow the *topics and grammar order* of Genki I (3rd ed.), but nothing is copied from the book: no dialogues, exercises, example sentences or explanations. Write fresh vocabulary lists, examples and dialogues with your own characters. Use the `book` field to point learners back to the book.
+
+## Bilingual text
+Any human-language string is an object: `{"en": "...", "ar": "..."}`. Arabic is Modern Standard Arabic. Japanese strings are plain strings.
+`explain`/`body` may contain simple HTML: `<b>`, `<i>`, `<br>`, `<span class="jp">日本語</span>`.
+
+## Top level
+```json
+{
+  "id": "l01",
+  "num": 1,
+  "title": {"en": "Introducing Yourself", "ar": "التعريف بالنفس"},
+  "jp": "はじめまして",
+  "book": "Genki I · Lesson 1",
+  "scene": "campus",                 // greet | campus | shop | plans
+  "goals": [{"en": "...", "ar": "..."}],              // 3–5 can-do goals
+  "dialogue": { "title": {...}, "lines": [ DialogueLine ] },   // 6–10 lines, original characters
+  "vocab": [ Vocab ],                // 30–45 items
+  "grammar": [ Grammar ],            // 4–6 points
+  "culture": {"emoji": "🙇", "title": {...}, "body": {...}},
+  "practice": [ PracticeItem ]       // 40+ items, mixed types
+}
+```
+
+### DialogueLine
+```json
+{"speaker": "a", "name": "Yui", "jp": "はじめまして。ユイです。", "kana": "はじめまして。ゆいです。",
+ "romaji": "hajimemashite. yui desu.", "en": "Nice to meet you. I'm Yui.", "ar": "تشرفت بمعرفتك. أنا يوي."}
+```
+`speaker` is `"a"` or `"b"`. Use original characters: **Yui** (Japanese student, speaker a), **Omar** (international student from Egypt, speaker b), **Ken** (Japanese), **Ms. Tanaka / たなかせんせい** (teacher), **Lina** (from Jordan).
+
+### Vocab
+```json
+{"id": "l01v001", "jp": "学生", "kana": "がくせい", "romaji": "gakusei",
+ "en": "student", "ar": "طالب", "emoji": "🧑‍🎓", "cat": "people"}
+```
+- `id`: `lNNv` plus 3 digits, unique.
+- `jp`: the usual written form (kanji if commonly used at this level, else kana). `kana`: full reading in hiragana (katakana for loanwords).
+- `romaji`: wāpuro style, matching the kana spelling exactly (がっこう → `gakkou`, せんせい → `sensei`, ん before a vowel/y → `n'`). Learners type this.
+- `emoji`: one emoji picture (required, as visual help).
+- `cat`: free short tag (people, places, time, things, verbs, adjectives, expressions, numbers, countries, …).
+- Verbs add `"verb": "u" | "ru" | "irr"` and `"masu": "おきます"`. Use the dictionary form for `jp`/`kana`.
+
+### Grammar
+```json
+{
+  "id": "l01g1",
+  "title": {"en": "X は Y です: \"X is Y\"", "ar": "..."},
+  "pattern": "X は Y です",
+  "book": "Lesson 1 · Grammar 1",
+  "explain": {"en": "2–4 short friendly sentences…", "ar": "..."},
+  "tips": [{"en": "...", "ar": "..."}],
+  "examples": [
+    {"parts": [{"t": "わたし", "k": "noun"}, {"t": "は", "k": "particle"},
+               {"t": "がくせい", "k": "noun"}, {"t": "です", "k": "copula"}],
+     "romaji": "watashi wa gakusei desu", "en": "I am a student.", "ar": "أنا طالب."}
+  ],
+  "check": PracticeItem
+}
+```
+Part kinds `k`: `noun | particle | verb | copula | adj | question | time | number | other`. Write examples in kana (with kanji only for words given in `vocab` as kanji). 3–5 examples each.
+
+### PracticeItem (all may add `"hint": {"en","ar"}`)
+| type | fields |
+|---|---|
+| `mc` | `prompt` {en,ar}, optional `jp` (big Japanese text), `options` (array of Japanese strings **or** {en,ar} objects), `answer` (index) |
+| `fill` | `jp` with one blank written `＿＿`, `options` (Japanese strings), `answer` (index), `en`, `ar` (meaning of the full sentence) |
+| `order` | `tiles` (Japanese chunks in the **correct** order; shuffled at runtime; 3–7 tiles), `en`, `ar` |
+| `type` | `prompt` {en,ar}, `answer` (hiragana/katakana string), optional `alts` (other accepted kana answers). The learner types romaji and it converts to kana |
+| `listen` | `say` (Japanese spoken by TTS), `options` (Japanese strings or {en,ar}), `answer` (index) |
+
+Aim for a mix of roughly 12 mc, 10 fill, 8 order, 6 type, 6 listen. Keep sentences short and only use vocabulary from this lesson or earlier lessons.
