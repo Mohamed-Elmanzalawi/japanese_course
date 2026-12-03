@@ -20,17 +20,35 @@ export function toast(msg, { action, onAction, ms = 4000 } = {}) {
 
 export function modal(html, { onClose, dismissable = true } = {}) {
   const root = document.getElementById('modal-root');
+  const opener = document.activeElement; // focus goes back here on close
   const back = document.createElement('div');
   back.className = 'modal-back';
-  back.innerHTML = `<div class="modal" role="dialog" aria-modal="true">${html}</div>`;
-  const close = () => { back.remove(); document.removeEventListener('keydown', onKey); onClose?.(); };
-  const onKey = e => { if (e.key === 'Escape' && dismissable) close(); };
+  back.innerHTML = `<div class="modal" role="dialog" aria-modal="true" tabindex="-1">${html}</div>`;
+  const dlg = back.firstElementChild;
+  const title = dlg.querySelector('h1, h2, h3');
+  if (title) { title.id ||= `dlg-${Date.now()}`; dlg.setAttribute('aria-labelledby', title.id); }
+  let closed = false;
+  const close = () => {
+    if (closed) return; closed = true;
+    back.remove(); document.removeEventListener('keydown', onKey); onClose?.();
+    if (opener?.isConnected) opener.focus?.({ preventScroll: true });
+  };
+  const onKey = e => {
+    if (e.key === 'Escape' && dismissable) return close();
+    if (e.key !== 'Tab') return;
+    // keep keyboard focus inside the dialog
+    const f = [...dlg.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter(x => !x.disabled);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === dlg)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  };
   if (dismissable) back.addEventListener('click', e => { if (e.target === back) close(); });
   document.addEventListener('keydown', onKey);
   root.append(back);
   back.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', close));
   back.querySelector('button, a')?.focus();
-  return { el: back.firstElementChild, close };
+  return { el: dlg, close };
 }
 
 export function xpFloat(n, from) {
@@ -38,6 +56,7 @@ export function xpFloat(n, from) {
   const f = document.createElement('div');
   f.className = 'xp-float';
   f.textContent = `+${n} XP`;
+  f.setAttribute('aria-hidden', 'true');
   f.style.left = `${r.left + r.width / 2 - 30}px`;
   f.style.top = `${r.top - 10}px`;
   document.body.append(f);
@@ -75,7 +94,7 @@ export function confetti(amount = 140) {
       ctx.restore();
     }
     if (alive && parts[0].life < 180) raf = requestAnimationFrame(tick);
-    else ctx.clearRect(0, 0, innerWidth, innerHeight);
+    else { c.width = 0; c.height = 0; } // free the (large) bitmap when done
   };
   tick();
 }

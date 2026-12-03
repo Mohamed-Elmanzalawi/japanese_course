@@ -65,7 +65,8 @@
     "startQuiz": "Start quiz",
     "best": "Best score: {p}%",
     "completed": "Lesson complete!",
-    "notFound": "Lesson not found."
+    "notFound": "Lesson not found.",
+    "verbKind": "{k}-verb"
   },
   "kinds": {
     "noun": "noun",
@@ -133,7 +134,9 @@
     "priceQ": "How do you say this price?",
     "verbQ": "Choose the {form} form",
     "aff": "polite (ます)",
-    "neg": "negative (ません)"
+    "neg": "negative (ません)",
+    "card": "Card {n}",
+    "romajiPh": "romaji…"
   },
   "kana": {
     "title": "Hiragana & Katakana",
@@ -185,7 +188,8 @@
     "close": "Close"
   },
   "tts": {
-    "noVoice": "No Japanese voice found on this device. Install one (e.g. in system language settings) to hear audio. Chrome and Safari usually include one."
+    "noVoice": "No Japanese voice found on this device. Install one (e.g. in system language settings) to hear audio. Chrome and Safari usually include one.",
+    "play": "Play"
   },
   "update": {
     "ready": "New content is available!",
@@ -265,6 +269,55 @@
     "dateQuiz": "How do you read this date?",
     "quizTime": "Time quiz",
     "quizCal": "Days & months quiz",
-    "quizNum": "Numbers quiz"
+    "quizNum": "Numbers quiz",
+    "min": "{n} min"
+  },
+  "error": {
+    "notFound": "Page not found.",
+    "home": "Go home",
+    "load": "Couldn't load this page.",
+    "offline": "You're offline.",
+    "hint": "Check your connection, then try again.",
+    "retry": "Try again",
+    "storage": "Your browser isn't letting this site save progress, so it will be lost when you close the page."
+  },
+  "lang": {
+    "switchTitle": "Switch language?",
+    "switchBody": "This restarts the exercise you're doing.",
+    "stay": "Stay",
+    "switch": "Switch"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "main": "Main",
+    "settings": "Settings",
+    "language": "Language",
+    "streak": "Day streak",
+    "xp": "XP points",
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "vocabCat": {
+    "greetings": "Greetings",
+    "expressions": "Expressions",
+    "people": "People",
+    "countries": "Countries",
+    "languages": "Languages",
+    "school": "School",
+    "classroom": "Classroom",
+    "numbers": "Numbers",
+    "time": "Time",
+    "question words": "Question words",
+    "pointing words": "Pointing words",
+    "things": "Things",
+    "food": "Food",
+    "food & drink": "Food & drink",
+    "meals": "Meals",
+    "places": "Places",
+    "home": "Home",
+    "sports": "Sports",
+    "verbs": "Verbs",
+    "adverbs": "Adverbs",
+    "suffixes": "Suffixes"
   }
 }

@@ -16,13 +16,26 @@ const blank = () => ({
 let state;
 try { state = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }
 catch { state = blank(); }
-state.settings = Object.assign(blank().settings, state.settings);
+// repair anything missing or of the wrong type (old or hand-edited data)
+{
+  const b = blank();
+  for (const k of Object.keys(b)) {
+    if (typeof state[k] !== typeof b[k] || (b[k] && typeof b[k] === 'object' && (!state[k] || Array.isArray(state[k])))) state[k] = b[k];
+  }
+  state.settings = Object.assign(b.settings, state.settings);
+  state.streak = Object.assign(b.streak, state.streak);
+}
 
 const listeners = new Set();
 export const onChange = fn => listeners.add(fn);
+let saveFailed = false;
 function save() {
-  localStorage.setItem(KEY, JSON.stringify(state));
-  listeners.forEach(fn => fn(state));
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch {
+    // storage blocked or full: keep going in memory, and say so once
+    if (!saveFailed) { saveFailed = true; dispatchEvent(new Event('jc:storage-failed')); }
+  }
+  listeners.forEach(fn => { try { fn(state); } catch (e) { console.error(e); } });
 }
 export const get = () => state;
 

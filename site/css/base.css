@@ -3,10 +3,12 @@
   --bg2: #fff;
   --ink: #1f2a44;
   --ink2: #56607a;
-  --muted: #8a93a8;
+  --muted: #626b80;        /* ≥4.5:1 on the page background */
   --line: #ece3d8;
   --red: #e8505b;
   --red-d: #c93a46;
+  --btn-red: #d63c48;      /* button fill: white text stays readable (≥4.5:1) */
+  --btn-red-d: #ad2a36;
   --pink: #ff8fab;
   --teal: #13b5a5;
   --blue: #3a86ff;
@@ -36,7 +38,10 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* headings that receive focus after a page change: no box around them */
+[tabindex="-1"]:focus { outline: none; }
 body {
   margin: 0;
   overflow-x: hidden;

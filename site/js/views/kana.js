@@ -1,6 +1,6 @@
 // Hiragana / Katakana: charts, stroke-order player, drills and games.
 import { t } from '../i18n.js';
-import { esc, getJSON, shuffle, sample, pick, choices } from '../util.js';
+import { esc, getJSON, shuffle, sample, pick, choices, smooth } from '../util.js';
 import * as store from '../store.js';
 import { speak, speakBtn, bindSpeak } from '../tts.js';
 import { modal } from '../components/ui.js';
@@ -64,13 +64,15 @@ export async function renderKana(app, route) {
 
   // --- row picker ---
   const rows = ['basic', 'dakuten', 'yoon'].flatMap(g => data[g].map(r => ({ id: `${g}:${r.id}`, label: r[script].find(Boolean) })));
-  let chosen = new Set(JSON.parse(localStorage.getItem(ROW_KEY + script) || 'null') || data.basic.slice(0, 5).map(r => `basic:${r.id}`));
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(ROW_KEY + script) || 'null'); } catch { /* blocked or corrupt */ }
+  let chosen = new Set(Array.isArray(saved) ? saved : data.basic.slice(0, 5).map(r => `basic:${r.id}`));
   const rowBox = app.querySelector('[data-rows]');
   const drawRows = () => {
     rowBox.innerHTML = rows.map(r => `<label><input type="checkbox" value="${r.id}" ${chosen.has(r.id) ? 'checked' : ''}><span lang="ja">${r.label}</span></label>`).join('');
     rowBox.querySelectorAll('input').forEach(i => i.onchange = () => { i.checked ? chosen.add(i.value) : chosen.delete(i.value); save(); });
   };
-  const save = () => localStorage.setItem(ROW_KEY + script, JSON.stringify([...chosen]));
+  const save = () => { try { localStorage.setItem(ROW_KEY + script, JSON.stringify([...chosen])); } catch { /* not saved */ } };
   app.querySelector('[data-all]').onclick = () => { chosen = new Set(rows.map(r => r.id)); save(); drawRows(); };
   app.querySelector('[data-none]').onclick = () => { chosen = new Set(); save(); drawRows(); };
   drawRows();
@@ -105,7 +107,7 @@ export async function renderKana(app, route) {
       return { type: 'mc', prompt: { en: q, ar: q }, options: c.options.map(o => o.ch), answer: c.answer, _ch: k.ch };
     });
     cleanup = runQuiz(stage, items, { xpEach: 2, onAnswer: record, again: () => startDrill(kind), onDone: res => { if (res.quit) stage.innerHTML = ''; refreshMastery(); } });
-    stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    stage.scrollIntoView({ behavior: smooth(), block: 'start' });
   };
   const refreshMastery = () => grid.querySelectorAll('.kcell[data-ch]').forEach(c => { c.dataset.m = store.kanaMastery(c.dataset.ch) ?? ''; });
   app.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {
@@ -113,11 +115,11 @@ export async function renderKana(app, route) {
     if (d === 'memory') {
       cleanup?.();
       cleanup = memoryGame(stage, { pairs: sample(pool(), 8).map(k => ({ a: k.ch, b: k.r, say: k.ch })) });
-      stage.scrollIntoView({ behavior: 'smooth' });
+      stage.scrollIntoView({ behavior: smooth() });
     } else if (d === 'rain') {
       cleanup?.();
       cleanup = kanaRain(stage, { pool: pool() });
-      stage.scrollIntoView({ behavior: 'smooth' });
+      stage.scrollIntoView({ behavior: smooth() });
     } else startDrill(d);
   });
 

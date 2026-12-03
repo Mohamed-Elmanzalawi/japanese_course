@@ -1,4 +1,6 @@
 import { stopSpeech } from './tts.js';
+import { t } from './i18n.js';
+import { esc } from './util.js';
 
 // Minimal hash router: #/lesson/l01/vocab → { name: 'lesson', parts: ['l01','vocab'] }
 const routes = new Map();
@@ -15,8 +17,23 @@ export function parse() {
   return { name: parts[0] || 'home', parts: parts.slice(1), query: new URLSearchParams(qs || '') };
 }
 
+/** "Page not found" with a way home. */
+export function notFoundView(app) {
+  app.innerHTML = `<div class="empty-state"><span class="big">🤔</span><h2>${esc(t('error.notFound'))}</h2>
+    <p><a class="btn" href="#/">${esc(t('error.home'))}</a></p></div>`;
+}
+/** Couldn't load (usually offline): explain and offer a retry. */
+export function loadErrorView(app, e) {
+  if (e) console.error(e);
+  app.innerHTML = `<div class="empty-state"><span class="big">📡</span><h2>${esc(t(navigator.onLine === false ? 'error.offline' : 'error.load'))}</h2>
+    <p class="muted small">${esc(t('error.hint'))}</p>
+    <p><button class="btn" data-retry>↻ ${esc(t('error.retry'))}</button> <a class="btn secondary" href="#/">${esc(t('error.home'))}</a></p></div>`;
+  app.querySelector('[data-retry]').onclick = () => render();
+}
+
 export async function render() {
-  const r = parse();
+  let r;
+  try { r = parse(); } catch { r = { name: '?', parts: [], query: new URLSearchParams() }; } // malformed %-escape
   const app = document.getElementById('app');
   if (typeof cleanup === 'function') { try { cleanup(); } catch {} }
   cleanup = null;
@@ -28,13 +45,19 @@ export async function render() {
   try {
     cleanup = await view(app, r);
   } catch (e) {
-    console.error(e);
-    app.innerHTML = `<div class="empty-state"><span class="big">😵</span><p>Something went wrong loading this page.</p><pre class="small muted">${String(e.message || e)}</pre></div>`;
+    loadErrorView(app, e);
   }
 }
 
+// After moving to another page, put keyboard / screen-reader focus on its heading.
+function focusPage() {
+  const h = document.querySelector('#app h1, #app h2') || document.getElementById('app');
+  if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
+  h.focus({ preventScroll: true });
+}
+
 export function start() {
-  addEventListener('hashchange', () => { render(); scrollTo({ top: 0 }); });
+  addEventListener('hashchange', async () => { scrollTo({ top: 0 }); await render(); focusPage(); });
   render();
 }
 export const go = hash => { location.hash = hash; };

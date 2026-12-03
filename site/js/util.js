@@ -68,3 +68,5 @@ export async function getJSON(path) {
 
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** 'smooth', or 'auto' when the device asks for less motion. */
+export const smooth = () => (reducedMotion() ? 'auto' : 'smooth');

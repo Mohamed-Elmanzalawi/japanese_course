@@ -1,6 +1,6 @@
 // Lesson page: Intro · Vocabulary · Grammar · Practice · Quiz · Games
 import { t } from '../i18n.js';
-import { esc, L, jp, getJSON, shuffle, sample, choices } from '../util.js';
+import { esc, L, jp, getJSON, shuffle, sample, choices, smooth } from '../util.js';
 import * as store from '../store.js';
 import { speak, speakBtn, bindSpeak } from '../tts.js';
 import { scene } from '../components/scenes.js';
@@ -8,15 +8,23 @@ import { ring, animateRings, confetti, petals, xpFloat, toast } from '../compone
 import { bookBadge } from '../components/book-reminder.js';
 import { runQuiz, renderItem } from '../components/quiz.js';
 import { gameMenu } from '../games/index.js';
+import { notFoundView, loadErrorView } from '../router.js';
 
 const TABS = store.TABS;
+// vocab category label in the current language (falls back to the raw name)
+const catName = c => { const k = `vocabCat.${c}`, v = t(k); return v === k ? c : v; };
+const verbKind = k => t('lesson.verbKind', { k });
 
 export async function renderLesson(app, route) {
   const [id, tabRaw] = route.parts;
   const tab = TABS.includes(tabRaw) ? tabRaw : 'intro';
   let data;
-  try { data = await getJSON(`content/lessons/${id}.json`); }
-  catch { app.innerHTML = `<div class="empty-state"><span class="big">🤔</span><p>${esc(t('lesson.notFound'))}</p></div>`; return; }
+  try {
+    // only ids listed in the lesson index (never a path or markup from the URL)
+    const known = (await getJSON('content/lessons/index.json')).lessons.map(l => l.id);
+    if (!/^[a-z0-9_-]+$/.test(id || '') || !known.includes(id)) return notFoundView(app);
+    data = await getJSON(`content/lessons/${id}.json`);
+  } catch (e) { return loadErrorView(app, e); }
 
   const st = store.lesson(id);
   app.innerHTML = `
@@ -34,11 +42,14 @@ export async function renderLesson(app, route) {
   app.querySelector('.tabs a.active')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 
   const body = app.querySelector('[data-body]');
+  let left = false; // set when the learner leaves; late timers then do nothing
   const complete = (k, from) => {
+    if (left) return;
     if (store.markTab(id, k)) {
       store.addXP(10); xpFloat(10, from);
       app.querySelector(`.tabs a[href$="/${k}"]`)?.classList.add('done');
-      app.querySelector('[data-ring]').innerHTML = ring(store.lessonPct(id));
+      const r = app.querySelector('[data-ring]');
+      if (r) r.innerHTML = ring(store.lessonPct(id));
       animateRings(app);
     }
   };
@@ -47,7 +58,8 @@ export async function renderLesson(app, route) {
     return n ? `<div class="center" style="margin:2rem 0"><a class="btn" href="#/lesson/${id}/${n}">${esc(t('lesson.next', { tab: t('lesson.' + n) }))} →</a></div>` : '';
   };
   const ctx = { data, id, body, complete, nextBtn };
-  return ({ intro, vocab, grammar, practice, quiz, games })[tab](ctx);
+  const stop = await ({ intro, vocab, grammar, practice, quiz, games })[tab](ctx);
+  return () => { left = true; if (typeof stop === 'function') stop(); };
 }
 
 // ---------------- Intro ----------------
@@ -86,7 +98,7 @@ async function intro({ data, body, complete, nextBtn }) {
     stop = false;
     const rows = body.querySelectorAll('[data-line]');
     for (let i = 0; i < d.lines.length && !stop; i++) {
-      rows[i].scrollIntoView({ block: 'center', behavior: 'smooth' });
+      rows[i].scrollIntoView({ block: 'center', behavior: smooth() });
       rows[i].querySelector('.bubble').style.boxShadow = '0 0 0 3px var(--yellow)';
       await speak(d.lines[i].kana || d.lines[i].jp, { btn: rows[i].querySelector('.speak'), voice: who(d.lines[i].name).key });
       rows[i].querySelector('.bubble').style.boxShadow = '';
@@ -117,10 +129,10 @@ function vocab({ data, id, body, complete, nextBtn }) {
     body.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mode = b.dataset.m; render(); });
     const v = body.querySelector('[data-v]');
     if (mode === 'list') {
-      v.innerHTML = cats.map(c => `<h3 style="margin-top:1.2rem;text-transform:capitalize">${esc(c)}</h3><div class="vlist">${
+      v.innerHTML = cats.map(c => `<h3 style="margin-top:1.2rem">${esc(catName(c))}</h3><div class="vlist">${
         words.filter(w => w.cat === c).map((w, k) => `<div class="vitem" style="--i:${k}"><span class="e">${w.emoji || '•'}</span>
           <div><div class="w" lang="ja">${w.jp !== w.kana ? `<ruby>${esc(w.jp)}<rt>${esc(w.kana)}</rt></ruby>` : esc(w.jp)}</div>
-          <div class="romaji">${esc(w.romaji)}</div><div class="m">${esc(L(w))}${w.verb ? ` · <span class="chip">${esc(w.verb)}-verb · ${jp(w.masu)}</span>` : ''}</div></div>
+          <div class="romaji">${esc(w.romaji)}</div><div class="m">${esc(L(w))}${w.verb ? ` · <span class="chip">${esc(verbKind(w.verb))} · ${jp(w.masu)}</span>` : ''}</div></div>
           ${speakBtn(w.kana)}</div>`).join('')}</div>`).join('');
       bindSpeak(v);
       words.forEach(w => store.srsSeen(w.id));
@@ -134,7 +146,7 @@ function vocab({ data, id, body, complete, nextBtn }) {
         <div class="flash-face front"><div class="flash-emoji">${w.emoji || ''}</div><div class="flash-word" lang="ja">${esc(w.jp)}</div>
           ${w.jp !== w.kana ? `<div class="jp muted">${esc(w.kana)}</div>` : ''}<div class="romaji">${esc(w.romaji)}</div><span class="tap">↻ ${esc(t('lesson.flip'))}</span></div>
         <div class="flash-face back"><div class="flash-emoji">${w.emoji || ''}</div><div class="flash-meaning">${esc(L(w))}</div>
-          ${w.verb ? `<div class="chip">${esc(w.verb)}-verb → ${jp(w.masu)}</div>` : ''}<div class="jp muted">${esc(w.jp)}</div></div>
+          ${w.verb ? `<div class="chip">${esc(verbKind(w.verb))} → ${jp(w.masu)}</div>` : ''}<div class="jp muted">${esc(w.jp)}</div></div>
       </div></div>
       <div class="deck-nav">
         <button class="btn secondary small" data-prev ${i === 0 ? 'disabled' : ''}>←</button>
@@ -174,7 +186,7 @@ function grammar({ data, body, complete, nextBtn }) {
   const checked = new Set();
   body.innerHTML = `<div class="row small" style="margin-bottom:.8rem;gap:.4rem"><span class="muted">${esc(t('basics.seeAlso'))}</span>
       ${[['structure', '🧱'], ['particles', '🔗'], ['numbers', '🔢'], ['time', '🕒']].map(([k, i]) => `<a class="chip" href="#/basics/${k}" style="text-decoration:none">${i} ${esc(t('basics.' + k))}</a>`).join('')}</div>
-    <div class="legend">${kinds.map(k => `<span style="background:var(--k-${k})">${esc(t('kinds.' + k))}</span>`).join('')}</div>
+    <div class="legend">${kinds.map(k => `<span style="--c:var(--k-${k})">${esc(t('kinds.' + k))}</span>`).join('')}</div>
     ${data.grammar.map((g, gi) => `<article class="card gcard" style="animation-delay:${gi * 120}ms" data-g="${gi}">
       <h3><span class="gnum">${gi + 1}</span>${esc(L(g.title))}<span class="spacer"></span>${g.book ? `<span class="badge book">📖 ${esc(g.book)}</span>` : ''}</h3>
       ${g.pattern ? `<div class="pattern" lang="ja">${esc(g.pattern)}</div>` : ''}
@@ -193,9 +205,9 @@ function grammar({ data, body, complete, nextBtn }) {
       const ex = g.examples[k];
       box.innerHTML = `<div class="sentence">${ex.parts.map((p, pi) => `<span class="part" data-k="${p.k}" style="--i:${pi}" lang="ja">${esc(p.t)}<small>${esc(t('kinds.' + p.k))}</small></span>`).join('')}</div>
         <div class="ex-tr"><div class="romaji">${esc(ex.romaji)}</div><b>${esc(L(ex))}</b></div>
-        <div class="ex-nav"><button class="btn secondary small" data-p aria-label="previous">‹</button>${speakBtn(ex.parts.map(p => p.t).join(''))}
+        <div class="ex-nav"><button class="btn secondary small" data-p aria-label="${esc(t('a11y.prev'))}">‹</button>${speakBtn(ex.parts.map(p => p.t).join(''))}
           <div class="dots">${g.examples.map((_, d) => `<i class="${d === k ? 'on' : ''}"></i>`).join('')}</div>
-          <button class="btn secondary small" data-n aria-label="next">›</button></div>`;
+          <button class="btn secondary small" data-n aria-label="${esc(t('a11y.next'))}">›</button></div>`;
       bindSpeak(box);
       box.querySelector('[data-p]').onclick = () => { k = (k - 1 + g.examples.length) % g.examples.length; show(); };
       box.querySelector('[data-n]').onclick = () => { k = (k + 1) % g.examples.length; show(); };

@@ -1,18 +1,16 @@
 // Entry point: wires the header, router, language switch and updater.
-import { initI18n, setLang, onLang, t } from './i18n.js';
-import { route, fallback, start, render } from './router.js';
+import { initI18n, setLang, onLang, t, lang } from './i18n.js';
+import { route, fallback, start, render, notFoundView } from './router.js';
 import * as store from './store.js';
 import { initUpdater } from './updater.js';
-import { modal } from './components/ui.js';
+import { modal, toast } from './components/ui.js';
 import { showBookReminder } from './components/book-reminder.js';
 import { speak } from './tts.js';
 import { esc } from './util.js';
 import { renderHome, renderLessons } from './views/home.js';
-import { renderLesson } from './views/lesson.js';
-import { renderKana } from './views/kana.js';
-import { renderReview } from './views/review.js';
-import { renderAbout } from './views/about.js';
-import { renderBasics } from './views/basics.js';
+
+// Other pages load their code the first time they're opened.
+const lazy = (load, name) => async (app, r) => (await load())[name](app, r);
 
 function updateHeader() {
   document.querySelector('#xp b').textContent = store.get().xp;
@@ -33,22 +31,48 @@ function openSettings() {
   });
   m.el.querySelector('[data-test]').onclick = () => speak('こんにちは。にほんごを べんきょうしましょう。');
   m.el.querySelector('[data-reset]').onclick = () => {
-    if (confirm(t('settings.resetConfirm'))) { store.resetAll(); localStorage.removeItem('jc.kanaRowsh'); localStorage.removeItem('jc.kanaRowsk'); m.close(); render(); }
+    if (confirm(t('settings.resetConfirm'))) { store.resetAll(); try { localStorage.removeItem('jc.kanaRowsh'); localStorage.removeItem('jc.kanaRowsk'); } catch {} m.close(); render(); }
   };
 }
 
+// Switching language re-draws the page, which would restart a running exercise: ask first.
+function confirmLeave() {
+  return new Promise(resolve => {
+    let ok = false;
+    const m = modal(`<h2 id="dlg-title">🌐 ${esc(t('lang.switchTitle'))}</h2><p>${esc(t('lang.switchBody'))}</p>
+      <div class="row" style="margin-top:1rem"><span class="spacer"></span><button class="btn secondary small" data-close>${esc(t('lang.stay'))}</button>
+      <button class="btn small" data-go>${esc(t('lang.switch'))}</button></div>`, { onClose: () => resolve(ok) });
+    m.el.querySelector('[data-go]').onclick = () => { ok = true; m.close(); };
+  });
+}
+
+async function switchLang(code) {
+  if (code === lang()) return;
+  if (document.body.dataset.busy && !(await confirmLeave())) return;
+  if (!(await setLang(code))) toast(t('error.offline'));
+}
+
+// Shown if even the interface text can't load (usually: offline on a first visit).
+function startupError() {
+  document.getElementById('app').innerHTML = `<div class="empty-state"><span class="big">📡</span>
+    <h2>Couldn't load the site. Check your connection.</h2><h2 lang="ar" dir="rtl">مش قادرين نحمّل الموقع. اتأكد من النت.</h2>
+    <p><button class="btn" data-retry>↻ Try again · جرّب تاني</button></p></div>`;
+  document.querySelector('[data-retry]').onclick = () => location.reload();
+}
+
 async function main() {
-  await initI18n();
+  try { await initI18n(); } catch (e) { console.error(e); startupError(); return; }
   route('home', renderHome);
   route('lessons', renderLessons);
-  route('lesson', renderLesson);
-  route('kana', renderKana);
-  route('review', renderReview);
-  route('about', renderAbout);
-  route('basics', renderBasics);
-  fallback(renderHome);
+  route('lesson', lazy(() => import('./views/lesson.js'), 'renderLesson'));
+  route('kana', lazy(() => import('./views/kana.js'), 'renderKana'));
+  route('review', lazy(() => import('./views/review.js'), 'renderReview'));
+  route('about', lazy(() => import('./views/about.js'), 'renderAbout'));
+  route('basics', lazy(() => import('./views/basics.js'), 'renderBasics'));
+  fallback(notFoundView);
+  addEventListener('jc:storage-failed', () => toast(t('error.storage'), { ms: 9000 }));
 
-  document.querySelectorAll('.langswitch button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  document.querySelectorAll('.langswitch button').forEach(b => b.addEventListener('click', () => switchLang(b.dataset.lang)));
   document.getElementById('settingsBtn').addEventListener('click', openSettings);
   onLang(() => render());
   store.onChange(updateHeader);

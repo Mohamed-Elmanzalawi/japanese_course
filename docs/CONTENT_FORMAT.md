@@ -54,6 +54,7 @@ To add a character, give them a voice that **no other character (and not the nar
  "en": "student", "ar": "طالب", "emoji": "🧑‍🎓", "cat": "people"}
 ```
 - `id`: `lNNv` plus 3 digits, unique.
+- `cat`: the heading the word is listed under. A new category also needs its label under `"vocabCat"` in `site/i18n/en.json` and `ar.json` (the validator checks this).
 - `jp`: the usual written form (kanji if commonly used at this level, else kana). `kana`: full reading in hiragana (katakana for loanwords).
 - `romaji`: wāpuro style, matching the kana spelling exactly (がっこう → `gakkou`, せんせい → `sensei`, ん before a vowel/y → `n'`). Learners type this.
 - `emoji`: one emoji picture (required, as visual help).

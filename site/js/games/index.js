@@ -1,6 +1,6 @@
 // Mini-games. Each game takes (root, opts) and returns a cleanup function.
 import { t } from '../i18n.js';
-import { esc, L, jp, shuffle, sample, pick, choices } from '../util.js';
+import { esc, L, jp, shuffle, sample, pick, choices, reducedMotion } from '../util.js';
 import * as store from '../store.js';
 import { speak } from '../tts.js';
 import { confetti, xpFloat } from '../components/ui.js';
@@ -42,7 +42,23 @@ export function gameMenu(root, lesson, onPlayed) {
   return () => cleanup?.();
 }
 
+/**
+ * One running game per spot on the page. Starting a game (including "Play again")
+ * stops the previous one there, and the returned cleanup always stops whichever
+ * game is currently running, so nothing keeps ticking after you leave.
+ */
+function own(root, stop) {
+  root._stopGame?.();
+  root._stopGame = stop;
+  return () => { const s = root._stopGame; root._stopGame = null; s?.(); };
+}
+
+const shake = (el, px, ms) => {
+  if (!reducedMotion()) el.animate([{ transform: `translateX(-${px}px)` }, { transform: `translateX(${px}px)` }, { transform: 'none' }], ms);
+};
+
 function finishCard(root, { emoji, title, score, again, xp }) {
+  if (!root.isConnected) return; // the learner already left this page
   document.body.dataset.busy = '';
   if (xp) { store.addXP(xp); }
   confetti(90);
@@ -58,13 +74,14 @@ export function memoryGame(root, { pairs, onEnd, jpBoth = false }) {
   let open = [], matched = 0, moves = 0, lock = false;
   const start = Date.now();
   root.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:.8rem"><b data-moves>${esc(t('games.moves', { n: 0 }))}</b><span class="timer" data-t>0s</span></div>
-    <div class="memory">${cards.map((c, k) => `<button class="mcard" data-k="${k}" style="animation:popIn .4s ${k * 30}ms var(--bounce) both"><div class="in">
+    <div class="memory">${cards.map((c, k) => `<button class="mcard" data-k="${k}" aria-label="${esc(t('games.card', { n: k + 1 }))}" style="animation:popIn .4s ${k * 30}ms var(--bounce) both"><div class="in">
       <div class="f">🌸</div><div class="b ${c.jp ? 'jp' : ''}" ${c.jp ? 'lang="ja"' : ''}>${esc(c.txt)}</div></div></button>`).join('')}</div>`;
   const timer = setInterval(() => { const n = root.querySelector('[data-t]'); if (n) n.textContent = `${Math.round((Date.now() - start) / 1000)}s`; }, 1000);
   root.querySelectorAll('.mcard').forEach(b => b.onclick = () => {
     if (lock || b.classList.contains('open') || b.classList.contains('matched')) return;
     const c = cards[+b.dataset.k];
     b.classList.add('open');
+    b.setAttribute('aria-label', c.txt); // hidden from screen readers until turned over
     if (c.jp) speak(c.say);
     open.push(b);
     if (open.length < 2) return;
@@ -80,10 +97,13 @@ export function memoryGame(root, { pairs, onEnd, jpBoth = false }) {
       }
     } else {
       lock = true;
-      setTimeout(() => { open.forEach(o => o.classList.remove('open')); open = []; lock = false; }, 900);
+      setTimeout(() => {
+        open.forEach(o => { o.classList.remove('open'); o.setAttribute('aria-label', t('games.card', { n: +o.dataset.k + 1 })); });
+        open = []; lock = false;
+      }, 900);
     }
   });
-  return () => { clearInterval(timer); document.body.dataset.busy = ''; };
+  return own(root, () => { clearInterval(timer); document.body.dataset.busy = ''; });
 }
 
 // ---------------- Timed question loop (shared by speed / clock / price / verbs) ----------------
@@ -116,7 +136,7 @@ export function timedLoop(root, { seconds = 60, makeItem, title, onEnd, again })
     });
   };
   next();
-  return () => { alive = false; clearInterval(timer); document.body.dataset.busy = ''; };
+  return own(root, () => { alive = false; clearInterval(timer); document.body.dataset.busy = ''; });
 }
 
 // ---------------- Speed round ----------------
@@ -202,7 +222,7 @@ export function kanaRain(root, { pool, onEnd }) {
   document.body.dataset.busy = '1';
   root.innerHTML = `<p class="muted center">${esc(t('games.howToRain'))}</p>
     <div class="rain"><div class="rain-hud"><span>⭐ <b data-s>0</b></span><span data-lv>❤️❤️❤️</span></div><div class="ground"></div></div>
-    <div class="typebox" style="margin-top:1rem"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="romaji…"></div>`;
+    <div class="typebox" style="margin-top:1rem"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t('games.romajiPh'))}"></div>`;
   const field = root.querySelector('.rain');
   const inp = root.querySelector('input');
   const drops = [];
@@ -219,7 +239,7 @@ export function kanaRain(root, { pool, onEnd }) {
   const loop = ts => {
     if (!alive) return;
     if (!last) last = ts;
-    const dt = (ts - last) / 1000; last = ts;
+    const dt = Math.min(0.1, (ts - last) / 1000); last = ts; // a background tab pauses frames: don't jump ahead
     spawnTimer += dt * 1000;
     if (spawnTimer > spawnEvery) { spawnTimer = 0; spawn(); }
     for (const d of [...drops]) {
@@ -228,7 +248,7 @@ export function kanaRain(root, { pool, onEnd }) {
       if (d.y > H() - 50) {
         drops.splice(drops.indexOf(d), 1); d.el.remove();
         lives--; root.querySelector('[data-lv]').textContent = '❤️'.repeat(Math.max(0, lives)) || '💔';
-        field.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], 250);
+        shake(field, 6, 250);
         if (lives <= 0) return gameOver();
       }
     }
@@ -247,7 +267,7 @@ export function kanaRain(root, { pool, onEnd }) {
       speed = Math.min(140, speed + 3); spawnEvery = Math.max(700, spawnEvery - 60);
       inp.value = '';
     } else {
-      inp.animate([{ transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], 200);
+      shake(inp, 5, 200);
     }
   };
   inp.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tryHit(); } });
@@ -258,5 +278,5 @@ export function kanaRain(root, { pool, onEnd }) {
     finishCard(root, { emoji: '🌧️', title: t('games.over'), score: t('games.result', { s: score }), xp: score, again: () => kanaRain(root, { pool, onEnd }) });
     onEnd?.();
   };
-  return () => { alive = false; cancelAnimationFrame(raf); document.body.dataset.busy = ''; };
+  return own(root, () => { alive = false; cancelAnimationFrame(raf); document.body.dataset.busy = ''; });
 }

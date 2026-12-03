@@ -27,7 +27,7 @@
 .iconbtn { border: 0; background: #fff; width: 2.2rem; height: 2.2rem; border-radius: 50%; box-shadow: var(--shadow); }
 .langswitch { display: flex; background: #fff; border-radius: 999px; padding: 3px; box-shadow: var(--shadow); }
 .langswitch button { border: 0; background: transparent; padding: .25rem .65rem; border-radius: 999px; font-weight: 800; }
-.langswitch button[aria-pressed="true"] { background: var(--red); color: #fff; }
+.langswitch button[aria-pressed="true"] { background: var(--btn-red); color: #fff; }
 
 /* ---------- main ---------- */
 main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: clamp(1rem, 3vw, 2rem); outline: none; }
@@ -53,6 +53,8 @@ main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: clamp(1
   .bottomnav a.active { color: var(--red); }
   .bottomnav a span { font-family: var(--font-jp); font-weight: 800; }
   .pill { padding: .25rem .5rem; font-size: .8rem; }
+  /* keep toasts (e.g. the update "Refresh") above the bottom bar and the iPhone home bar */
+  #toasts { bottom: calc(5.4rem + env(safe-area-inset-bottom)); }
 }
 
 /* ---------- grids ---------- */

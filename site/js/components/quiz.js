@@ -59,6 +59,7 @@ export function runQuiz(root, items, opts = {}) {
     onAnswer?.(item, ok);
     const fb = document.createElement('div');
     fb.className = `feedback ${ok ? 'ok' : 'no'}`;
+    fb.setAttribute('role', 'alert'); // read out by screen readers
     const praise = t(ok ? 'quiz.praise' : 'quiz.oops').split('|');
     const word = praise[Math.floor(Math.random() * praise.length)];
     fb.innerHTML = `<span style="font-size:1.6rem">${ok ? '🎉' : '💡'}</span>

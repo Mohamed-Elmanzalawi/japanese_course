@@ -6,13 +6,13 @@
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
   border: 0; border-radius: 999px; padding: .7rem 1.3rem; font-weight: 800; text-decoration: none;
-  background: var(--red); color: #fff; box-shadow: 0 4px 0 var(--red-d); transition: transform .12s, box-shadow .12s, filter .2s;
+  background: var(--btn-red); color: #fff; box-shadow: 0 4px 0 var(--btn-red-d); transition: transform .12s, box-shadow .12s, filter .2s;
 }
 .btn:hover { filter: brightness(1.05); }
-.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--red-d); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--btn-red-d); }
 .btn.secondary { background: #fff; color: var(--ink); box-shadow: 0 4px 0 var(--line), var(--shadow); }
 .btn.secondary:active { box-shadow: 0 1px 0 var(--line); }
-.btn.teal { background: var(--teal); box-shadow: 0 4px 0 #0e8c80; }
+.btn.teal { background: #0e8277; box-shadow: 0 4px 0 #0a6158; }
 .btn.purple { background: var(--purple); box-shadow: 0 4px 0 #5b3fd9; }
 .btn.small { padding: .45rem .9rem; font-size: .9rem; }
 .btn[disabled] { opacity: .5; pointer-events: none; }
@@ -59,7 +59,8 @@
 }
 .map-node:hover .orb { transform: scale(1.1) rotate(-4deg); }
 .map-node.done .orb { background: linear-gradient(135deg, #b8f0d4, #2bb673); box-shadow: 0 6px 0 #1f8f59; }
-.map-node.current .orb { background: linear-gradient(135deg, #ffd1d6, var(--red)); box-shadow: 0 6px 0 var(--red-d); animation: glow 2s infinite; }
+.map-node.current .orb { position: relative; background: linear-gradient(135deg, #ffd1d6, var(--red)); box-shadow: 0 6px 0 var(--red-d); }
+.map-node.current .orb::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 14px rgba(232, 80, 91, .35); opacity: 0; transform: scale(.75); animation: glowRing 2s infinite; pointer-events: none; }
 .map-node.soon { opacity: .55; pointer-events: none; }
 .map-node.soon .orb { filter: grayscale(1); }
 .map-node .label b { display: block; font-size: 1.05rem; }
@@ -148,7 +149,7 @@ body.hide-tr .line-tr { display: none; }
 .dots i.on { background: var(--purple); transform: scale(1.3); }
 .tip { background: #fffbea; border-inline-start: 4px solid var(--yellow); padding: .6rem .9rem; border-radius: 10px; margin: .6rem 0; font-size: .95rem; }
 .legend { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
-.legend span { font-size: .75rem; color: #fff; padding: .15rem .55rem; border-radius: 99px; font-weight: 700; }
+.legend span { font-size: .75rem; color: var(--ink); background: color-mix(in srgb, var(--c) 16%, #fff); border: 2px solid var(--c); padding: .1rem .55rem; border-radius: 99px; font-weight: 700; }
 
 /* ---------- quiz ---------- */
 .qwrap { max-width: 680px; margin: 0 auto; }
@@ -240,7 +241,7 @@ body.hide-tr .line-tr { display: none; }
 .modal { background: #fff; border-radius: 26px; max-width: 520px; width: 100%; padding: 1.8rem; box-shadow: var(--shadow-lg); animation: popIn .5s var(--bounce) both; max-height: 90vh; overflow: auto; }
 .modal h2 { display: flex; align-items: center; gap: .5rem; }
 .book-art { display: block; margin: 0 auto 1rem; width: 120px; animation: bob 3s ease-in-out infinite; }
-#toasts { position: fixed; z-index: 60; bottom: 5rem; inset-inline-start: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: .5rem; align-items: center; }
+#toasts { position: fixed; z-index: 60; bottom: calc(1.2rem + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); max-width: calc(100vw - 1.5rem); display: flex; flex-direction: column; gap: .5rem; align-items: center; }
 html[dir="rtl"] #toasts { transform: translateX(50%); }
 .toast { background: var(--ink); color: #fff; padding: .75rem 1.1rem; border-radius: 14px; box-shadow: var(--shadow-lg); display: flex; gap: .8rem; align-items: center; animation: slideUp .4s var(--bounce) both; font-weight: 700; }
 .toast button { border: 0; background: var(--yellow); color: var(--ink); border-radius: 999px; padding: .3rem .8rem; font-weight: 800; }
@@ -274,3 +275,10 @@ html[dir="rtl"] #toasts { transform: translateX(50%); }
 .numtool input[type="number"] { font-size: 1.6rem; font-weight: 800; }
 select { font: inherit; font-weight: 800; padding: .4rem .6rem; border-radius: 10px; border: 2px solid var(--line); background: #fff; }
 @media (max-width: 560px) { .numgrid.cal .jp { font-size: .55rem !important; } .numgrid.week .k { font-size: .9rem !important; } }
+
+/* ---- touch screens: tap targets of at least 44px ---- */
+@media (pointer: coarse) {
+  .iconbtn, .speak { min-width: 44px; min-height: 44px; }
+  .langswitch button { min-height: 40px; min-width: 40px; }
+  .btn.small { min-height: 40px; }
+}

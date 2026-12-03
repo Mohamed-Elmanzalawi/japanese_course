@@ -13,6 +13,7 @@ let warned = false;
 // index.json: { voices: { narrator: "VOICEVOX:…", yui: "VOICEVOX:…" }, clips: { narrator: { text: file }, yui: {…} } }
 let clips = {};
 let credits = [];
+let loaded = false;
 const ready = fetch('audio/index.json', { cache: 'no-cache' })
   .then(r => (r.ok ? r.json() : {}))
   .then(d => {
@@ -21,25 +22,17 @@ const ready = fetch('audio/index.json', { cache: 'no-cache' })
     clips = Object.values(c).some(v => typeof v === 'string') ? { narrator: c } : c;
     credits = [...new Set(Object.values(d.voices || {}).concat(d.credit ? [d.credit] : []))];
   })
-  .catch(() => {});
+  .catch(() => {})
+  .finally(() => { loaded = true; });
 /** List of voice credits, e.g. ["VOICEVOX:冥鳴ひまり", …] */
 export const voiceCredits = async () => { await ready; return credits; };
 
+// Clips are played straight from their URL (the service worker caches them), so
+// play() runs inside the learner's tap, which iPhones require for audio.
 const player = new Audio();
 player.preload = 'auto';
-const blobs = new Map(); // clip file → object URL (keeps clips in memory once fetched)
 
 const norm = text => String(text).replace(/[＿_]+/g, '、').trim();
-
-async function clipURL(file) {
-  if (!blobs.has(file)) {
-    blobs.set(file, fetch(`audio/${file}`).then(r => {
-      if (!r.ok) throw new Error(r.status);
-      return r.blob();
-    }).then(b => URL.createObjectURL(b)).catch(e => { blobs.delete(file); throw e; }));
-  }
-  return blobs.get(file);
-}
 
 let stopCurrent = null;
 export function stopSpeech() {
@@ -71,7 +64,7 @@ function speakSynth(text, rate, done) {
   u.rate = rate;
   u.onend = done; u.onerror = done;
   synth.speak(u);
-  setTimeout(done, 8000);
+  setTimeout(done, Math.max(8000, (text.length * 350) / rate)); // safety net if onend never fires
 }
 
 function warn() {
@@ -85,33 +78,37 @@ function warn() {
  * rate: 0.55 = slow … 0.9 = normal (browser-voice scale).
  */
 export function speak(text, { rate, btn, voice } = {}) {
-  return new Promise(async resolve => {
+  return new Promise(resolve => {
     stopSpeech();
     const s = norm(text);
     const r = rate ?? (setting('slowVoice') ? 0.6 : 0.9);
-    let finished = false;
-    const done = () => { if (finished) return; finished = true; btn?.classList.remove('playing'); resolve(); };
+    let finished = false, guard = 0;
+    const done = () => {
+      if (finished) return;
+      finished = true; clearTimeout(guard);
+      player.onended = player.onerror = player.onloadedmetadata = null;
+      btn?.classList.remove('playing'); resolve();
+    };
+    const fallback = () => { if (!finished) { clearTimeout(guard); speakSynth(s, r, done); } };
     btn?.classList.add('playing');
-    await ready;
-    // the character's own voice first, then the narrator's recording of the same text
-    const file = clips[voice || 'narrator']?.[s] || clips.narrator?.[s];
-    if (file) {
-      try {
-        const url = await clipURL(file);
-        if (finished) return;
-        player.src = url;
-        // Clips are recorded at natural speed; slow it down for "slow" playback.
-        player.playbackRate = Math.min(1, Math.max(0.5, r / 0.9));
-        player.preservesPitch = true;
-        player.onended = done; player.onerror = done;
-        stopCurrent = () => { player.pause(); done(); };
-        await player.play();
-        return;
-      } catch {
-        if (finished) return; // stopped meanwhile
-      }
-    }
-    speakSynth(s, r, done);
+    const go = () => {
+      if (finished) return;
+      // the character's own voice first, then the narrator's recording of the same text
+      const file = clips[voice || 'narrator']?.[s] || clips.narrator?.[s];
+      if (!file) return speakSynth(s, r, done);
+      player.src = `audio/${file}`;
+      // Clips are recorded at natural speed; slow them down for "slow" playback.
+      player.defaultPlaybackRate = player.playbackRate = Math.min(1, Math.max(0.5, r / 0.9));
+      player.preservesPitch = true;
+      player.onended = done;
+      player.onerror = fallback; // missing clip or offline: use the browser voice
+      // never hang "Play all" on a stalled clip
+      guard = setTimeout(done, 15000);
+      player.onloadedmetadata = () => { clearTimeout(guard); guard = setTimeout(done, (player.duration / player.playbackRate) * 1000 + 3000); };
+      stopCurrent = () => { player.pause(); done(); };
+      player.play()?.catch?.(e => { if (e?.name !== 'AbortError') fallback(); });
+    };
+    if (loaded) go(); else ready.then(go); // normally already loaded: play right inside the tap
   });
 }
 
@@ -126,4 +123,4 @@ export function bindSpeak(root) {
   });
 }
 export const speakBtn = (text, label = '🔊', voice = '') =>
-  `<button class="speak" type="button" data-say="${String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"${voice ? ` data-voice="${voice}"` : ''} aria-label="Play">${label}</button>`;
+  `<button class="speak" type="button" data-say="${String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"${voice ? ` data-voice="${voice}"` : ''} aria-label="${t('tts.play').replace(/"/g, '&quot;')}">${label}</button>`;

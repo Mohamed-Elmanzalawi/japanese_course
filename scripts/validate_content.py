@@ -92,6 +92,7 @@ def check_item(item, where):
 
 
 CHAR_NAMES = {}
+CATS = set()  # vocab categories with a translated label (i18n vocabCat)
 
 
 def check_lesson(path, seen_ids):
@@ -121,6 +122,8 @@ def check_lesson(path, seen_ids):
         if v.get("id") in seen_ids:
             err(where, f"duplicate id {v.get('id')}")
         seen_ids.add(v.get("id"))
+        if v.get("cat") and v["cat"] not in CATS:
+            err(where, f"category {v['cat']!r} has no label: add it under \"vocabCat\" in i18n/en.json and ar.json")
         if v.get("verb") and not v.get("masu", "").endswith("ます"):
             err(where, "verb needs masu form")
     for i, g in enumerate(d.get("grammar", [])):
@@ -206,6 +209,7 @@ def leaves(d, p=""):
 
 def main():
     load_characters()
+    CATS.update(json.loads((ROOT / "i18n/en.json").read_text(encoding="utf-8")).get("vocabCat", {}))
     check_basics()
     idx = json.loads((ROOT / "content/lessons/index.json").read_text(encoding="utf-8"))
     seen = set()

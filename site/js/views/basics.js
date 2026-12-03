@@ -1,6 +1,6 @@
 // Basics: sentence structure · particles · numbers · time & dates
 import { t } from '../i18n.js';
-import { esc, L, jp, getJSON, shuffle, sample, pick, sleep } from '../util.js';
+import { esc, L, jp, getJSON, shuffle, sample, pick, sleep, smooth } from '../util.js';
 import * as store from '../store.js';
 import { speak, speakBtn, bindSpeak } from '../tts.js';
 import { runQuiz } from '../components/quiz.js';
@@ -63,7 +63,7 @@ function practiceButton(body, items, label) {
   const start = () => {
     cleanup?.();
     cleanup = runQuiz(wrap.querySelector('[data-q]'), shuffle(items), { xpEach: 3, retryMistakes: true, again: start });
-    wrap.querySelector('[data-q]').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    wrap.querySelector('[data-q]').scrollIntoView({ behavior: smooth(), block: 'start' });
   };
   wrap.querySelector('[data-go]').onclick = start;
   return () => cleanup?.();
@@ -141,7 +141,7 @@ async function particles(body) {
     bindSpeak(detail);
     speak(p.p);
   };
-  body.querySelectorAll('.particle-tile').forEach(b => b.onclick = () => { open(+b.dataset.p); detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+  body.querySelectorAll('.particle-tile').forEach(b => b.onclick = () => { open(+b.dataset.p); detail.scrollIntoView({ behavior: smooth(), block: 'nearest' }); });
   open(0);
   bindSpeak(body);
   return practiceButton(body, d.practice);
@@ -207,7 +207,7 @@ function time(body) {
         <div class="tip" style="margin-top:1rem">🌗 ${esc(t('basics.ampm'))}</div></div>
     </div>
     <div class="card section"><h3>${esc(t('basics.minutes'))}</h3><div class="tip">💡 ${esc(t('basics.minutesTip'))}</div>
-      <div class="numgrid">${mins.map(m => { const k = m === 30 ? 'さんじゅっぷん' : minutesKana(m); return `<button class="kcell numcell ${/ぷん/.test(k) ? 'special' : ''}" data-say="${k}"><span class="k" style="font-size:1rem">${m} min</span><span class="jp" lang="ja" style="font-size:.9rem">${k}</span>${m === 30 ? '<span class="r" lang="ja">= はん</span>' : ''}</button>`; }).join('')}</div></div>
+      <div class="numgrid">${mins.map(m => { const k = m === 30 ? 'さんじゅっぷん' : minutesKana(m); return `<button class="kcell numcell ${/ぷん/.test(k) ? 'special' : ''}" data-say="${k}"><span class="k" style="font-size:1rem">${esc(t('basics.min', { n: m }))}</span><span class="jp" lang="ja" style="font-size:.9rem">${k}</span>${m === 30 ? '<span class="r" lang="ja">= はん</span>' : ''}</button>`; }).join('')}</div></div>
     <div class="card section"><h3>📅 ${esc(t('basics.weekdays'))}</h3><div class="tip">💡 ${esc(t('basics.weekTip'))}</div>
       <div class="numgrid week">${WEEKDAYS.map((w, i) => `<button class="kcell numcell" data-say="${w.kana}" style="--i:${i}"><span style="font-size:1.8rem">${w.emoji}</span><span class="k" lang="ja" style="font-size:1.2rem">${w.jp}</span><span class="jp" lang="ja" style="font-size:.85rem">${w.kana}</span></button>`).join('')}</div></div>
     <div class="card section"><h3>🗓️ ${esc(t('basics.months'))}</h3><div class="tip">💡 ${esc(t('basics.monthsTip'))}</div>
@@ -246,9 +246,9 @@ function time(body) {
     ...sample([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 5).map(m => { const list = shuffle([m, ...sample([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter(x => x !== m), 3)]); const p = t('basics.monthQuiz'); return { type: 'mc', prompt: { en: p, ar: p }, jp: `${m}月`, sayPrompt: false, options: list.map(monthKana), answer: list.indexOf(m) }; }),
     ...sample(Array.from({ length: 31 }, (_, i) => i + 1), 6).map(d => { const near = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 20, 24].filter(x => x !== d)).slice(0, 3); const list = shuffle([d, ...near]); const p = t('basics.dateQuiz'); return { type: 'mc', prompt: { en: p, ar: p }, jp: `${d}日`, sayPrompt: false, options: list.map(dateKana), answer: list.indexOf(d) }; }),
   ]);
-  const start = make => () => { cleanup?.(); cleanup = runQuiz(q, make(), { xpEach: 3, again: start(make) }); q.scrollIntoView({ behavior: 'smooth' }); };
+  const start = make => () => { cleanup?.(); cleanup = runQuiz(q, make(), { xpEach: 3, again: start(make) }); q.scrollIntoView({ behavior: smooth() }); };
   body.querySelector('[data-qt]').onclick = start(timeItems);
   body.querySelector('[data-qc]').onclick = start(calItems);
-  body.querySelector('[data-game]').onclick = () => { cleanup?.(); cleanup = clockGame(q); q.scrollIntoView({ behavior: 'smooth' }); };
+  body.querySelector('[data-game]').onclick = () => { cleanup?.(); cleanup = clockGame(q); q.scrollIntoView({ behavior: smooth() }); };
   return () => cleanup?.();
 }
