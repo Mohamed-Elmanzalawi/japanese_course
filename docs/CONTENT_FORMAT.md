@@ -6,7 +6,14 @@ Each lesson lives in `site/content/lessons/lNN.json` (for example `l01.json`) an
 All text is **original**. The lessons follow the *topics and grammar order* of Genki I (3rd ed.), but nothing is copied from the book: no dialogues, exercises, example sentences or explanations. Write fresh vocabulary lists, examples and dialogues with your own characters. Use the `book` field to point learners back to the book.
 
 ## Bilingual text
-Any human-language string is an object: `{"en": "...", "ar": "..."}`. Arabic is Modern Standard Arabic. Japanese strings are plain strings.
+Any human-language string is an object: `{"en": "...", "ar": "..."}`. Japanese strings are plain strings.
+
+**Arabic is Egyptian Arabic (مصري)**, written in normal Arabic script (no Franco-Arabic), friendly and addressed to the learner as إنت:
+- question words إيه، إزاي، فين، إمتى، ليه، مين، كام، بكام
+- بـ for the habitual present (بشرب), هـ for the future (هروح), مش for negation, عايز/عايزة for "want"
+- ده، دي، دول، كده، بتاع/بتاعة
+- everyday words: يروح، يتفرج، يصحى، عربية، شنطة، شمسية، جزمة، عجلة، دلوقتي، النهارده، بكرة
+- grammar terms (اسم، فعل، أداة) stay as they are
 `explain`/`body` may contain simple HTML: `<b>`, `<i>`, `<br>`, `<span class="jp">日本語</span>`.
 
 ## Top level

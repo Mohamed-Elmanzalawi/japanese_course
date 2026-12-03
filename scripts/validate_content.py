@@ -33,6 +33,11 @@ def options(item, where):
     a = item.get("answer")
     if not isinstance(a, int) or not 0 <= a < len(opts):
         err(where, f"answer {a!r} out of range")
+    # options must be distinguishable in every language
+    for lang in ("en", "ar"):
+        labels = [o.get(lang, "").strip() if isinstance(o, dict) else o for o in opts]
+        if len(set(labels)) != len(labels):
+            err(where, f"duplicate {lang} options: {labels}")
 
 
 def check_item(item, where):
