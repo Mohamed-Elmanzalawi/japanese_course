@@ -1,0 +1,226 @@
+{
+  "id": "l00",
+  "num": 0,
+  "title": {"en": "Greetings & First Words", "ar": "التحيات والكلمات الأولى"},
+  "jp": "あいさつ",
+  "book": "Genki I · Greetings",
+  "scene": "greet",
+  "goals": [
+    {"en": "Greet people correctly in the morning, afternoon and evening", "ar": "أن تحيّي الناس بشكل صحيح في الصباح وبعد الظهر والمساء"},
+    {"en": "Choose between casual and polite versions of everyday phrases", "ar": "أن تختار بين الصيغة العادية والصيغة المهذبة للعبارات اليومية"},
+    {"en": "Use the set phrases for leaving home, coming back and mealtimes", "ar": "أن تستخدم العبارات الثابتة عند مغادرة البيت والعودة إليه ووقت الطعام"},
+    {"en": "Ask your teacher to repeat, slow down or wait", "ar": "أن تطلب من معلمك أن يعيد أو يتمهّل أو ينتظر"},
+    {"en": "Count from 0 to 10", "ar": "أن تعدّ من صفر إلى عشرة"}
+  ],
+  "dialogue": {
+    "title": {"en": "First morning in class", "ar": "الصباح الأول في الفصل"},
+    "lines": [
+      {"speaker": "a", "name": "Yui", "jp": "おはようございます。", "kana": "おはようございます。", "romaji": "ohayou gozaimasu.", "en": "Good morning.", "ar": "صباح الخير."},
+      {"speaker": "b", "name": "Omar", "jp": "おはようございます。はじめまして。オマルです。", "kana": "おはようございます。はじめまして。オマルです。", "romaji": "ohayou gozaimasu. hajimemashite. omaru desu.", "en": "Good morning. Nice to meet you. I'm Omar.", "ar": "صباح الخير. تشرفت بمعرفتك. أنا عمر."},
+      {"speaker": "a", "name": "Yui", "jp": "はじめまして。ユイです。よろしくおねがいします。", "kana": "はじめまして。ゆいです。よろしくおねがいします。", "romaji": "hajimemashite. yui desu. yoroshiku onegaishimasu.", "en": "Nice to meet you. I'm Yui. Glad to know you.", "ar": "تشرفت بمعرفتك. أنا يوي. يسعدني التعرف عليك."},
+      {"speaker": "b", "name": "Omar", "jp": "よろしくおねがいします。", "kana": "よろしくおねがいします。", "romaji": "yoroshiku onegaishimasu.", "en": "Glad to know you too.", "ar": "وأنا أيضًا يسعدني التعرف عليك."},
+      {"speaker": "a", "name": "Ms. Tanaka", "jp": "みなさん、おはようございます。みてください。ろく、なな、はち。", "kana": "みなさん、おはようございます。みてください。ろく、なな、はち。", "romaji": "minasan, ohayou gozaimasu. mite kudasai. roku, nana, hachi.", "en": "Good morning, everyone. Please look. Six, seven, eight.", "ar": "صباح الخير جميعًا. انظروا من فضلكم. ستة، سبعة، ثمانية."},
+      {"speaker": "b", "name": "Omar", "jp": "すみません。わかりません。ゆっくりおねがいします。", "kana": "すみません。わかりません。ゆっくりおねがいします。", "romaji": "sumimasen. wakarimasen. yukkuri onegaishimasu.", "en": "Excuse me. I don't understand. Slowly, please.", "ar": "عفوًا. لا أفهم. ببطء من فضلك."},
+      {"speaker": "a", "name": "Ms. Tanaka", "jp": "はい。ろく……なな……はち。", "kana": "はい。ろく……なな……はち。", "romaji": "hai. roku... nana... hachi.", "en": "Sure. Six... seven... eight.", "ar": "حسنًا. ستة... سبعة... ثمانية."},
+      {"speaker": "b", "name": "Omar", "jp": "あ、わかりました！ありがとうございます。", "kana": "あ、わかりました！ありがとうございます。", "romaji": "a, wakarimashita! arigatou gozaimasu.", "en": "Oh, I got it! Thank you very much.", "ar": "آه، فهمت! شكرًا جزيلًا."}
+    ]
+  },
+  "vocab": [
+    {"id": "l00v001", "jp": "おはよう", "kana": "おはよう", "romaji": "ohayou", "en": "good morning (casual)", "ar": "صباح الخير (غير رسمي)", "emoji": "☀️", "cat": "greetings"},
+    {"id": "l00v002", "jp": "おはようございます", "kana": "おはようございます", "romaji": "ohayou gozaimasu", "en": "good morning (polite)", "ar": "صباح الخير (بأسلوب مهذب)", "emoji": "🌅", "cat": "greetings"},
+    {"id": "l00v003", "jp": "こんにちは", "kana": "こんにちは", "romaji": "konnichiwa", "en": "hello / good afternoon", "ar": "مرحبًا / نهارك سعيد", "emoji": "🌤️", "cat": "greetings"},
+    {"id": "l00v004", "jp": "こんばんは", "kana": "こんばんは", "romaji": "konbanwa", "en": "good evening", "ar": "مساء الخير", "emoji": "🌙", "cat": "greetings"},
+    {"id": "l00v005", "jp": "さようなら", "kana": "さようなら", "romaji": "sayounara", "en": "goodbye", "ar": "وداعًا / مع السلامة", "emoji": "👋", "cat": "greetings"},
+    {"id": "l00v006", "jp": "おやすみ", "kana": "おやすみ", "romaji": "oyasumi", "en": "good night (casual)", "ar": "تصبح على خير (غير رسمي)", "emoji": "😴", "cat": "greetings"},
+    {"id": "l00v007", "jp": "おやすみなさい", "kana": "おやすみなさい", "romaji": "oyasuminasai", "en": "good night (polite)", "ar": "تصبح على خير (بأسلوب مهذب)", "emoji": "🛌", "cat": "greetings"},
+    {"id": "l00v008", "jp": "ありがとう", "kana": "ありがとう", "romaji": "arigatou", "en": "thank you (casual)", "ar": "شكرًا (غير رسمي)", "emoji": "🙏", "cat": "greetings"},
+    {"id": "l00v009", "jp": "ありがとうございます", "kana": "ありがとうございます", "romaji": "arigatou gozaimasu", "en": "thank you (polite)", "ar": "شكرًا جزيلًا (بأسلوب مهذب)", "emoji": "💐", "cat": "greetings"},
+    {"id": "l00v010", "jp": "すみません", "kana": "すみません", "romaji": "sumimasen", "en": "excuse me / I'm sorry", "ar": "عفوًا / آسف", "emoji": "🙇", "cat": "expressions"},
+    {"id": "l00v011", "jp": "はい", "kana": "はい", "romaji": "hai", "en": "yes", "ar": "نعم", "emoji": "✅", "cat": "expressions"},
+    {"id": "l00v012", "jp": "いいえ", "kana": "いいえ", "romaji": "iie", "en": "no / not at all", "ar": "لا / لا شكر على واجب", "emoji": "🙅", "cat": "expressions"},
+    {"id": "l00v013", "jp": "いってきます", "kana": "いってきます", "romaji": "ittekimasu", "en": "I'm off! (said when leaving home)", "ar": "أنا ذاهب وسأعود (تُقال عند مغادرة البيت)", "emoji": "🚪", "cat": "home"},
+    {"id": "l00v014", "jp": "いってらっしゃい", "kana": "いってらっしゃい", "romaji": "itterasshai", "en": "Take care, see you later! (to someone leaving)", "ar": "اذهب وعُد بالسلامة (لمن يغادر)", "emoji": "🏠", "cat": "home"},
+    {"id": "l00v015", "jp": "ただいま", "kana": "ただいま", "romaji": "tadaima", "en": "I'm home!", "ar": "لقد عدت إلى البيت!", "emoji": "🏡", "cat": "home"},
+    {"id": "l00v016", "jp": "おかえり", "kana": "おかえり", "romaji": "okaeri", "en": "welcome back (casual)", "ar": "أهلًا بعودتك (غير رسمي)", "emoji": "🤗", "cat": "home"},
+    {"id": "l00v017", "jp": "おかえりなさい", "kana": "おかえりなさい", "romaji": "okaerinasai", "en": "welcome back (polite)", "ar": "أهلًا بعودتك (بأسلوب مهذب)", "emoji": "🫶", "cat": "home"},
+    {"id": "l00v018", "jp": "いただきます", "kana": "いただきます", "romaji": "itadakimasu", "en": "said before eating (\"I gratefully receive\")", "ar": "تُقال قبل الأكل (بمعنى: أتناول بامتنان)", "emoji": "🍚", "cat": "meals"},
+    {"id": "l00v019", "jp": "ごちそうさまでした", "kana": "ごちそうさまでした", "romaji": "gochisousama deshita", "en": "said after eating (\"thank you for the meal\")", "ar": "تُقال بعد الأكل (بمعنى: شكرًا على الطعام)", "emoji": "🍵", "cat": "meals"},
+    {"id": "l00v020", "jp": "はじめまして", "kana": "はじめまして", "romaji": "hajimemashite", "en": "nice to meet you (first meeting)", "ar": "تشرفت بمعرفتك (عند أول لقاء)", "emoji": "🤝", "cat": "greetings"},
+    {"id": "l00v021", "jp": "よろしくおねがいします", "kana": "よろしくおねがいします", "romaji": "yoroshiku onegaishimasu", "en": "glad to know you / please treat me well", "ar": "يسعدني التعرف عليك / أرجو حسن التعامل", "emoji": "😊", "cat": "greetings"},
+    {"id": "l00v022", "jp": "みなさん", "kana": "みなさん", "romaji": "minasan", "en": "everyone", "ar": "الجميع", "emoji": "👨‍👩‍👧‍👦", "cat": "classroom"},
+    {"id": "l00v023", "jp": "みてください", "kana": "みてください", "romaji": "mite kudasai", "en": "please look", "ar": "انظر من فضلك", "emoji": "👀", "cat": "classroom"},
+    {"id": "l00v024", "jp": "きいてください", "kana": "きいてください", "romaji": "kiite kudasai", "en": "please listen", "ar": "استمع من فضلك", "emoji": "👂", "cat": "classroom"},
+    {"id": "l00v025", "jp": "わかりました", "kana": "わかりました", "romaji": "wakarimashita", "en": "I understand / I got it", "ar": "فهمت", "emoji": "💡", "cat": "classroom"},
+    {"id": "l00v026", "jp": "わかりません", "kana": "わかりません", "romaji": "wakarimasen", "en": "I don't understand", "ar": "لا أفهم", "emoji": "❓", "cat": "classroom"},
+    {"id": "l00v027", "jp": "ゆっくりおねがいします", "kana": "ゆっくりおねがいします", "romaji": "yukkuri onegaishimasu", "en": "slowly, please", "ar": "ببطء من فضلك", "emoji": "🐢", "cat": "classroom"},
+    {"id": "l00v028", "jp": "もういちどおねがいします", "kana": "もういちどおねがいします", "romaji": "mou ichido onegaishimasu", "en": "once more, please", "ar": "مرة أخرى من فضلك", "emoji": "🔁", "cat": "classroom"},
+    {"id": "l00v029", "jp": "ちょっとまってください", "kana": "ちょっとまってください", "romaji": "chotto matte kudasai", "en": "please wait a moment", "ar": "انتظر قليلًا من فضلك", "emoji": "✋", "cat": "classroom"},
+    {"id": "l00v030", "jp": "ゼロ", "kana": "ゼロ", "romaji": "zero", "en": "zero", "ar": "صفر", "emoji": "0️⃣", "cat": "numbers"},
+    {"id": "l00v031", "jp": "れい", "kana": "れい", "romaji": "rei", "en": "zero (formal reading)", "ar": "صفر (قراءة رسمية)", "emoji": "⭕", "cat": "numbers"},
+    {"id": "l00v032", "jp": "一", "kana": "いち", "romaji": "ichi", "en": "one", "ar": "واحد", "emoji": "1️⃣", "cat": "numbers"},
+    {"id": "l00v033", "jp": "二", "kana": "に", "romaji": "ni", "en": "two", "ar": "اثنان", "emoji": "2️⃣", "cat": "numbers"},
+    {"id": "l00v034", "jp": "三", "kana": "さん", "romaji": "san", "en": "three", "ar": "ثلاثة", "emoji": "3️⃣", "cat": "numbers"},
+    {"id": "l00v035", "jp": "四", "kana": "よん", "romaji": "yon", "en": "four (also read し)", "ar": "أربعة (تُقرأ أيضًا: شي)", "emoji": "4️⃣", "cat": "numbers"},
+    {"id": "l00v036", "jp": "五", "kana": "ご", "romaji": "go", "en": "five", "ar": "خمسة", "emoji": "5️⃣", "cat": "numbers"},
+    {"id": "l00v037", "jp": "六", "kana": "ろく", "romaji": "roku", "en": "six", "ar": "ستة", "emoji": "6️⃣", "cat": "numbers"},
+    {"id": "l00v038", "jp": "七", "kana": "なな", "romaji": "nana", "en": "seven (also read しち)", "ar": "سبعة (تُقرأ أيضًا: شيتشي)", "emoji": "7️⃣", "cat": "numbers"},
+    {"id": "l00v039", "jp": "八", "kana": "はち", "romaji": "hachi", "en": "eight", "ar": "ثمانية", "emoji": "8️⃣", "cat": "numbers"},
+    {"id": "l00v040", "jp": "九", "kana": "きゅう", "romaji": "kyuu", "en": "nine (also read く)", "ar": "تسعة (تُقرأ أيضًا: كو)", "emoji": "9️⃣", "cat": "numbers"},
+    {"id": "l00v041", "jp": "十", "kana": "じゅう", "romaji": "juu", "en": "ten", "ar": "عشرة", "emoji": "🔟", "cat": "numbers"}
+  ],
+  "grammar": [
+    {
+      "id": "l00g1",
+      "title": {"en": "Greetings change with the clock", "ar": "التحية تتغير مع الوقت"},
+      "pattern": "おはよう → こんにちは → こんばんは",
+      "book": "Greetings",
+      "explain": {
+        "en": "Japanese has a different greeting for each part of the day. Use <span class=\"jp\">おはようございます</span> until about 10–11 a.m., <span class=\"jp\">こんにちは</span> during the day, and <span class=\"jp\">こんばんは</span> after dark. <span class=\"jp\">おやすみなさい</span> is only for going to bed, never for meeting someone at night.",
+        "ar": "في اليابانية تحية مختلفة لكل جزء من اليوم. استخدم <span class=\"jp\">おはようございます</span> حتى العاشرة أو الحادية عشرة صباحًا تقريبًا، و<span class=\"jp\">こんにちは</span> خلال النهار، و<span class=\"jp\">こんばんは</span> بعد حلول الظلام. أما <span class=\"jp\">おやすみなさい</span> فتُقال فقط عند الذهاب إلى النوم، لا عند لقاء شخص في الليل."
+      },
+      "tips": [
+        {"en": "The final は in こんにちは and こんばんは is read \"wa\".", "ar": "حرف は الأخير في こんにちは و こんばんは يُقرأ \"وا\"."},
+        {"en": "さようなら sounds a bit final; friends usually say じゃあね or またね.", "ar": "كلمة さようなら توحي بوداع طويل نوعًا ما؛ الأصدقاء يقولون عادةً じゃあね أو またね."}
+      ],
+      "examples": [
+        {"parts": [{"t": "おはよう", "k": "other"}, {"t": "ございます", "k": "other"}], "romaji": "ohayou gozaimasu", "en": "Good morning. (7 a.m.)", "ar": "صباح الخير. (السابعة صباحًا)"},
+        {"parts": [{"t": "こんにちは", "k": "other"}], "romaji": "konnichiwa", "en": "Hello. (1 p.m.)", "ar": "مرحبًا. (الواحدة ظهرًا)"},
+        {"parts": [{"t": "こんばんは", "k": "other"}], "romaji": "konbanwa", "en": "Good evening. (7 p.m.)", "ar": "مساء الخير. (السابعة مساءً)"},
+        {"parts": [{"t": "おやすみ", "k": "other"}, {"t": "なさい", "k": "other"}], "romaji": "oyasuminasai", "en": "Good night. (going to bed)", "ar": "تصبح على خير. (عند النوم)"}
+      ],
+      "check": {"type": "mc", "prompt": {"en": "You meet a friend at 9 p.m. on the street. Which greeting fits?", "ar": "تقابل صديقًا في الشارع الساعة التاسعة مساءً. أي تحية مناسبة؟"}, "options": ["おやすみなさい", "こんばんは", "おはよう", "いただきます"], "answer": 1}
+    },
+    {
+      "id": "l00g2",
+      "title": {"en": "Casual vs. polite: adding ございます and なさい", "ar": "العادي والمهذب: إضافة ございます و なさい"},
+      "pattern": "おはよう ＋ ございます",
+      "book": "Greetings",
+      "explain": {
+        "en": "Many phrases have a short casual form for family and friends and a longer polite form for teachers, strangers and older people. Add <span class=\"jp\">ございます</span> to <span class=\"jp\">おはよう</span> and <span class=\"jp\">ありがとう</span>, and add <span class=\"jp\">なさい</span> to <span class=\"jp\">おやすみ</span> and <span class=\"jp\">おかえり</span>.",
+        "ar": "لكثير من العبارات صيغة قصيرة عادية للعائلة والأصدقاء، وصيغة أطول مهذبة للمعلمين والغرباء ومن هم أكبر سنًا. أضف <span class=\"jp\">ございます</span> إلى <span class=\"jp\">おはよう</span> و<span class=\"jp\">ありがとう</span>، وأضف <span class=\"jp\">なさい</span> إلى <span class=\"jp\">おやすみ</span> و<span class=\"jp\">おかえり</span>."
+      },
+      "tips": [
+        {"en": "When in doubt, use the polite form. It's never rude.", "ar": "إن لم تكن متأكدًا فاستخدم الصيغة المهذبة، فهي لا تكون وقحة أبدًا."}
+      ],
+      "examples": [
+        {"parts": [{"t": "ありがとう", "k": "other"}, {"t": "ございます", "k": "other"}], "romaji": "arigatou gozaimasu", "en": "Thank you. (to a teacher)", "ar": "شكرًا جزيلًا. (لمعلم)"},
+        {"parts": [{"t": "ありがとう", "k": "other"}], "romaji": "arigatou", "en": "Thanks! (to a friend)", "ar": "شكرًا! (لصديق)"},
+        {"parts": [{"t": "おかえり", "k": "other"}, {"t": "なさい", "k": "other"}], "romaji": "okaerinasai", "en": "Welcome back. (polite)", "ar": "أهلًا بعودتك. (مهذب)"},
+        {"parts": [{"t": "おやすみ", "k": "other"}], "romaji": "oyasumi", "en": "Night! (to your brother)", "ar": "تصبح على خير! (لأخيك)"}
+      ],
+      "check": {"type": "fill", "jp": "せんせい、ありがとう＿＿。", "options": ["なさい", "ください", "ございます", "でした"], "answer": 2, "en": "Thank you, teacher. (polite)", "ar": "شكرًا يا أستاذ. (مهذب)"}
+    },
+    {
+      "id": "l00g3",
+      "title": {"en": "Phrase pairs at home and at the table", "ar": "عبارات متقابلة في البيت وعلى المائدة"},
+      "pattern": "いってきます ⇄ いってらっしゃい ／ ただいま ⇄ おかえり",
+      "book": "Greetings",
+      "explain": {
+        "en": "Some phrases come in pairs. The person leaving says <span class=\"jp\">いってきます</span> and the family answers <span class=\"jp\">いってらっしゃい</span>. Coming back, you say <span class=\"jp\">ただいま</span> and hear <span class=\"jp\">おかえりなさい</span>. At meals, say <span class=\"jp\">いただきます</span> before the first bite and <span class=\"jp\">ごちそうさまでした</span> when you finish.",
+        "ar": "بعض العبارات تأتي في أزواج. من يغادر البيت يقول <span class=\"jp\">いってきます</span> فتردّ العائلة <span class=\"jp\">いってらっしゃい</span>. وعند العودة تقول <span class=\"jp\">ただいま</span> فتسمع <span class=\"jp\">おかえりなさい</span>. وعلى الطعام تقول <span class=\"jp\">いただきます</span> قبل اللقمة الأولى و<span class=\"jp\">ごちそうさまでした</span> عند الانتهاء."
+      },
+      "tips": [
+        {"en": "Many people put their hands together when saying いただきます.", "ar": "كثير من الناس يضمّون أيديهم عند قول いただきます."}
+      ],
+      "examples": [
+        {"parts": [{"t": "いってきます", "k": "other"}, {"t": "→", "k": "other"}, {"t": "いってらっしゃい", "k": "other"}], "romaji": "ittekimasu → itterasshai", "en": "I'm off! → Take care!", "ar": "أنا ذاهب! ← اذهب بالسلامة!"},
+        {"parts": [{"t": "ただいま", "k": "other"}, {"t": "→", "k": "other"}, {"t": "おかえりなさい", "k": "other"}], "romaji": "tadaima → okaerinasai", "en": "I'm home! → Welcome back!", "ar": "لقد عدت! ← أهلًا بعودتك!"},
+        {"parts": [{"t": "いただきます", "k": "other"}], "romaji": "itadakimasu", "en": "(before eating) Let's eat!", "ar": "(قبل الأكل) بالهناء!"},
+        {"parts": [{"t": "ごちそうさま", "k": "other"}, {"t": "でした", "k": "copula"}], "romaji": "gochisousama deshita", "en": "(after eating) Thank you for the meal.", "ar": "(بعد الأكل) شكرًا على الطعام."}
+      ],
+      "check": {"type": "mc", "prompt": {"en": "Omar says ただいま. What does his host mother answer?", "ar": "يقول عمر ただいま. بماذا تجيبه الأم المضيفة؟"}, "options": ["いってきます", "いただきます", "おかえりなさい", "はじめまして"], "answer": 2}
+    },
+    {
+      "id": "l00g4",
+      "title": {"en": "Classroom requests: 〜てください and 〜おねがいします", "ar": "طلبات الفصل: 〜てください و 〜おねがいします"},
+      "pattern": "みて ＋ ください ／ ゆっくり ＋ おねがいします",
+      "book": "Classroom expressions",
+      "explain": {
+        "en": "Teachers often give instructions ending in <span class=\"jp\">ください</span> (\"please\"), like <span class=\"jp\">みてください</span> \"please look\". When <b>you</b> need help, put <span class=\"jp\">おねがいします</span> after what you want: <span class=\"jp\">ゆっくりおねがいします</span> \"slowly, please\".",
+        "ar": "كثيرًا ما يعطي المعلمون تعليمات تنتهي بـ <span class=\"jp\">ください</span> (من فضلك)، مثل <span class=\"jp\">みてください</span> «انظر من فضلك». وعندما تحتاج <b>أنت</b> إلى مساعدة، ضع <span class=\"jp\">おねがいします</span> بعد ما تريده: <span class=\"jp\">ゆっくりおねがいします</span> «ببطء من فضلك»."
+      },
+      "tips": [
+        {"en": "わかりました means \"I understand\" right now, even though it looks like past tense.", "ar": "わかりました تعني «فهمت» الآن، مع أن شكلها يشبه الماضي."}
+      ],
+      "examples": [
+        {"parts": [{"t": "みて", "k": "verb"}, {"t": "ください", "k": "other"}], "romaji": "mite kudasai", "en": "Please look.", "ar": "انظر من فضلك."},
+        {"parts": [{"t": "きいて", "k": "verb"}, {"t": "ください", "k": "other"}], "romaji": "kiite kudasai", "en": "Please listen.", "ar": "استمع من فضلك."},
+        {"parts": [{"t": "もういちど", "k": "other"}, {"t": "おねがいします", "k": "other"}], "romaji": "mou ichido onegaishimasu", "en": "Once more, please.", "ar": "مرة أخرى من فضلك."},
+        {"parts": [{"t": "ちょっと", "k": "other"}, {"t": "まって", "k": "verb"}, {"t": "ください", "k": "other"}], "romaji": "chotto matte kudasai", "en": "Please wait a moment.", "ar": "انتظر قليلًا من فضلك."}
+      ],
+      "check": {"type": "mc", "prompt": {"en": "You didn't catch what the teacher said. What do you ask?", "ar": "لم تسمع ما قاله المعلم جيدًا. ماذا تطلب؟"}, "options": ["もういちどおねがいします", "いってらっしゃい", "ごちそうさまでした", "おやすみなさい"], "answer": 0}
+    },
+    {
+      "id": "l00g5",
+      "title": {"en": "Numbers 0–10 and their second readings", "ar": "الأرقام من ٠ إلى ١٠ وقراءاتها الثانية"},
+      "pattern": "四 = よん / し　七 = なな / しち　九 = きゅう / く",
+      "book": "Numbers",
+      "explain": {
+        "en": "Three numbers have two readings. For counting and phone numbers, people usually prefer <span class=\"jp\">よん</span>, <span class=\"jp\">なな</span> and <span class=\"jp\">きゅう</span>. The other readings <span class=\"jp\">し</span>, <span class=\"jp\">しち</span> and <span class=\"jp\">く</span> show up in fixed words you'll meet later, like months and clock times. Zero is <span class=\"jp\">ゼロ</span> in everyday speech or <span class=\"jp\">れい</span> in formal use.",
+        "ar": "لثلاثة أرقام قراءتان. عند العدّ وفي أرقام الهاتف يفضّل الناس عادةً <span class=\"jp\">よん</span> و<span class=\"jp\">なな</span> و<span class=\"jp\">きゅう</span>. أما القراءات الأخرى <span class=\"jp\">し</span> و<span class=\"jp\">しち</span> و<span class=\"jp\">く</span> فتظهر في كلمات ثابتة ستتعلمها لاحقًا، مثل الأشهر والساعات. والصفر هو <span class=\"jp\">ゼロ</span> في الكلام اليومي أو <span class=\"jp\">れい</span> في الاستخدام الرسمي."
+      },
+      "tips": [
+        {"en": "し also sounds like the word for \"death\", one reason people avoid it.", "ar": "تُشبه し كلمة «الموت» في النطق، وهذا أحد أسباب تجنّبها."}
+      ],
+      "examples": [
+        {"parts": [{"t": "いち", "k": "number"}, {"t": "に", "k": "number"}, {"t": "さん", "k": "number"}], "romaji": "ichi, ni, san", "en": "1, 2, 3", "ar": "١، ٢، ٣"},
+        {"parts": [{"t": "よん", "k": "number"}, {"t": "ご", "k": "number"}, {"t": "ろく", "k": "number"}], "romaji": "yon, go, roku", "en": "4, 5, 6", "ar": "٤، ٥، ٦"},
+        {"parts": [{"t": "なな", "k": "number"}, {"t": "はち", "k": "number"}, {"t": "きゅう", "k": "number"}, {"t": "じゅう", "k": "number"}], "romaji": "nana, hachi, kyuu, juu", "en": "7, 8, 9, 10", "ar": "٧، ٨، ٩، ١٠"}
+      ],
+      "check": {"type": "mc", "prompt": {"en": "Which is another reading of 七 (seven)?", "ar": "ما القراءة الأخرى للرقم 七 (سبعة)؟"}, "options": ["はち", "しち", "し", "く"], "answer": 1}
+    }
+  ],
+  "culture": {
+    "emoji": "🙇",
+    "title": {"en": "Bowing: the greeting without words", "ar": "الانحناء: تحية بلا كلمات"},
+    "body": {
+      "en": "In Japan a greeting often comes with a bow instead of a handshake. A small nod of the head works between friends. A deeper bow from the waist shows extra respect, for example to a teacher or when saying sorry. Keep your back straight and your eyes down, and don't worry about getting the angle perfect. Japanese people are happy to see visitors try!",
+      "ar": "في اليابان كثيرًا ما تصحب التحيةَ انحناءةٌ بدلًا من المصافحة. إيماءة خفيفة بالرأس تكفي بين الأصدقاء، أما الانحناء العميق من الخصر فيعبّر عن احترام أكبر، كأن تنحني لمعلم أو عند الاعتذار. حافظ على استقامة ظهرك وأنزل نظرك، ولا تقلق كثيرًا بشأن الزاوية المثالية، فاليابانيون يسعدون برؤية الزوار يحاولون!"
+    }
+  },
+  "practice": [
+    {"type": "mc", "prompt": {"en": "You meet your teacher at 8 a.m. What do you say?", "ar": "تقابل معلمك في الثامنة صباحًا. ماذا تقول؟"}, "options": ["こんばんは", "おはようございます", "おやすみなさい", "さようなら"], "answer": 1},
+    {"type": "mc", "prompt": {"en": "It's 8 p.m. and you meet your neighbor. What do you say?", "ar": "الساعة الثامنة مساءً وتقابل جارك. ماذا تقول؟"}, "options": ["こんにちは", "おはよう", "こんばんは", "いただきます"], "answer": 2},
+    {"type": "mc", "prompt": {"en": "You are leaving home for school. What do you say?", "ar": "أنت تغادر البيت إلى المدرسة. ماذا تقول؟"}, "options": ["ただいま", "いってらっしゃい", "おかえりなさい", "いってきます"], "answer": 3},
+    {"type": "mc", "prompt": {"en": "Your little sister comes home. What do you say to her?", "ar": "عادت أختك الصغيرة إلى البيت. ماذا تقول لها؟"}, "options": ["おかえり", "いってきます", "ごちそうさまでした", "すみません"], "answer": 0},
+    {"type": "mc", "prompt": {"en": "Dinner is on the table and you're about to start. What do you say?", "ar": "العشاء على المائدة وأنت على وشك البدء. ماذا تقول؟"}, "options": ["ごちそうさまでした", "はじめまして", "いただきます", "おやすみ"], "answer": 2},
+    {"type": "mc", "prompt": {"en": "What does this mean?", "ar": "ماذا تعني هذه العبارة؟"}, "jp": "すみません", "options": [{"en": "Good night", "ar": "تصبح على خير"}, {"en": "Excuse me / I'm sorry", "ar": "عفوًا / آسف"}, {"en": "Welcome back", "ar": "أهلًا بعودتك"}, {"en": "Please wait", "ar": "انتظر من فضلك"}], "answer": 1},
+    {"type": "mc", "prompt": {"en": "What does this mean?", "ar": "ماذا تعني هذه العبارة؟"}, "jp": "はじめまして", "options": [{"en": "Nice to meet you", "ar": "تشرفت بمعرفتك"}, {"en": "Good morning", "ar": "صباح الخير"}, {"en": "I understand", "ar": "فهمت"}, {"en": "Goodbye", "ar": "وداعًا"}], "answer": 0},
+    {"type": "mc", "prompt": {"en": "Which is the polite way to say \"good night\"?", "ar": "ما الطريقة المهذبة لقول «تصبح على خير»؟"}, "options": ["おやすみ", "おかえりなさい", "さようなら", "おやすみなさい"], "answer": 3},
+    {"type": "mc", "prompt": {"en": "How do you read this number?", "ar": "كيف تقرأ هذا الرقم؟"}, "jp": "六", "options": ["はち", "ろく", "ご", "なな"], "answer": 1},
+    {"type": "mc", "prompt": {"en": "The teacher is speaking too fast. What do you say?", "ar": "المعلم يتكلم بسرعة كبيرة. ماذا تقول؟"}, "options": ["いってきます", "いただきます", "ゆっくりおねがいします", "おかえりなさい"], "answer": 2},
+    {"type": "mc", "prompt": {"en": "Which number is きゅう?", "ar": "أي رقم هو きゅう؟"}, "options": [{"en": "7", "ar": "٧"}, {"en": "4", "ar": "٤"}, {"en": "10", "ar": "١٠"}, {"en": "9", "ar": "٩"}], "answer": 3},
+    {"type": "mc", "prompt": {"en": "You finally understand the explanation. What do you say?", "ar": "فهمت الشرح أخيرًا. ماذا تقول؟"}, "options": ["わかりました", "わかりません", "ちょっとまってください", "ただいま"], "answer": 0},
+    {"type": "fill", "jp": "おはよう＿＿。", "options": ["なさい", "ございます", "ください", "でした"], "answer": 1, "en": "Good morning. (polite)", "ar": "صباح الخير. (مهذب)"},
+    {"type": "fill", "jp": "おやすみ＿＿。", "options": ["ございます", "ください", "なさい", "でした"], "answer": 2, "en": "Good night. (polite)", "ar": "تصبح على خير. (مهذب)"},
+    {"type": "fill", "jp": "ありがとう＿＿。", "options": ["ございます", "なさい", "ください", "します"], "answer": 0, "en": "Thank you very much.", "ar": "شكرًا جزيلًا."},
+    {"type": "fill", "jp": "ちょっとまって＿＿。", "options": ["ございます", "なさい", "でした", "ください"], "answer": 3, "en": "Please wait a moment.", "ar": "انتظر قليلًا من فضلك."},
+    {"type": "fill", "jp": "もういちど＿＿します。", "options": ["ありがとう", "おねがい", "すみません", "いただき"], "answer": 1, "en": "Once more, please.", "ar": "مرة أخرى من فضلك."},
+    {"type": "fill", "jp": "ごちそうさま＿＿。", "options": ["でした", "ください", "なさい", "ございます"], "answer": 0, "en": "Thank you for the meal.", "ar": "شكرًا على الطعام."},
+    {"type": "fill", "jp": "おかえり＿＿。", "options": ["ください", "でした", "なさい", "ございます"], "answer": 2, "en": "Welcome back. (polite)", "ar": "أهلًا بعودتك. (مهذب)"},
+    {"type": "fill", "jp": "わかり＿＿。", "options": ["なさい", "ください", "ございます", "ました"], "answer": 3, "en": "I understand.", "ar": "فهمت."},
+    {"type": "fill", "jp": "いち、に、＿＿、よん", "options": ["ご", "さん", "なな", "じゅう"], "answer": 1, "en": "one, two, three, four", "ar": "واحد، اثنان، ثلاثة، أربعة"},
+    {"type": "fill", "jp": "はち、きゅう、＿＿", "options": ["じゅう", "ろく", "ゼロ", "に"], "answer": 0, "en": "eight, nine, ten", "ar": "ثمانية، تسعة، عشرة"},
+    {"type": "fill", "jp": "よろしくおねがい＿＿。", "options": ["ください", "します", "なさい", "でした"], "answer": 1, "en": "Glad to know you.", "ar": "يسعدني التعرف عليك."},
+    {"type": "order", "tiles": ["はじめまして。", "ユイです。", "よろしくおねがいします。"], "en": "Nice to meet you. I'm Yui. Glad to know you.", "ar": "تشرفت بمعرفتك. أنا يوي. يسعدني التعرف عليك."},
+    {"type": "order", "tiles": ["すみません、", "わかりません。", "もういちど", "おねがいします。"], "en": "Sorry, I don't understand. Once more, please.", "ar": "عفوًا، لا أفهم. مرة أخرى من فضلك."},
+    {"type": "order", "tiles": ["ちょっと", "まって", "ください。"], "en": "Please wait a moment.", "ar": "انتظر قليلًا من فضلك."},
+    {"type": "order", "tiles": ["ゆっくり", "おねがい", "します。"], "en": "Slowly, please.", "ar": "ببطء من فضلك."},
+    {"type": "order", "tiles": ["いち", "に", "さん", "よん", "ご"], "en": "1, 2, 3, 4, 5", "ar": "١، ٢، ٣، ٤، ٥"},
+    {"type": "order", "tiles": ["ろく", "なな", "はち", "きゅう", "じゅう"], "en": "6, 7, 8, 9, 10", "ar": "٦، ٧، ٨، ٩، ١٠"},
+    {"type": "order", "tiles": ["おはよう", "ございます。", "オマルです。"], "en": "Good morning. I'm Omar.", "ar": "صباح الخير. أنا عمر."},
+    {"type": "order", "tiles": ["こんばんは。", "はじめまして。", "リナです。"], "en": "Good evening. Nice to meet you. I'm Lina.", "ar": "مساء الخير. تشرفت بمعرفتك. أنا لينا."},
+    {"type": "type", "prompt": {"en": "Type \"good morning\" (casual).", "ar": "اكتب «صباح الخير» (غير رسمي)."}, "answer": "おはよう"},
+    {"type": "type", "prompt": {"en": "Type \"thank you\" (casual).", "ar": "اكتب «شكرًا» (غير رسمي)."}, "answer": "ありがとう"},
+    {"type": "type", "prompt": {"en": "Type \"I'm home!\"", "ar": "اكتب «لقد عدت إلى البيت!»"}, "answer": "ただいま"},
+    {"type": "type", "prompt": {"en": "Type the number 3.", "ar": "اكتب الرقم ٣."}, "answer": "さん"},
+    {"type": "type", "prompt": {"en": "Type \"excuse me / I'm sorry\".", "ar": "اكتب «عفوًا / آسف»."}, "answer": "すみません"},
+    {"type": "type", "prompt": {"en": "Type \"hello / good afternoon\".", "ar": "اكتب «مرحبًا / نهارك سعيد»."}, "answer": "こんにちは", "alts": ["こんにちわ"], "hint": {"en": "The last sound is \"wa\", but it's written with は.", "ar": "الصوت الأخير «وا» لكنه يُكتب بحرف は."}},
+    {"type": "listen", "say": "いってらっしゃい", "options": [{"en": "I'm home!", "ar": "لقد عدت!"}, {"en": "Take care, see you later!", "ar": "اذهب وعُد بالسلامة!"}, {"en": "Thank you", "ar": "شكرًا"}, {"en": "Good evening", "ar": "مساء الخير"}], "answer": 1},
+    {"type": "listen", "say": "ごちそうさまでした", "options": [{"en": "Thank you for the meal", "ar": "شكرًا على الطعام"}, {"en": "Let's eat!", "ar": "بالهناء!"}, {"en": "Nice to meet you", "ar": "تشرفت بمعرفتك"}, {"en": "Please listen", "ar": "استمع من فضلك"}], "answer": 0},
+    {"type": "listen", "say": "はち", "options": [{"en": "4", "ar": "٤"}, {"en": "1", "ar": "١"}, {"en": "7", "ar": "٧"}, {"en": "8", "ar": "٨"}], "answer": 3},
+    {"type": "listen", "say": "わかりません", "options": [{"en": "I understand", "ar": "فهمت"}, {"en": "Please wait", "ar": "انتظر من فضلك"}, {"en": "I don't understand", "ar": "لا أفهم"}, {"en": "Please look", "ar": "انظر من فضلك"}], "answer": 2},
+    {"type": "listen", "say": "こんばんは", "options": [{"en": "Good morning", "ar": "صباح الخير"}, {"en": "Good evening", "ar": "مساء الخير"}, {"en": "Good night", "ar": "تصبح على خير"}, {"en": "Goodbye", "ar": "وداعًا"}], "answer": 1},
+    {"type": "listen", "say": "よん", "options": [{"en": "4", "ar": "٤"}, {"en": "6", "ar": "٦"}, {"en": "2", "ar": "٢"}, {"en": "5", "ar": "٥"}], "answer": 0}
+  ]
+}

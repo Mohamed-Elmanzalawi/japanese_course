@@ -1,0 +1,12 @@
+# Copyrighted book material: never commit
+*.pdf
+*.mp3
+*.m4a
+*.wav
+Genki*/
+# OS / editor
+.DS_Store
+__pycache__/
+.vscode/
+# generated at deploy time
+site/version.json

@@ -1,0 +1,255 @@
+{
+  "id": "l02",
+  "num": 2,
+  "title": {"en": "Shopping & Things", "ar": "التسوّق والأشياء"},
+  "jp": "これはいくらですか",
+  "book": "Genki I · Lesson 2",
+  "scene": "shop",
+  "goals": [
+    {"en": "Point at things and ask what they are with これ・それ・あれ", "ar": "أشير إلى الأشياء وأسأل عنها باستخدام これ・それ・あれ"},
+    {"en": "Ask where places are: banks, cafés, the restroom", "ar": "أسأل عن مكان الأماكن: البنك والمقهى ودورة المياه"},
+    {"en": "Ask and say prices up to 100,000 yen", "ar": "أسأل عن الأسعار وأقولها حتى ١٠٠٬٠٠٠ ين"},
+    {"en": "Say whose something is, and say \"too\" and \"not\"", "ar": "أقول لمن يكون الشيء، وأعبّر عن \"أيضًا\" و\"ليس\""},
+    {"en": "Buy something in a shop politely", "ar": "أشتري شيئًا من متجر بأسلوب مهذّب"}
+  ],
+  "dialogue": {
+    "title": {"en": "Omar buys a hat at Ken's shop", "ar": "عمر يشتري قبعة من متجر كين"},
+    "lines": [
+      {"speaker": "a", "name": "Ken", "jp": "いらっしゃいませ。", "kana": "いらっしゃいませ。", "romaji": "irasshaimase.", "en": "Welcome!", "ar": "أهلًا وسهلًا!"},
+      {"speaker": "b", "name": "Omar", "jp": "すみません。その帽子はいくらですか。", "kana": "すみません。そのぼうしはいくらですか。", "romaji": "sumimasen. sono boushi wa ikura desu ka.", "en": "Excuse me. How much is that hat?", "ar": "لو سمحت، بكم تلك القبعة؟"},
+      {"speaker": "a", "name": "Ken", "jp": "この帽子ですか。にせんごひゃくえんです。", "kana": "このぼうしですか。にせんごひゃくえんです。", "romaji": "kono boushi desu ka. nisen gohyaku en desu.", "en": "This hat? It's 2,500 yen.", "ar": "هذه القبعة؟ ثمنها ألفان وخمسمئة ين."},
+      {"speaker": "b", "name": "Omar", "jp": "じゃあ、あのかばんは？", "kana": "じゃあ、あのかばんは？", "romaji": "jaa, ano kaban wa?", "en": "And that bag over there?", "ar": "وتلك الحقيبة هناك؟"},
+      {"speaker": "a", "name": "Ken", "jp": "あれはいちまんはっせんえんですよ。", "kana": "あれはいちまんはっせんえんですよ。", "romaji": "are wa ichiman hassen en desu yo.", "en": "That one is 18,000 yen.", "ar": "تلك بثمانية عشر ألف ين."},
+      {"speaker": "b", "name": "Omar", "jp": "うーん…。じゃあ、この帽子をください。", "kana": "うーん…。じゃあ、このぼうしをください。", "romaji": "uun... jaa, kono boushi o kudasai.", "en": "Hmm… Then I'll take this hat, please.", "ar": "همم... إذن أعطني هذه القبعة من فضلك."},
+      {"speaker": "a", "name": "Ken", "jp": "ありがとうございます。にせんごひゃくえんです。", "kana": "ありがとうございます。にせんごひゃくえんです。", "romaji": "arigatou gozaimasu. nisen gohyaku en desu.", "en": "Thank you. That's 2,500 yen.", "ar": "شكرًا لك. المبلغ ألفان وخمسمئة ين."},
+      {"speaker": "b", "name": "Omar", "jp": "はい。あのう、郵便局はどこですか。", "kana": "はい。あのう、ゆうびんきょくはどこですか。", "romaji": "hai. anou, yuubinkyoku wa doko desu ka.", "en": "Here you go. Um, where is the post office?", "ar": "تفضّل. آه، أين مكتب البريد؟"},
+      {"speaker": "a", "name": "Ken", "jp": "郵便局ですか。あそこですよ。", "kana": "ゆうびんきょくですか。あそこですよ。", "romaji": "yuubinkyoku desu ka. asoko desu yo.", "en": "The post office? It's over there.", "ar": "مكتب البريد؟ إنه هناك."},
+      {"speaker": "b", "name": "Omar", "jp": "どうもありがとうございます。", "kana": "どうもありがとうございます。", "romaji": "doumo arigatou gozaimasu.", "en": "Thank you very much.", "ar": "شكرًا جزيلًا."}
+    ]
+  },
+  "vocab": [
+    {"id": "l02v001", "jp": "これ", "kana": "これ", "romaji": "kore", "en": "this one (near me)", "ar": "هذا (قريب منّي)", "emoji": "👇", "cat": "pointing words"},
+    {"id": "l02v002", "jp": "それ", "kana": "それ", "romaji": "sore", "en": "that one (near you)", "ar": "ذلك (قريب منك)", "emoji": "👉", "cat": "pointing words"},
+    {"id": "l02v003", "jp": "あれ", "kana": "あれ", "romaji": "are", "en": "that one (over there)", "ar": "ذلك (هناك، بعيد عنّا)", "emoji": "🔭", "cat": "pointing words"},
+    {"id": "l02v004", "jp": "どれ", "kana": "どれ", "romaji": "dore", "en": "which one", "ar": "أيّ واحد؟", "emoji": "🤔", "cat": "pointing words"},
+    {"id": "l02v005", "jp": "この", "kana": "この", "romaji": "kono", "en": "this … (+ noun)", "ar": "هذا الـ… (+ اسم)", "emoji": "🫴", "cat": "pointing words"},
+    {"id": "l02v006", "jp": "その", "kana": "その", "romaji": "sono", "en": "that … (near you) (+ noun)", "ar": "ذلك الـ… (قريب منك) (+ اسم)", "emoji": "🤲", "cat": "pointing words"},
+    {"id": "l02v007", "jp": "あの", "kana": "あの", "romaji": "ano", "en": "that … over there (+ noun)", "ar": "ذلك الـ… هناك (+ اسم)", "emoji": "🏔️", "cat": "pointing words"},
+    {"id": "l02v008", "jp": "どの", "kana": "どの", "romaji": "dono", "en": "which … (+ noun)", "ar": "أيّ …؟ (+ اسم)", "emoji": "❓", "cat": "pointing words"},
+    {"id": "l02v009", "jp": "ここ", "kana": "ここ", "romaji": "koko", "en": "here", "ar": "هنا", "emoji": "📍", "cat": "places"},
+    {"id": "l02v010", "jp": "そこ", "kana": "そこ", "romaji": "soko", "en": "there (near you)", "ar": "هناك (قربك)", "emoji": "↗️", "cat": "places"},
+    {"id": "l02v011", "jp": "あそこ", "kana": "あそこ", "romaji": "asoko", "en": "over there", "ar": "هناك (بعيدًا)", "emoji": "🗺️", "cat": "places"},
+    {"id": "l02v012", "jp": "どこ", "kana": "どこ", "romaji": "doko", "en": "where", "ar": "أين", "emoji": "🧭", "cat": "question words"},
+    {"id": "l02v013", "jp": "だれ", "kana": "だれ", "romaji": "dare", "en": "who", "ar": "مَن", "emoji": "🕵️", "cat": "question words"},
+    {"id": "l02v014", "jp": "いくら", "kana": "いくら", "romaji": "ikura", "en": "how much (price)", "ar": "بكم؟ (السعر)", "emoji": "💰", "cat": "question words"},
+    {"id": "l02v015", "jp": "円", "kana": "えん", "romaji": "en", "en": "yen (Japanese money)", "ar": "ين (العملة اليابانية)", "emoji": "💴", "cat": "numbers"},
+    {"id": "l02v016", "jp": "百", "kana": "ひゃく", "romaji": "hyaku", "en": "one hundred", "ar": "مئة", "emoji": "💯", "cat": "numbers"},
+    {"id": "l02v017", "jp": "千", "kana": "せん", "romaji": "sen", "en": "one thousand", "ar": "ألف", "emoji": "🔢", "cat": "numbers"},
+    {"id": "l02v018", "jp": "時計", "kana": "とけい", "romaji": "tokei", "en": "watch; clock", "ar": "ساعة", "emoji": "⌚", "cat": "things"},
+    {"id": "l02v019", "jp": "傘", "kana": "かさ", "romaji": "kasa", "en": "umbrella", "ar": "مظلّة", "emoji": "☂️", "cat": "things"},
+    {"id": "l02v020", "jp": "かばん", "kana": "かばん", "romaji": "kaban", "en": "bag", "ar": "حقيبة", "emoji": "👜", "cat": "things"},
+    {"id": "l02v021", "jp": "靴", "kana": "くつ", "romaji": "kutsu", "en": "shoes", "ar": "حذاء", "emoji": "👟", "cat": "things"},
+    {"id": "l02v022", "jp": "財布", "kana": "さいふ", "romaji": "saifu", "en": "wallet", "ar": "محفظة", "emoji": "👛", "cat": "things"},
+    {"id": "l02v023", "jp": "帽子", "kana": "ぼうし", "romaji": "boushi", "en": "hat; cap", "ar": "قبّعة", "emoji": "🧢", "cat": "things"},
+    {"id": "l02v024", "jp": "本", "kana": "ほん", "romaji": "hon", "en": "book", "ar": "كتاب", "emoji": "📖", "cat": "things"},
+    {"id": "l02v025", "jp": "辞書", "kana": "じしょ", "romaji": "jisho", "en": "dictionary", "ar": "قاموس", "emoji": "📕", "cat": "things"},
+    {"id": "l02v026", "jp": "鉛筆", "kana": "えんぴつ", "romaji": "enpitsu", "en": "pencil", "ar": "قلم رصاص", "emoji": "✏️", "cat": "things"},
+    {"id": "l02v027", "jp": "ノート", "kana": "ノート", "romaji": "no-to", "en": "notebook", "ar": "دفتر", "emoji": "📓", "cat": "things"},
+    {"id": "l02v028", "jp": "自転車", "kana": "じてんしゃ", "romaji": "jitensha", "en": "bicycle", "ar": "درّاجة هوائية", "emoji": "🚲", "cat": "things"},
+    {"id": "l02v029", "jp": "新聞", "kana": "しんぶん", "romaji": "shinbun", "en": "newspaper", "ar": "جريدة", "emoji": "📰", "cat": "things"},
+    {"id": "l02v030", "jp": "雑誌", "kana": "ざっし", "romaji": "zasshi", "en": "magazine", "ar": "مجلّة", "emoji": "📔", "cat": "things"},
+    {"id": "l02v031", "jp": "コーヒー", "kana": "コーヒー", "romaji": "ko-hi-", "en": "coffee", "ar": "قهوة", "emoji": "☕", "cat": "food & drink"},
+    {"id": "l02v032", "jp": "お茶", "kana": "おちゃ", "romaji": "ocha", "en": "green tea; tea", "ar": "شاي (أخضر)", "emoji": "🍵", "cat": "food & drink"},
+    {"id": "l02v033", "jp": "水", "kana": "みず", "romaji": "mizu", "en": "water", "ar": "ماء", "emoji": "💧", "cat": "food & drink"},
+    {"id": "l02v034", "jp": "パン", "kana": "パン", "romaji": "pan", "en": "bread", "ar": "خبز", "emoji": "🍞", "cat": "food & drink"},
+    {"id": "l02v035", "jp": "おにぎり", "kana": "おにぎり", "romaji": "onigiri", "en": "rice ball", "ar": "كرة أرز", "emoji": "🍙", "cat": "food & drink"},
+    {"id": "l02v036", "jp": "肉", "kana": "にく", "romaji": "niku", "en": "meat", "ar": "لحم", "emoji": "🥩", "cat": "food & drink"},
+    {"id": "l02v037", "jp": "魚", "kana": "さかな", "romaji": "sakana", "en": "fish", "ar": "سمك", "emoji": "🐟", "cat": "food & drink"},
+    {"id": "l02v038", "jp": "野菜", "kana": "やさい", "romaji": "yasai", "en": "vegetables", "ar": "خضروات", "emoji": "🥦", "cat": "food & drink"},
+    {"id": "l02v039", "jp": "喫茶店", "kana": "きっさてん", "romaji": "kissaten", "en": "café; coffee shop", "ar": "مقهى", "emoji": "🏠", "cat": "places"},
+    {"id": "l02v040", "jp": "銀行", "kana": "ぎんこう", "romaji": "ginkou", "en": "bank", "ar": "بنك", "emoji": "🏦", "cat": "places"},
+    {"id": "l02v041", "jp": "トイレ", "kana": "トイレ", "romaji": "toire", "en": "toilet; restroom", "ar": "دورة المياه", "emoji": "🚻", "cat": "places"},
+    {"id": "l02v042", "jp": "図書館", "kana": "としょかん", "romaji": "toshokan", "en": "library", "ar": "مكتبة (عامّة)", "emoji": "📚", "cat": "places"},
+    {"id": "l02v043", "jp": "郵便局", "kana": "ゆうびんきょく", "romaji": "yuubinkyoku", "en": "post office", "ar": "مكتب البريد", "emoji": "🏤", "cat": "places"},
+    {"id": "l02v044", "jp": "いらっしゃいませ", "kana": "いらっしゃいませ", "romaji": "irasshaimase", "en": "Welcome! (said by shop staff)", "ar": "أهلًا وسهلًا! (يقولها موظفو المتاجر)", "emoji": "🙇", "cat": "expressions"},
+    {"id": "l02v045", "jp": "ください", "kana": "ください", "romaji": "kudasai", "en": "please give me …", "ar": "أعطني … من فضلك", "emoji": "🤲", "cat": "expressions"}
+  ],
+  "grammar": [
+    {
+      "id": "l02g1",
+      "title": {"en": "これ・それ・あれ・どれ: \"this one, that one…\"", "ar": "これ・それ・あれ・どれ: \"هذا، ذلك…\""},
+      "pattern": "これ／それ／あれ は X です",
+      "book": "Lesson 2 · Grammar 1",
+      "explain": {
+        "en": "Japanese points at things in three zones. <b>これ</b> is near <i>me</i>, <b>それ</b> is near <i>you</i>, and <b>あれ</b> is far from both of us. <b>どれ</b> asks \"which one?\". These words stand alone; they replace the noun.",
+        "ar": "تقسّم اليابانية الأشياء إلى ثلاث مناطق. <b>これ</b> قريب منّي، و<b>それ</b> قريب منك، و<b>あれ</b> بعيد عنّا نحن الاثنين. أمّا <b>どれ</b> فتعني \"أيّ واحد؟\". هذه الكلمات تأتي وحدها وتحلّ محلّ الاسم."
+      },
+      "tips": [
+        {"en": "Add いくら ですか to ask a price: これ は いくら ですか。 \"How much is this?\"", "ar": "أضف いくら ですか لتسأل عن السعر: これ は いくら ですか。 \"بكم هذا؟\""}
+      ],
+      "examples": [
+        {"parts": [{"t": "これ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "本", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "kore wa hon desu", "en": "This is a book.", "ar": "هذا كتاب."},
+        {"parts": [{"t": "それ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "なん", "k": "question"}, {"t": "です", "k": "copula"}, {"t": "か", "k": "particle"}], "romaji": "sore wa nan desu ka", "en": "What is that?", "ar": "ما ذلك؟"},
+        {"parts": [{"t": "あれ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "銀行", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "are wa ginkou desu", "en": "That (over there) is a bank.", "ar": "ذلك (هناك) بنك."},
+        {"parts": [{"t": "これ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "いくら", "k": "question"}, {"t": "です", "k": "copula"}, {"t": "か", "k": "particle"}], "romaji": "kore wa ikura desu ka", "en": "How much is this?", "ar": "بكم هذا؟"}
+      ],
+      "check": {"type": "mc", "prompt": {"en": "An umbrella is far away from both you and your friend. Which word do you use?", "ar": "مظلّة بعيدة عنك وعن صديقك. أيّ كلمة تستخدم؟"}, "options": ["これ", "それ", "あれ", "どれ"], "answer": 2}
+    },
+    {
+      "id": "l02g2",
+      "title": {"en": "この・その・あの・どの + noun", "ar": "この・その・あの・どの + اسم"},
+      "pattern": "この／その／あの + noun",
+      "book": "Lesson 2 · Grammar 2",
+      "explain": {
+        "en": "When you want to name the thing, use <b>この・その・あの・どの</b> <i>before</i> a noun: この 時計 = \"this watch\". They never stand alone. Compare: <span class=\"jp\">これ は 時計 です</span> (This is a watch) vs. <span class=\"jp\">この 時計 は いくら ですか</span> (How much is this watch?).",
+        "ar": "عندما تريد ذكر اسم الشيء، استخدم <b>この・その・あの・どの</b> <i>قبل</i> الاسم: この 時計 = \"هذه الساعة\". لا تأتي هذه الكلمات وحدها أبدًا. قارن: <span class=\"jp\">これ は 時計 です</span> (هذه ساعة) و<span class=\"jp\">この 時計 は いくら ですか</span> (بكم هذه الساعة؟)."
+      },
+      "tips": [
+        {"en": "Quick rule: -れ words stand alone, -の words need a noun after them.", "ar": "قاعدة سريعة: الكلمات المنتهية بـ れ تأتي وحدها، والمنتهية بـ の تحتاج إلى اسم بعدها."}
+      ],
+      "examples": [
+        {"parts": [{"t": "この", "k": "other"}, {"t": "時計", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "いくら", "k": "question"}, {"t": "です", "k": "copula"}, {"t": "か", "k": "particle"}], "romaji": "kono tokei wa ikura desu ka", "en": "How much is this watch?", "ar": "بكم هذه الساعة؟"},
+        {"parts": [{"t": "その", "k": "other"}, {"t": "かばん", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "さんぜんえん", "k": "number"}, {"t": "です", "k": "copula"}], "romaji": "sono kaban wa sanzen en desu", "en": "That bag is 3,000 yen.", "ar": "تلك الحقيبة بثلاثة آلاف ين."},
+        {"parts": [{"t": "あの", "k": "other"}, {"t": "ひと", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "だれ", "k": "question"}, {"t": "です", "k": "copula"}, {"t": "か", "k": "particle"}], "romaji": "ano hito wa dare desu ka", "en": "Who is that person over there?", "ar": "من ذلك الشخص هناك؟"},
+        {"parts": [{"t": "どの", "k": "question"}, {"t": "自転車", "k": "noun"}, {"t": "です", "k": "copula"}, {"t": "か", "k": "particle"}], "romaji": "dono jitensha desu ka", "en": "Which bicycle is it?", "ar": "أيّ درّاجة هي؟"}
+      ],
+      "check": {"type": "fill", "jp": "＿＿ 本 は いくら ですか。", "options": ["これ", "この", "ここ", "どこ"], "answer": 1, "en": "How much is this book?", "ar": "بكم هذا الكتاب؟"}
+    },
+    {
+      "id": "l02g3",
+      "title": {"en": "ここ・そこ・あそこ・どこ: places", "ar": "ここ・そこ・あそこ・どこ: الأماكن"},
+      "pattern": "X は どこ ですか",
+      "book": "Lesson 2 · Grammar 3",
+      "explain": {
+        "en": "The same three zones work for places: <b>ここ</b> (here, near me), <b>そこ</b> (there, near you), <b>あそこ</b> (over there). Ask \"where?\" with <b>どこ</b>: <span class=\"jp\">トイレ は どこ ですか</span>, the most useful sentence in any trip!",
+        "ar": "تنطبق المناطق الثلاث نفسها على الأماكن: <b>ここ</b> (هنا، قربي)، و<b>そこ</b> (هناك، قربك)، و<b>あそこ</b> (هناك بعيدًا). واسأل \"أين؟\" بـ <b>どこ</b>: <span class=\"jp\">トイレ は どこ ですか</span>، أكثر جملة مفيدة في أي رحلة!"
+      },
+      "tips": [
+        {"en": "Pattern: こ = near me, そ = near you, あ = far, ど = question. You'll see it again and again!", "ar": "النمط: こ = قربي، そ = قربك، あ = بعيد، ど = سؤال. ستراه مرارًا وتكرارًا!"}
+      ],
+      "examples": [
+        {"parts": [{"t": "トイレ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "どこ", "k": "question"}, {"t": "です", "k": "copula"}, {"t": "か", "k": "particle"}], "romaji": "toire wa doko desu ka", "en": "Where is the restroom?", "ar": "أين دورة المياه؟"},
+        {"parts": [{"t": "ここ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "図書館", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "koko wa toshokan desu", "en": "This place is the library.", "ar": "هذا المكان هو المكتبة."},
+        {"parts": [{"t": "銀行", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "あそこ", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "ginkou wa asoko desu", "en": "The bank is over there.", "ar": "البنك هناك."},
+        {"parts": [{"t": "郵便局", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "そこ", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "yuubinkyoku wa soko desu", "en": "The post office is there (near you).", "ar": "مكتب البريد هناك (قربك)."}
+      ],
+      "check": {"type": "mc", "prompt": {"en": "How do you ask \"Where is the café?\"", "ar": "كيف تسأل \"أين المقهى؟\""}, "options": ["喫茶店 は だれ ですか。", "喫茶店 は いくら ですか。", "喫茶店 は どこ ですか。", "喫茶店 は どれ ですか。"], "answer": 2}
+    },
+    {
+      "id": "l02g4",
+      "title": {"en": "だれの \"whose?\" and も \"too\"", "ar": "だれの \"لمن؟\" و も \"أيضًا\""},
+      "pattern": "だれ の N ／ X も Y です",
+      "book": "Lesson 2 · Grammar 4–5",
+      "explain": {
+        "en": "Put <b>の</b> after だれ to ask \"whose?\": <span class=\"jp\">だれ の かさ</span> = \"whose umbrella\". To say \"too / also\", replace は with <b>も</b>: <span class=\"jp\">わたし も がくせい です</span> = \"I am a student, too.\"",
+        "ar": "ضع <b>の</b> بعد だれ لتسأل \"لمن؟\": <span class=\"jp\">だれ の かさ</span> = \"مظلّة مَن؟\". ولقول \"أيضًا\" استبدل は بـ <b>も</b>: <span class=\"jp\">わたし も がくせい です</span> = \"أنا طالب أيضًا.\""
+      },
+      "tips": [
+        {"en": "も takes the place of は. Never say は も together.", "ar": "تحلّ も محلّ は. لا تقل は و も معًا أبدًا."}
+      ],
+      "examples": [
+        {"parts": [{"t": "これ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "だれ", "k": "question"}, {"t": "の", "k": "particle"}, {"t": "傘", "k": "noun"}, {"t": "です", "k": "copula"}, {"t": "か", "k": "particle"}], "romaji": "kore wa dare no kasa desu ka", "en": "Whose umbrella is this?", "ar": "لمن هذه المظلّة؟"},
+        {"parts": [{"t": "それ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "オマルさん", "k": "noun"}, {"t": "の", "k": "particle"}, {"t": "傘", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "sore wa omaru-san no kasa desu", "en": "That is Omar's umbrella.", "ar": "تلك مظلّة عمر."},
+        {"parts": [{"t": "この", "k": "other"}, {"t": "ノート", "k": "noun"}, {"t": "も", "k": "particle"}, {"t": "ひゃくえん", "k": "number"}, {"t": "です", "k": "copula"}], "romaji": "kono no-to mo hyaku en desu", "en": "This notebook is 100 yen, too.", "ar": "هذا الدفتر بمئة ين أيضًا."},
+        {"parts": [{"t": "わたし", "k": "noun"}, {"t": "も", "k": "particle"}, {"t": "がくせい", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "watashi mo gakusei desu", "en": "I am a student, too.", "ar": "أنا طالب أيضًا."}
+      ],
+      "check": {"type": "fill", "jp": "ケンさん は にほんじん です。ユイさん ＿＿ にほんじん です。", "options": ["の", "も", "を", "か"], "answer": 1, "en": "Ken is Japanese. Yui is Japanese, too.", "ar": "كين ياباني. ويوي يابانية أيضًا."}
+    },
+    {
+      "id": "l02g5",
+      "title": {"en": "じゃないです \"is not\" + ね and よ", "ar": "じゃないです \"ليس\" + ね و よ"},
+      "pattern": "X は Y じゃないです",
+      "book": "Lesson 2 · Grammar 6–7",
+      "explain": {
+        "en": "To say \"X is <b>not</b> Y\", swap です for <b>じゃないです</b>. At the end of a sentence, <b>ね</b> asks for agreement (\"…, right?\") and <b>よ</b> tells the listener something new (\"…, you know!\").",
+        "ar": "لتقول \"X <b>ليس</b> Y\"، ضع <b>じゃないです</b> مكان です. وفي آخر الجملة، تطلب <b>ね</b> موافقة السامع (\"…، أليس كذلك؟\")، وتخبره <b>よ</b> بمعلومة جديدة (\"…، كما تعلم!\")."
+      },
+      "tips": [
+        {"en": "More formal versions: じゃありません and ではありません. They mean the same thing.", "ar": "صيغ أكثر رسمية: じゃありません و ではありません، ولها المعنى نفسه."}
+      ],
+      "examples": [
+        {"parts": [{"t": "これ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "わたし", "k": "noun"}, {"t": "の", "k": "particle"}, {"t": "傘", "k": "noun"}, {"t": "じゃないです", "k": "copula"}], "romaji": "kore wa watashi no kasa ja nai desu", "en": "This is not my umbrella.", "ar": "هذه ليست مظلّتي."},
+        {"parts": [{"t": "あれ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "銀行", "k": "noun"}, {"t": "じゃないです", "k": "copula"}], "romaji": "are wa ginkou ja nai desu", "en": "That over there is not a bank.", "ar": "ذلك ليس بنكًا."},
+        {"parts": [{"t": "この", "k": "other"}, {"t": "パン", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "さんびゃくえん", "k": "number"}, {"t": "です", "k": "copula"}, {"t": "ね", "k": "particle"}], "romaji": "kono pan wa sanbyaku en desu ne", "en": "This bread is 300 yen, right?", "ar": "هذا الخبز بثلاثمئة ين، أليس كذلك؟"},
+        {"parts": [{"t": "あの", "k": "other"}, {"t": "ひと", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "せんせい", "k": "noun"}, {"t": "です", "k": "copula"}, {"t": "よ", "k": "particle"}], "romaji": "ano hito wa sensei desu yo", "en": "That person is a teacher, you know.", "ar": "ذلك الشخص معلّم، كما تعلم."}
+      ],
+      "check": {"type": "mc", "prompt": {"en": "Which sentence means \"That is not a dictionary.\"?", "ar": "أيّ جملة تعني \"ذلك ليس قاموسًا.\"؟"}, "options": ["それ は 辞書 です。", "それ も 辞書 です。", "それ は 辞書 ですか。", "それ は 辞書 じゃないです。"], "answer": 3}
+    },
+    {
+      "id": "l02g6",
+      "title": {"en": "Prices: いくら and big numbers", "ar": "الأسعار: いくら والأعداد الكبيرة"},
+      "pattern": "いくら ですか → N えん です",
+      "book": "Lesson 2 · Numbers",
+      "explain": {
+        "en": "Build prices with <b>ひゃく</b> (100), <b>せん</b> (1,000) and <b>まん</b> (10,000). Watch the sound changes: 300 = <b>さんびゃく</b>, 600 = <b>ろっぴゃく</b>, 800 = <b>はっぴゃく</b>, 3,000 = <b>さんぜん</b>, 8,000 = <b>はっせん</b>. 10,000 is always <b>いちまん</b>, never just まん. Japanese counts big numbers in blocks of 10,000: 20,000 = にまん, 100,000 = じゅうまん.",
+        "ar": "تُبنى الأسعار بـ <b>ひゃく</b> (١٠٠) و<b>せん</b> (١٬٠٠٠) و<b>まん</b> (١٠٬٠٠٠). انتبه لتغيّر الأصوات: ٣٠٠ = <b>さんびゃく</b>، ٦٠٠ = <b>ろっぴゃく</b>، ٨٠٠ = <b>はっぴゃく</b>، ٣٬٠٠٠ = <b>さんぜん</b>، ٨٬٠٠٠ = <b>はっせん</b>. والعدد ١٠٬٠٠٠ دائمًا <b>いちまん</b> وليس まん وحدها. تعدّ اليابانية الأعداد الكبيرة بمجموعات من عشرة آلاف: ٢٠٬٠٠٠ = にまん، ١٠٠٬٠٠٠ = じゅうまん."
+      },
+      "tips": [
+        {"en": "To buy something, say: X を ください (\"X, please\"). おねがいします also works: コーヒー を おねがいします。", "ar": "لتشتري شيئًا قل: X を ください (\"X من فضلك\"). وتصلح أيضًا おねがいします: コーヒー を おねがいします。"},
+        {"en": "1,000 is just せん (not いっせん), and 100 is just ひゃく.", "ar": "١٬٠٠٠ هي せん فقط (وليس いっせん)، و١٠٠ هي ひゃく فقط."}
+      ],
+      "examples": [
+        {"parts": [{"t": "ろっぴゃく", "k": "number"}, {"t": "えん", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "roppyaku en desu", "en": "It's 600 yen.", "ar": "ثمنه ستمئة ين."},
+        {"parts": [{"t": "さんぜんごひゃく", "k": "number"}, {"t": "えん", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "sanzen gohyaku en desu", "en": "It's 3,500 yen.", "ar": "ثمنه ثلاثة آلاف وخمسمئة ين."},
+        {"parts": [{"t": "この", "k": "other"}, {"t": "自転車", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "いちまんはっせん", "k": "number"}, {"t": "えん", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "kono jitensha wa ichiman hassen en desu", "en": "This bicycle is 18,000 yen.", "ar": "هذه الدرّاجة بثمانية عشر ألف ين."},
+        {"parts": [{"t": "コーヒー", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "ください", "k": "verb"}], "romaji": "ko-hi- o kudasai", "en": "Coffee, please.", "ar": "قهوة من فضلك."}
+      ],
+      "check": {"type": "mc", "prompt": {"en": "How do you read this price?", "ar": "كيف تقرأ هذا السعر؟"}, "jp": "800円", "options": ["はちひゃくえん", "はっぴゃくえん", "はちびゃくえん", "はっせんえん"], "answer": 1}
+    }
+  ],
+  "culture": {
+    "emoji": "🏪",
+    "title": {"en": "Shopping in Japan", "ar": "التسوّق في اليابان"},
+    "body": {
+      "en": "When you walk into a shop, the staff call out <span class=\"jp\">いらっしゃいませ</span>. You don't need to answer; a small nod or smile is perfect. There is no tipping in Japan. At the register you often put your money on a small tray instead of handing it over directly. Price tags may show the price with tax included (<span class=\"jp\">税込</span>) or before tax (<span class=\"jp\">税抜</span>), so check which one you see! Convenience stores (<span class=\"jp\">コンビニ</span>) are everywhere and sell onigiri, bread, tea and coffee day and night.",
+      "ar": "عندما تدخل متجرًا ينادي الموظفون <span class=\"jp\">いらっしゃいませ</span>. لا تحتاج إلى الردّ؛ إيماءة صغيرة أو ابتسامة تكفي. لا يوجد بقشيش في اليابان. وعند الدفع تضع النقود غالبًا في صينية صغيرة بدلًا من تسليمها باليد. قد تُظهر بطاقة السعر الثمن شاملًا الضريبة (<span class=\"jp\">税込</span>) أو قبل الضريبة (<span class=\"jp\">税抜</span>)، فانتبه لأيّهما ترى! ومتاجر البقالة الصغيرة (<span class=\"jp\">コンビニ</span>) منتشرة في كل مكان، وتبيع كرات الأرز والخبز والشاي والقهوة ليلًا ونهارًا."
+    }
+  },
+  "practice": [
+    {"type": "mc", "prompt": {"en": "Something is right next to your friend, far from you. Which word do you use?", "ar": "شيء ما بجانب صديقك مباشرةً وبعيد عنك. أيّ كلمة تستخدم؟"}, "options": ["これ", "それ", "あれ", "どれ"], "answer": 1},
+    {"type": "mc", "prompt": {"en": "What does どこ mean?", "ar": "ما معنى どこ؟"}, "options": [{"en": "who", "ar": "مَن"}, {"en": "which one", "ar": "أيّ واحد"}, {"en": "where", "ar": "أين"}, {"en": "how much", "ar": "بكم"}], "answer": 2},
+    {"type": "mc", "prompt": {"en": "Choose the correct reading.", "ar": "اختر القراءة الصحيحة."}, "jp": "300円", "options": ["さんひゃくえん", "さんびゃくえん", "さんぴゃくえん", "さんぜんえん"], "answer": 1},
+    {"type": "mc", "prompt": {"en": "Choose the correct reading.", "ar": "اختر القراءة الصحيحة."}, "jp": "600円", "options": ["ろくひゃくえん", "ろくびゃくえん", "ろっせんえん", "ろっぴゃくえん"], "answer": 3},
+    {"type": "mc", "prompt": {"en": "Choose the correct reading.", "ar": "اختر القراءة الصحيحة."}, "jp": "3,000円", "options": ["さんぜんえん", "さんせんえん", "さんまんえん", "さんびゃくえん"], "answer": 0},
+    {"type": "mc", "prompt": {"en": "Choose the correct reading.", "ar": "اختر القراءة الصحيحة."}, "jp": "8,000円", "options": ["はちせんえん", "はっぴゃくえん", "はっせんえん", "はっぜんえん"], "answer": 2},
+    {"type": "mc", "prompt": {"en": "Choose the correct reading.", "ar": "اختر القراءة الصحيحة."}, "jp": "10,000円", "options": ["まんえん", "いちまんえん", "じゅうせんえん", "せんまんえん"], "answer": 1, "hint": {"en": "10,000 always needs いち in front.", "ar": "العدد ١٠٬٠٠٠ يحتاج دائمًا إلى いち قبله."}},
+    {"type": "mc", "prompt": {"en": "What do shop staff say when you walk in?", "ar": "ماذا يقول موظفو المتجر عندما تدخل؟"}, "options": ["ください", "おねがいします", "いらっしゃいませ", "すみません"], "answer": 2},
+    {"type": "mc", "prompt": {"en": "How do you say \"whose bag\"?", "ar": "كيف تقول \"حقيبة مَن\"؟"}, "options": ["だれ の かばん", "かばん の だれ", "どれ の かばん", "だれ かばん"], "answer": 0},
+    {"type": "mc", "prompt": {"en": "Which sentence means \"This is not my wallet.\"?", "ar": "أيّ جملة تعني \"هذه ليست محفظتي.\"؟"}, "options": ["これ は わたし の 財布 です。", "これ も わたし の 財布 です。", "これ は わたし の 財布 じゃないです。", "それ は わたし の 財布 ですか。"], "answer": 2},
+    {"type": "mc", "prompt": {"en": "Which sentence correctly says \"This book is 1,500 yen.\"?", "ar": "أيّ جملة تقول بشكل صحيح \"هذا الكتاب بألف وخمسمئة ين.\"؟"}, "options": ["これ 本 は せんごひゃくえん です。", "この 本 は せんごひゃくえん です。", "この 本 は いちせんごひゃくえん です。", "この 本 は ごひゃくせんえん です。"], "answer": 1},
+    {"type": "mc", "prompt": {"en": "What does 喫茶店 mean?", "ar": "ما معنى 喫茶店؟"}, "options": [{"en": "bank", "ar": "بنك"}, {"en": "library", "ar": "مكتبة"}, {"en": "post office", "ar": "مكتب البريد"}, {"en": "café", "ar": "مقهى"}], "answer": 3},
+    {"type": "fill", "jp": "これ ＿＿ 時計 です。", "options": ["は", "の", "を", "よ"], "answer": 0, "en": "This is a watch.", "ar": "هذه ساعة."},
+    {"type": "fill", "jp": "＿＿ 傘 は だれ の ですか。", "options": ["これ", "ここ", "この", "どこ"], "answer": 2, "en": "Whose is this umbrella?", "ar": "لمن هذه المظلّة؟"},
+    {"type": "fill", "jp": "トイレ は ＿＿ ですか。", "options": ["どれ", "どこ", "だれ", "いくら"], "answer": 1, "en": "Where is the restroom?", "ar": "أين دورة المياه؟"},
+    {"type": "fill", "jp": "これ は ＿＿ の 本 ですか。", "options": ["これ", "ここ", "だれ", "いくら"], "answer": 2, "en": "Whose book is this?", "ar": "لمن هذا الكتاب؟"},
+    {"type": "fill", "jp": "ユイさん は がくせい です。ケンさん ＿＿ がくせい です。", "options": ["も", "の", "を", "か"], "answer": 0, "en": "Yui is a student. Ken is a student, too.", "ar": "يوي طالبة. وكين طالب أيضًا."},
+    {"type": "fill", "jp": "あれ は 銀行 ＿＿。", "options": ["です", "ですか", "じゃないです", "もです"], "answer": 2, "en": "That over there is not a bank.", "ar": "ذلك ليس بنكًا."},
+    {"type": "fill", "jp": "コーヒー を ＿＿。", "options": ["いらっしゃいませ", "ください", "どこ", "いくら"], "answer": 1, "en": "Coffee, please.", "ar": "قهوة من فضلك."},
+    {"type": "fill", "jp": "この 自転車 は ＿＿ ですか。", "options": ["だれ", "どこ", "どれ", "いくら"], "answer": 3, "en": "How much is this bicycle?", "ar": "بكم هذه الدرّاجة؟"},
+    {"type": "fill", "jp": "すみません、その 帽子 ＿＿ ください。", "options": ["の", "を", "か", "よ"], "answer": 1, "en": "Excuse me, that hat, please.", "ar": "لو سمحت، تلك القبعة من فضلك."},
+    {"type": "fill", "jp": "これ は 魚 ですか。いいえ、魚 ＿＿。肉 です。", "options": ["です", "も", "じゃないです", "ですね"], "answer": 2, "en": "Is this fish? No, it's not fish. It's meat.", "ar": "هل هذا سمك؟ لا، ليس سمكًا. إنه لحم."},
+    {"type": "fill", "jp": "あの ひと は せんせい です ＿＿。", "options": ["か", "よ", "の", "も"], "answer": 1, "en": "That person is a teacher, you know.", "ar": "ذلك الشخص معلّم، كما تعلم."},
+    {"type": "order", "tiles": ["これ", "は", "いくら", "ですか"], "en": "How much is this?", "ar": "بكم هذا؟"},
+    {"type": "order", "tiles": ["トイレ", "は", "どこ", "ですか"], "en": "Where is the restroom?", "ar": "أين دورة المياه؟"},
+    {"type": "order", "tiles": ["それ", "は", "だれ", "の", "傘", "ですか"], "en": "Whose umbrella is that?", "ar": "لمن تلك المظلّة؟"},
+    {"type": "order", "tiles": ["この", "時計", "は", "いちまんえん", "です"], "en": "This watch is 10,000 yen.", "ar": "هذه الساعة بعشرة آلاف ين."},
+    {"type": "order", "tiles": ["あれ", "は", "郵便局", "じゃないです"], "en": "That over there is not a post office.", "ar": "ذلك ليس مكتب بريد."},
+    {"type": "order", "tiles": ["オマルさん", "も", "りゅうがくせい", "です"], "en": "Omar is an international student, too.", "ar": "عمر طالب دولي أيضًا."},
+    {"type": "order", "tiles": ["その", "かばん", "を", "ください"], "en": "That bag, please.", "ar": "تلك الحقيبة من فضلك."},
+    {"type": "order", "tiles": ["ここ", "は", "図書館", "です", "よ"], "en": "This is the library, you know.", "ar": "هذه هي المكتبة، كما تعلم."},
+    {"type": "type", "prompt": {"en": "Type \"where\" in hiragana.", "ar": "اكتب \"أين\" بالهيراغانا."}, "answer": "どこ"},
+    {"type": "type", "prompt": {"en": "Type \"how much\" in hiragana.", "ar": "اكتب \"بكم\" بالهيراغانا."}, "answer": "いくら"},
+    {"type": "type", "prompt": {"en": "Type \"umbrella\" in hiragana.", "ar": "اكتب \"مظلّة\" بالهيراغانا."}, "answer": "かさ"},
+    {"type": "type", "prompt": {"en": "Type \"shoes\" in hiragana.", "ar": "اكتب \"حذاء\" بالهيراغانا."}, "answer": "くつ"},
+    {"type": "type", "prompt": {"en": "Type \"800\" in hiragana.", "ar": "اكتب \"٨٠٠\" بالهيراغانا."}, "answer": "はっぴゃく", "hint": {"en": "Remember the small っ and the ぴゃ sound.", "ar": "تذكّر っ الصغيرة وصوت ぴゃ."}},
+    {"type": "type", "prompt": {"en": "Type \"please give me\" in hiragana.", "ar": "اكتب \"أعطني من فضلك\" بالهيراغانا."}, "answer": "ください"},
+    {"type": "type", "prompt": {"en": "Type \"bank\" in hiragana.", "ar": "اكتب \"بنك\" بالهيراغانا."}, "answer": "ぎんこう"},
+    {"type": "listen", "say": "いくら ですか", "options": [{"en": "Where is it?", "ar": "أين هو؟"}, {"en": "How much is it?", "ar": "بكم هو؟"}, {"en": "Whose is it?", "ar": "لمن هو؟"}, {"en": "Which one is it?", "ar": "أيّ واحد هو؟"}], "answer": 1},
+    {"type": "listen", "say": "さんびゃくえん", "options": ["300円", "3,000円", "30円", "800円"], "answer": 0},
+    {"type": "listen", "say": "トイレ は どこ ですか", "options": [{"en": "Is this the restroom?", "ar": "هل هذه دورة المياه؟"}, {"en": "The restroom is over there.", "ar": "دورة المياه هناك."}, {"en": "Where is the restroom?", "ar": "أين دورة المياه؟"}, {"en": "Whose restroom is it?", "ar": "دورة مياه مَن هذه؟"}], "answer": 2},
+    {"type": "listen", "say": "はっせんえん", "options": ["800円", "8,000円", "1,000円", "80,000円"], "answer": 1},
+    {"type": "listen", "say": "これ を ください", "options": [{"en": "What is this?", "ar": "ما هذا؟"}, {"en": "This is not it.", "ar": "ليس هذا."}, {"en": "Is this yours?", "ar": "هل هذا لك؟"}, {"en": "I'll take this, please.", "ar": "سآخذ هذا من فضلك."}], "answer": 3},
+    {"type": "listen", "say": "あの とけい は だれ の ですか", "options": [{"en": "Whose is that watch over there?", "ar": "لمن تلك الساعة هناك؟"}, {"en": "Where is that watch?", "ar": "أين تلك الساعة؟"}, {"en": "How much is that watch?", "ar": "بكم تلك الساعة؟"}, {"en": "Which watch is it?", "ar": "أيّ ساعة هي؟"}], "answer": 0},
+    {"type": "listen", "say": "いちまんごせんえん", "options": ["5,000円", "10,500円", "15,000円", "50,000円"], "answer": 2}
+  ]
+}

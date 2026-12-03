@@ -1,0 +1,10 @@
+{
+  "name": "Nihongo Path · Genki I companion",
+  "short_name": "Nihongo Path",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8f1",
+  "theme_color": "#e8505b",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
