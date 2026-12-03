@@ -44,9 +44,12 @@ Any human-language string is an object: `{"en": "...", "ar": "..."}`. Japanese s
 ### Characters and voices (`site/content/characters.json`)
 Every `name` used in a dialogue must be listed in `characters.json` (the validator checks this). Each character has an avatar emoji, a gender (`f`/`m`) and its **own** VOICEVOX voice, so a character sounds the same in every line of every lesson:
 ```json
-"yui": {"names": ["Yui", "ユイ"], "gender": "f", "emoji": "👧", "voice": "春日部つむぎ"}
+"yui": {"names": ["Yui", "ユイ"], "gender": "f", "emoji": "👧", "voice": "雨晴はう"}
+"narrator": {"voice": "No.7", "style": "アナウンス", "gender": "f"}
 ```
-To add a character, give them a voice that **no other character (and not the narrator) uses**, matching their gender. Everything that isn't a dialogue line (vocab, examples, exercises, Basics) is read by the `narrator` voice. If you change a voice, its lines are re-recorded on the next deploy, and the About page credits every voice used.
+To add a character, give them a voice that **no other character (and not the narrator) uses**, matching their gender. Everything that isn't a dialogue line (vocab, examples, exercises, Basics) is read by the `narrator` voice. If you change a voice, its lines are re-recorded on the next deploy, and the About page credits every voice used. `style` (optional) picks one of the voice's styles; the default is ノーマル. Prefer calm, adult-sounding voices (No.7, WhiteCUL, 雨晴はう, 春歌ナナ, 青山龍星, 雀松朱司…).
+
+The audio build fixes one VOICEVOX habit by itself: a word that starts with は or へ right at the start or after a comma (なな、はち) is misread as the particle ("wa", "e"). Such words are checked one by one and respelled for the engine (はち → 八, otherwise katakana); add a better spelling to `SPELL` in `scripts/build_audio.py` if the accent comes out wrong.
 
 ### Vocab
 ```json

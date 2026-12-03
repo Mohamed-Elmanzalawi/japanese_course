@@ -39,7 +39,7 @@ jobs:
       - name: Record missing clips with VOICEVOX
         if: steps.voice.outputs.missing != '0'
         continue-on-error: true   # if this fails, the site still deploys with the browser voice
-        timeout-minutes: 45
+        timeout-minutes: 120   # a full re-record (new voices) takes about an hour
         run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           docker run -d --name voicevox -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:cpu-latest

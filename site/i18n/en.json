@@ -10,7 +10,9 @@
   "footer": {
     "book": "This site is an unofficial free companion to the textbook Genki I (3rd ed.). Please buy the book: it is the real course.",
     "buy": "Get Genki",
-    "disclaimer": "Not affiliated with The Japan Times or the Genki authors. All exercises here are original."
+    "disclaimer": "Not affiliated with The Japan Times or the Genki authors. All exercises here are original.",
+    "credit": "Course designed by",
+    "creditName": "Mohamed Elmanzalawi"
   },
   "home": {
     "hello": "Welcome to",

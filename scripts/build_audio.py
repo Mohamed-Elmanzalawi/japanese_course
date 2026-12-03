@@ -41,8 +41,10 @@ AUDIO = SITE / "audio"
 ENGINE = os.environ.get("VOICEVOX_URL", "http://127.0.0.1:50021").rstrip("/")
 CHARS = json.loads((SITE / "content/characters.json").read_text(encoding="utf-8"))
 # Backup voices per gender, used only if the engine lacks a configured voice.
-BACKUP = {"f": ["冥鳴ひまり", "春日部つむぎ", "四国めたん", "九州そら", "雨晴はう", "もち子さん", "WhiteCUL", "櫻歌ミコ", "春歌ナナ"],
-          "m": ["玄野武宏", "白上虎太郎", "青山龍星", "剣崎雌雄", "雀松朱司", "麒ヶ島宗麟"]}
+# (Calm, adult-sounding voices first.)
+BACKUP = {"f": ["No.7", "WhiteCUL", "雨晴はう", "春歌ナナ", "もち子さん", "東北イタコ", "小夜/SAYO", "冥鳴ひまり", "九州そら"],
+          "m": ["青山龍星", "雀松朱司", "玄野武宏", "麒ヶ島宗麟", "剣崎雌雄", "黒沢冴白", "白上虎太郎"]}
+DEFAULT_STYLE = "ノーマル"
 NAME_TO_KEY = {n: key for key, ch in CHARS["characters"].items() for n in ch["names"]}
 JP = re.compile(r"[぀-ヿ一-鿿]")
 _KANA = json.loads((SITE / "content/kana.json").read_text(encoding="utf-8"))
@@ -54,17 +56,18 @@ def norm(text):
     return re.sub(r"[＿_]+", "、", str(text)).strip()
 
 
-# voice key -> configured VOICEVOX name
-VOICE_OF = {"narrator": CHARS["narrator"]["voice"], **{k: ch["voice"] for k, ch in CHARS["characters"].items()}}
-LEGACY_VOICE = "冥鳴ひまり"  # the only voice before per-character voices; its clips keep their old names
+# voice key -> (configured VOICEVOX name, style)
+ROLES = {"narrator": CHARS["narrator"], **CHARS["characters"]}
+VOICE_OF = {k: (r["voice"], r.get("style") or DEFAULT_STYLE) for k, r in ROLES.items()}
+RECIPE = "v2"  # bump to re-record every clip (v2: new voices, words misread as particles fixed)
 
 
 def clip_name(voice, text):
-    """File name from the voice *name* and text: changing a character's voice re-records its lines."""
-    name = VOICE_OF[voice]
-    key = norm(text) if name == LEGACY_VOICE else f"{name}|{norm(text)}"
+    """File name from the voice name, style and text: changing a character's voice re-records its lines."""
+    name, style = VOICE_OF[voice]
+    key = f"{RECIPE}|{name}|{norm(text)}" if style == DEFAULT_STYLE else f"{RECIPE}|{name}|{style}|{norm(text)}"
     if norm(text) in KANA_LETTERS:
-        key = "letter3|" + key  # recorded with the clearer single-letter recipe in synth()
+        key = "letter4|" + key  # recorded with the single-letter recipe in synth()
     return hashlib.sha1(key.encode("utf-8")).hexdigest()[:16] + ".mp3"
 
 
@@ -269,12 +272,15 @@ def resolve_voices():
     speakers = json.load(urllib.request.urlopen(f"{ENGINE}/speakers", timeout=30))
     by_name = {sp["name"]: sp for sp in speakers}
 
-    def style_id(name):
+    def style_id(name, style=DEFAULT_STYLE):
         sp = by_name[name]
-        return next((st for st in sp["styles"] if st["name"] == "ノーマル"), sp["styles"][0])["id"]
+        pick = next((st for st in sp["styles"] if st["name"] == style), None) \
+            or next((st for st in sp["styles"] if st["name"] == DEFAULT_STYLE), sp["styles"][0])
+        if pick["name"] != style:
+            print(f"  note: {name} has no style {style}; using {pick['name']}")
+        return pick["id"]
 
-    plan = {"narrator": (CHARS["narrator"]["voice"], CHARS["narrator"].get("gender", "f"))}
-    plan.update({k: (ch["voice"], ch["gender"]) for k, ch in CHARS["characters"].items()})
+    plan = {k: (r["voice"], r.get("gender", "f")) for k, r in ROLES.items()}
     chosen, used = {}, set()
     for key, (want, _) in plan.items():  # 1st pass: the configured voices
         if want in by_name and want not in used:
@@ -286,7 +292,7 @@ def resolve_voices():
             or next((n for n in by_name if n not in used), None) or next(iter(by_name))
         print(f"  note: {want} is not available; {key} uses {pick}")
         chosen[key] = pick; used.add(pick)
-    return {k: (style_id(n), n) for k, n in chosen.items()}
+    return {k: (style_id(n, VOICE_OF[k][1] if n == VOICE_OF[k][0] else DEFAULT_STYLE), n) for k, n in chosen.items()}
 
 
 def to_katakana(s):
@@ -294,6 +300,35 @@ def to_katakana(s):
 
 
 LETTER_LOUDNESS = 3500  # peak short-time RMS that single-letter clips are scaled up to
+
+# VOICEVOX reads a word that starts with は or へ as the particle ("wa", "e") when it comes first or
+# right after a comma: はち came out as "wa-chi". Such words are checked on their own and, if misread,
+# sent in a spelling it reads right. Kanji where that also gives the right accent, else katakana.
+SPELL = {"はち": "八", "はちがつ": "八月"}
+NOT_WORDS = {"はも", "へも", "への", "へは", "はの"}  # particle pairs: "wa"/"e" is right
+WORD_SPLIT = re.compile(r"([\s、。，．！？!?…「」『』（）()・〜～]+)")
+_first_mora = {}
+
+
+def first_mora(word):
+    if word not in _first_mora:
+        q = urllib.parse.urlencode({"text": word, "speaker": NARRATOR_ID[0]})
+        a = json.load(urllib.request.urlopen(urllib.request.Request(f"{ENGINE}/audio_query?{q}", method="POST"), timeout=60))
+        m = a["accent_phrases"][0]["moras"][0] if a["accent_phrases"] else {}
+        _first_mora[word] = m.get("consonant") or ""
+    return _first_mora[word]
+
+
+def fix_readings(text):
+    """text with words VOICEVOX would misread as particles respelled (see SPELL)."""
+    parts = WORD_SPLIT.split(text)
+    for i, w in enumerate(parts):
+        if len(w) > 1 and w[0] in "はへ" and w not in NOT_WORDS and first_mora(w) != "h":
+            parts[i] = SPELL.get(w, to_katakana(w))
+    return "".join(parts)
+
+
+NARRATOR_ID = [14]  # style id used only for reading checks; set from the resolved voices in main()
 
 
 def post_synthesis(query, speaker):
@@ -316,7 +351,7 @@ def loudness(wav_bytes):
 
 
 def synth(voice, text, speaker):
-    q = urllib.parse.urlencode({"text": text, "speaker": speaker})
+    q = urllib.parse.urlencode({"text": fix_readings(norm(text)), "speaker": speaker})
     req = urllib.request.Request(f"{ENGINE}/audio_query?{q}", method="POST")
     query = json.load(urllib.request.urlopen(req, timeout=120))
     query["outputSamplingRate"] = 24000
@@ -324,21 +359,19 @@ def synth(voice, text, speaker):
     query["postPhonemeLength"] = 0.15
     if norm(text) in KANA_LETTERS:
         # A lone kana is read as a word otherwise (は → "wa", へ → "e") and its vowel is very short.
-        # Give the exact reading and hold the vowel a little, so learners hear it clearly.
+        # Give the exact reading and hold the vowel a little (in the voice's own pitch), so learners hear it clearly.
         q = urllib.parse.urlencode({"text": to_katakana(norm(text)) + "'", "speaker": speaker, "is_kana": "true"})
         req = urllib.request.Request(f"{ENGINE}/accent_phrases?{q}", method="POST")
         query["accent_phrases"] = json.load(urllib.request.urlopen(req, timeout=120))
         for phrase in query["accent_phrases"]:
             for m in phrase["moras"]:
                 if m.get("vowel") in ("a", "i", "u", "e", "o", "N"):
-                    m["vowel_length"] = max(m["vowel_length"], 0.42)
-                    if m["pitch"] > 0:
-                        m["pitch"] += 0.3  # this voice is faint at its lowest pitch (あ and う were barely audible)
+                    m["vowel_length"] = max(m["vowel_length"], 0.28)
         query["prePhonemeLength"] = 0.1
         # Even out loudness between letters: measure once, then scale.
         peak = loudness(post_synthesis(query, speaker))
         if peak:
-            query["volumeScale"] = max(1.0, min(2.5, LETTER_LOUDNESS / peak))
+            query["volumeScale"] = max(0.6, min(4.5, LETTER_LOUDNESS / peak))  # "i" letters (し, ち) need up to ~4.4×
     wav = post_synthesis(query, speaker)
     out = AUDIO / clip_name(voice, text)
     tmp = out.with_suffix(".tmp.mp3")
@@ -383,6 +416,7 @@ def main():
     if not shutil.which("ffmpeg"):
         sys.exit("ffmpeg is required to encode mp3 clips")
     voices = resolve_voices()
+    NARRATOR_ID[0] = voices["narrator"][0]
     print("voices: " + ", ".join(f"{k}={n} (id {i})" for k, (i, n) in voices.items()))
     print(f"voicing {len(missing)} clips")
     failed = 0
