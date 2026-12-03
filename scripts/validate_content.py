@@ -190,6 +190,13 @@ def check_basics():
         check_examples(pr.get("examples", []), f"pairs[{i}].examples")
     for i, it in enumerate(pa.get("practice", [])):
         check_item(it, f"particles.practice[{i}]")
+    # Basics can be opened before the lessons: every rule, demo and question says which lesson teaches it
+    ids = {l["id"] for l in json.loads((ROOT / "content/lessons/index.json").read_text(encoding="utf-8"))["lessons"]}
+    for name, d, keys in (("structure", st, ("rules", "builds", "compare", "practice")), ("particles", pa, ("pairs", "practice"))):
+        for k in keys:
+            for i, x in enumerate(d.get(k, [])):
+                if x.get("lesson") not in ids:
+                    err(f"{name}.{k}[{i}]", f'needs "lesson": the id of the lesson that teaches it (one of {sorted(ids)})')
 
 
 def load_characters():

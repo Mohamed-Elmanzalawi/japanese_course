@@ -283,7 +283,10 @@
     "dayNames": "Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday",
     "monthNames": "January|February|March|April|May|June|July|August|September|October|November|December",
     "seconds": "Seconds",
-    "secondsTip": "Seconds are simply number + びょう (no sound changes): 10 seconds = じゅうびょう."
+    "secondsTip": "Seconds are simply number + びょう (no sound changes): 10 seconds = じゅうびょう.",
+    "lockedSome": "{n} more questions unlock when you start Lesson {l}.",
+    "lockedAll": "These questions use grammar from the lessons: they unlock when you start Lesson {l}.",
+    "openLesson": "Go to Lesson {n} →"
   },
   "error": {
     "notFound": "Page not found.",

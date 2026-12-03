@@ -208,6 +208,7 @@
   ],
   "pairs": [
     {
+      "lesson": "l01",
       "a": "は", "b": "が",
       "title": {"en": "は vs が: topic or spotlight?", "ar": "は ولا が: موضوع ولا تسليط ضوء؟"},
       "explain": {
@@ -220,6 +221,7 @@
       ]
     },
     {
+      "lesson": "l03",
       "a": "に", "b": "で",
       "title": {"en": "に vs で: going there or doing there?", "ar": "に ولا で: رايح هناك ولا بتعمل حاجة هناك؟"},
       "explain": {
@@ -232,6 +234,7 @@
       ]
     },
     {
+      "lesson": "l03",
       "a": "に", "b": "へ",
       "title": {"en": "に vs へ: almost twins", "ar": "に ولا へ: تقريبًا توأم"},
       "explain": {
@@ -244,6 +247,7 @@
       ]
     },
     {
+      "lesson": "l01",
       "a": "の", "b": "—",
       "title": {"en": "の or nothing?", "ar": "の ولا من غير حاجة؟"},
       "explain": {
@@ -257,35 +261,35 @@
     }
   ],
   "practice": [
-    {"type": "fill", "jp": "わたし＿＿がくせいです。", "options": ["は", "を", "で", "へ"], "answer": 0, "en": "I am a student.", "ar": "أنا طالب."},
-    {"type": "fill", "jp": "コーヒー＿＿のみます。", "options": ["に", "を", "で", "の"], "answer": 1, "en": "I drink coffee.", "ar": "بشرب قهوة."},
-    {"type": "fill", "jp": "がっこう＿＿いきます。", "options": ["を", "で", "に", "の"], "answer": 2, "en": "I go to school.", "ar": "بروح المدرسة."},
-    {"type": "fill", "jp": "としょかん＿＿べんきょうします。", "options": ["で", "に", "を", "も"], "answer": 0, "en": "I study at the library.", "ar": "بذاكر في المكتبة."},
-    {"type": "fill", "jp": "これは わたし＿＿ほんです。", "options": ["の", "を", "へ", "で"], "answer": 0, "en": "This is my book.", "ar": "ده الكتاب بتاعي."},
-    {"type": "fill", "jp": "ケンさん＿＿にほんじんです。", "options": ["を", "も", "で", "へ"], "answer": 1, "en": "Ken is Japanese too.", "ar": "كين كمان ياباني."},
-    {"type": "fill", "jp": "いま なんじです＿＿。", "options": ["か", "を", "に", "で"], "answer": 0, "en": "What time is it now?", "ar": "الساعة كام دلوقتي؟"},
-    {"type": "fill", "jp": "しちじ＿＿おきます。", "options": ["で", "を", "に", "の"], "answer": 2, "en": "I get up at seven.", "ar": "بصحى الساعة سبعة."},
-    {"type": "fill", "jp": "うち＿＿ばんごはんを たべます。", "options": ["で", "を", "へ", "か"], "answer": 0, "en": "I eat dinner at home.", "ar": "باكل العشا في البيت."},
-    {"type": "fill", "jp": "テレビ＿＿みます。", "options": ["で", "を", "に", "へ"], "answer": 1, "en": "I watch TV.", "ar": "بتفرج على التليفزيون."},
-    {"type": "fill", "jp": "だれ＿＿きますか。", "options": ["は", "が", "を", "で"], "answer": 1, "en": "Who is coming?", "ar": "مين جاي؟", "hint": {"en": "Question words like だれ can't be the topic.", "ar": "كلمات السؤال زي だれ ماينفعش تبقى موضوع."}},
-    {"type": "fill", "jp": "パン＿＿コーヒーを ください。", "options": ["と", "に", "で", "か"], "answer": 0, "en": "Bread and coffee, please.", "ar": "عيش وقهوة لو سمحت."},
-    {"type": "fill", "jp": "ユイさん＿＿えいがを みます。", "options": ["を", "と", "へ", "で"], "answer": 1, "en": "I'll watch a movie with Yui.", "ar": "هتفرج على فيلم مع يوي."},
-    {"type": "fill", "jp": "いいです＿＿。", "options": ["ね", "を", "に", "で"], "answer": 0, "en": "That's nice, isn't it?", "ar": "حلو، صح؟"},
-    {"type": "fill", "jp": "トイレは あそこです＿＿。", "options": ["よ", "を", "に", "の"], "answer": 0, "en": "The toilet is over there (just so you know).", "ar": "الحمام هناك أهو."},
-    {"type": "fill", "jp": "にほんご＿＿せんせい", "options": ["の", "を", "で", "に"], "answer": 0, "en": "the Japanese-language teacher", "ar": "مدرّس الياباني"},
-    {"type": "fill", "jp": "あした、きょうと＿＿いきます。", "options": ["へ", "を", "で", "の"], "answer": 0, "en": "Tomorrow I'll go to Kyoto.", "ar": "بكرة هروح كيوتو."},
-    {"type": "fill", "jp": "まいにち にほんご＿＿べんきょうします。", "options": ["を", "で", "に", "へ"], "answer": 0, "en": "I study Japanese every day.", "ar": "بذاكر ياباني كل يوم."},
-    {"type": "fill", "jp": "にちようび＿＿テニスを します。", "options": ["に", "を", "の", "か"], "answer": 0, "en": "I play tennis on Sunday.", "ar": "بلعب تنس يوم الحد."},
-    {"type": "fill", "jp": "きっさてん＿＿コーヒーを のみます。", "options": ["で", "に", "を", "へ"], "answer": 0, "en": "I drink coffee at a café.", "ar": "بشرب قهوة في الكافيه."},
-    {"type": "fill", "jp": "オマルさん＿＿りゅうがくせいです。", "options": ["は", "を", "で", "に"], "answer": 0, "en": "Omar is an international student.", "ar": "عمر طالب أجنبي."},
-    {"type": "fill", "jp": "わたし＿＿エジプトじんです。", "options": ["も", "を", "に", "で"], "answer": 0, "en": "I'm Egyptian too.", "ar": "وأنا كمان مصري."},
-    {"type": "fill", "jp": "なに＿＿たべますか。", "options": ["を", "で", "に", "へ"], "answer": 0, "en": "What will you eat?", "ar": "هتاكل إيه؟"},
-    {"type": "fill", "jp": "うち＿＿かえります。", "options": ["に", "を", "で", "の"], "answer": 0, "en": "I go back home.", "ar": "برجع البيت."},
-    {"type": "mc", "prompt": {"en": "Which particle marks the place where you DO something?", "ar": "أنهي أداة بتحدد المكان اللي بتعمل فيه حاجة؟"}, "options": ["に", "で", "を", "へ"], "answer": 1},
-    {"type": "mc", "prompt": {"en": "How is the particle は read?", "ar": "الأداة は بتتنطق إزاي؟"}, "options": [{"en": "ha", "ar": "ha"}, {"en": "wa", "ar": "wa"}, {"en": "ba", "ar": "ba"}, {"en": "he", "ar": "he"}], "answer": 1},
-    {"type": "mc", "prompt": {"en": "Which sentence means \"I go to the library\"?", "ar": "أنهي جملة معناها «بروح المكتبة»؟"}, "options": ["としょかんで いきます。", "としょかんに いきます。", "としょかんを いきます。", "としょかんの いきます。"], "answer": 1},
-    {"type": "mc", "prompt": {"en": "Which time word does NOT take に?", "ar": "أنهي كلمة وقت مابتاخدش に؟"}, "options": ["しちじ", "にちようび", "あした", "じゅうじはん"], "answer": 2},
-    {"type": "order", "free": true, "tiles": ["わたしは", "まいにち", "コーヒーを", "のみます"], "en": "I drink coffee every day.", "ar": "أنا بشرب قهوة كل يوم."},
-    {"type": "order", "free": true, "tiles": ["としょかんで", "にほんごを", "べんきょうします"], "en": "I study Japanese at the library.", "ar": "بذاكر ياباني في المكتبة."}
+    {"lesson": "l01", "type": "fill", "jp": "わたし＿＿がくせいです。", "options": ["は", "を", "で", "へ"], "answer": 0, "en": "I am a student.", "ar": "أنا طالب."},
+    {"lesson": "l03", "type": "fill", "jp": "コーヒー＿＿のみます。", "options": ["に", "を", "で", "の"], "answer": 1, "en": "I drink coffee.", "ar": "بشرب قهوة."},
+    {"lesson": "l03", "type": "fill", "jp": "がっこう＿＿いきます。", "options": ["を", "で", "に", "の"], "answer": 2, "en": "I go to school.", "ar": "بروح المدرسة."},
+    {"lesson": "l03", "type": "fill", "jp": "としょかん＿＿べんきょうします。", "options": ["で", "に", "を", "も"], "answer": 0, "en": "I study at the library.", "ar": "بذاكر في المكتبة."},
+    {"lesson": "l02", "type": "fill", "jp": "これは わたし＿＿ほんです。", "options": ["の", "を", "へ", "で"], "answer": 0, "en": "This is my book.", "ar": "ده الكتاب بتاعي."},
+    {"lesson": "l02", "type": "fill", "jp": "ケンさん＿＿にほんじんです。", "options": ["を", "も", "で", "へ"], "answer": 1, "en": "Ken is Japanese too.", "ar": "كين كمان ياباني."},
+    {"lesson": "l01", "type": "fill", "jp": "いま なんじです＿＿。", "options": ["か", "を", "に", "で"], "answer": 0, "en": "What time is it now?", "ar": "الساعة كام دلوقتي؟"},
+    {"lesson": "l03", "type": "fill", "jp": "しちじ＿＿おきます。", "options": ["で", "を", "に", "の"], "answer": 2, "en": "I get up at seven.", "ar": "بصحى الساعة سبعة."},
+    {"lesson": "l03", "type": "fill", "jp": "うち＿＿ばんごはんを たべます。", "options": ["で", "を", "へ", "か"], "answer": 0, "en": "I eat dinner at home.", "ar": "باكل العشا في البيت."},
+    {"lesson": "l03", "type": "fill", "jp": "テレビ＿＿みます。", "options": ["で", "を", "に", "へ"], "answer": 1, "en": "I watch TV.", "ar": "بتفرج على التليفزيون."},
+    {"lesson": "l03", "type": "fill", "jp": "だれ＿＿きますか。", "options": ["は", "が", "を", "で"], "answer": 1, "en": "Who is coming?", "ar": "مين جاي؟", "hint": {"en": "Question words like だれ can't be the topic.", "ar": "كلمات السؤال زي だれ ماينفعش تبقى موضوع."}},
+    {"lesson": "l03", "type": "fill", "jp": "パン＿＿コーヒーを ください。", "options": ["と", "に", "で", "か"], "answer": 0, "en": "Bread and coffee, please.", "ar": "عيش وقهوة لو سمحت."},
+    {"lesson": "l03", "type": "fill", "jp": "ユイさん＿＿えいがを みます。", "options": ["を", "と", "へ", "で"], "answer": 1, "en": "I'll watch a movie with Yui.", "ar": "هتفرج على فيلم مع يوي."},
+    {"lesson": "l03", "type": "fill", "jp": "いいです＿＿。", "options": ["ね", "を", "に", "で"], "answer": 0, "en": "That's nice, isn't it?", "ar": "حلو، صح؟"},
+    {"lesson": "l02", "type": "fill", "jp": "トイレは あそこです＿＿。", "options": ["よ", "を", "に", "の"], "answer": 0, "en": "The toilet is over there (just so you know).", "ar": "الحمام هناك أهو."},
+    {"lesson": "l01", "type": "fill", "jp": "にほんご＿＿せんせい", "options": ["の", "を", "で", "に"], "answer": 0, "en": "the Japanese-language teacher", "ar": "مدرّس الياباني"},
+    {"lesson": "l03", "type": "fill", "jp": "あした、きょうと＿＿いきます。", "options": ["へ", "を", "で", "の"], "answer": 0, "en": "Tomorrow I'll go to Kyoto.", "ar": "بكرة هروح كيوتو."},
+    {"lesson": "l03", "type": "fill", "jp": "まいにち にほんご＿＿べんきょうします。", "options": ["を", "で", "に", "へ"], "answer": 0, "en": "I study Japanese every day.", "ar": "بذاكر ياباني كل يوم."},
+    {"lesson": "l03", "type": "fill", "jp": "にちようび＿＿テニスを します。", "options": ["に", "を", "の", "か"], "answer": 0, "en": "I play tennis on Sunday.", "ar": "بلعب تنس يوم الحد."},
+    {"lesson": "l03", "type": "fill", "jp": "きっさてん＿＿コーヒーを のみます。", "options": ["で", "に", "を", "へ"], "answer": 0, "en": "I drink coffee at a café.", "ar": "بشرب قهوة في الكافيه."},
+    {"lesson": "l01", "type": "fill", "jp": "オマルさん＿＿りゅうがくせいです。", "options": ["は", "を", "で", "に"], "answer": 0, "en": "Omar is an international student.", "ar": "عمر طالب أجنبي."},
+    {"lesson": "l02", "type": "fill", "jp": "わたし＿＿エジプトじんです。", "options": ["も", "を", "に", "で"], "answer": 0, "en": "I'm Egyptian too.", "ar": "وأنا كمان مصري."},
+    {"lesson": "l03", "type": "fill", "jp": "なに＿＿たべますか。", "options": ["を", "で", "に", "へ"], "answer": 0, "en": "What will you eat?", "ar": "هتاكل إيه؟"},
+    {"lesson": "l03", "type": "fill", "jp": "うち＿＿かえります。", "options": ["に", "を", "で", "の"], "answer": 0, "en": "I go back home.", "ar": "برجع البيت."},
+    {"lesson": "l03", "type": "mc", "prompt": {"en": "Which particle marks the place where you DO something?", "ar": "أنهي أداة بتحدد المكان اللي بتعمل فيه حاجة؟"}, "options": ["に", "で", "を", "へ"], "answer": 1},
+    {"lesson": "l01", "type": "mc", "prompt": {"en": "How is the particle は read?", "ar": "الأداة は بتتنطق إزاي؟"}, "options": [{"en": "ha", "ar": "ha"}, {"en": "wa", "ar": "wa"}, {"en": "ba", "ar": "ba"}, {"en": "he", "ar": "he"}], "answer": 1},
+    {"lesson": "l03", "type": "mc", "prompt": {"en": "Which sentence means \"I go to the library\"?", "ar": "أنهي جملة معناها «بروح المكتبة»؟"}, "options": ["としょかんで いきます。", "としょかんに いきます。", "としょかんを いきます。", "としょかんの いきます。"], "answer": 1},
+    {"lesson": "l03", "type": "mc", "prompt": {"en": "Which time word does NOT take に?", "ar": "أنهي كلمة وقت مابتاخدش に؟"}, "options": ["しちじ", "にちようび", "あした", "じゅうじはん"], "answer": 2},
+    {"lesson": "l03", "type": "order", "free": true, "tiles": ["わたしは", "まいにち", "コーヒーを", "のみます"], "en": "I drink coffee every day.", "ar": "أنا بشرب قهوة كل يوم."},
+    {"lesson": "l03", "type": "order", "free": true, "tiles": ["としょかんで", "にほんごを", "べんきょうします"], "en": "I study Japanese at the library.", "ar": "بذاكر ياباني في المكتبة."}
   ]
 }

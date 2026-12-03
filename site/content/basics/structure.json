@@ -9,6 +9,7 @@
   },
   "rules": [
     {
+      "lesson": "l03",
       "emoji": "🏁",
       "title": {
         "en": "The verb comes last",
@@ -20,6 +21,7 @@
       }
     },
     {
+      "lesson": "l01",
       "emoji": "🏷️",
       "title": {
         "en": "Particles come after the word",
@@ -31,6 +33,7 @@
       }
     },
     {
+      "lesson": "l01",
       "emoji": "🎯",
       "title": {
         "en": "は sets the topic",
@@ -42,6 +45,7 @@
       }
     },
     {
+      "lesson": "l01",
       "emoji": "🫥",
       "title": {
         "en": "You can drop \"I\" and \"you\"",
@@ -53,6 +57,7 @@
       }
     },
     {
+      "lesson": "l01",
       "emoji": "❓",
       "title": {
         "en": "か at the end = question",
@@ -64,6 +69,7 @@
       }
     },
     {
+      "lesson": "l03",
       "emoji": "🧭",
       "title": {
         "en": "The usual order",
@@ -75,6 +81,7 @@
       }
     },
     {
+      "lesson": "l02",
       "emoji": "🚫",
       "title": {
         "en": "No \"a / the\", no plurals",
@@ -88,6 +95,7 @@
   ],
   "builds": [
     {
+      "lesson": "l03",
       "title": {
         "en": "Grow a sentence: breakfast at home",
         "ar": "كبّر الجملة: الفطار في البيت"
@@ -227,6 +235,7 @@
       ]
     },
     {
+      "lesson": "l01",
       "title": {
         "en": "Grow a です sentence, then ask",
         "ar": "كبّر جملة بـ です وبعدين اسأل"
@@ -343,6 +352,7 @@
       ]
     },
     {
+      "lesson": "l03",
       "title": {
         "en": "Going somewhere, then saying \"not\"",
         "ar": "رايح مكان، وبعدين النفي"
@@ -470,6 +480,7 @@
       ]
     },
     {
+      "lesson": "l03",
       "title": {
         "en": "Questions: just swap in a question word",
         "ar": "الأسئلة: حط كلمة السؤال مكان الإجابة"
@@ -573,6 +584,7 @@
   ],
   "compare": [
     {
+      "lesson": "l03",
       "en": "I eat bread at home.",
       "ar": "أنا باكل عيش في البيت.",
       "parts": [
@@ -608,6 +620,7 @@
       "romaji": "watashi wa uchi de pan o tabemasu"
     },
     {
+      "lesson": "l03",
       "en": "Lina goes to the library on Saturday.",
       "ar": "لينا بتروح المكتبة يوم السبت.",
       "parts": [
@@ -643,6 +656,7 @@
       "romaji": "rina san wa doyoubi ni toshokan ni ikimasu"
     },
     {
+      "lesson": "l02",
       "en": "Is this Omar's umbrella?",
       "ar": "دي شمسية عمر؟",
       "parts": [
@@ -678,6 +692,7 @@
       "romaji": "kore wa omaru san no kasa desu ka"
     },
     {
+      "lesson": "l03",
       "en": "I don't watch TV at night.",
       "ar": "أنا مش بتفرج على التليفزيون بالليل.",
       "parts": [
@@ -711,6 +726,7 @@
   ],
   "practice": [
     {
+      "lesson": "l03",
       "type": "order",
       "free": true,
       "tiles": [
@@ -722,6 +738,7 @@
       "ar": "أنا باكل عيش."
     },
     {
+      "lesson": "l01",
       "type": "order",
       "tiles": [
         "ユイさんは",
@@ -732,6 +749,7 @@
       "ar": "يوي طالبة في جامعة ساكورا."
     },
     {
+      "lesson": "l03",
       "type": "order",
       "free": true,
       "tiles": [
@@ -743,6 +761,7 @@
       "ar": "هروح المدرسة بكرة."
     },
     {
+      "lesson": "l03",
       "type": "order",
       "free": true,
       "tiles": [
@@ -754,6 +773,7 @@
       "ar": "بتفرج على التليفزيون في البيت."
     },
     {
+      "lesson": "l03",
       "type": "order",
       "free": true,
       "tiles": [
@@ -765,6 +785,7 @@
       "ar": "عمر بيشرب إيه؟"
     },
     {
+      "lesson": "l02",
       "type": "order",
       "tiles": [
         "これは",
@@ -775,6 +796,7 @@
       "ar": "دي شمسية مين؟"
     },
     {
+      "lesson": "l03",
       "type": "order",
       "free": true,
       "tiles": [
@@ -787,6 +809,7 @@
       "ar": "أنا بذاكر ياباني في المكتبة."
     },
     {
+      "lesson": "l03",
       "type": "order",
       "free": true,
       "tiles": [
@@ -799,6 +822,7 @@
       "ar": "لينا بتتفرج على فيلم يوم السبت."
     },
     {
+      "lesson": "l03",
       "type": "fill",
       "jp": "パン＿＿たべます。",
       "options": [
@@ -816,6 +840,7 @@
       }
     },
     {
+      "lesson": "l03",
       "type": "fill",
       "jp": "としょかん＿＿べんきょうします。",
       "options": [
@@ -833,6 +858,7 @@
       }
     },
     {
+      "lesson": "l01",
       "type": "fill",
       "jp": "わたし＿＿オマルです。",
       "options": [
@@ -846,6 +872,7 @@
       "ar": "أنا عمر."
     },
     {
+      "lesson": "l03",
       "type": "fill",
       "jp": "がっこう＿＿いきます。",
       "options": [
@@ -859,6 +886,7 @@
       "ar": "بروح المدرسة."
     },
     {
+      "lesson": "l01",
       "type": "fill",
       "jp": "ユイさんは がくせいです＿＿。",
       "options": [
@@ -876,6 +904,7 @@
       }
     },
     {
+      "lesson": "l03",
       "type": "fill",
       "jp": "コーヒーを ＿＿。",
       "options": [
@@ -893,6 +922,7 @@
       }
     },
     {
+      "lesson": "l01",
       "type": "mc",
       "prompt": {
         "en": "Where does the verb go in a Japanese sentence?",
@@ -919,6 +949,7 @@
       "answer": 0
     },
     {
+      "lesson": "l03",
       "type": "mc",
       "prompt": {
         "en": "Which sentence is in the correct order?",
@@ -933,6 +964,7 @@
       "answer": 0
     },
     {
+      "lesson": "l01",
       "type": "mc",
       "prompt": {
         "en": "How do you turn 「がくせいです」 into a question?",
@@ -947,6 +979,7 @@
       "answer": 0
     },
     {
+      "lesson": "l03",
       "type": "mc",
       "prompt": {
         "en": "In 「うちで テレビを みます」, what does で show?",
@@ -973,6 +1006,7 @@
       "answer": 0
     },
     {
+      "lesson": "l03",
       "type": "mc",
       "prompt": {
         "en": "「パンを たべます。」 has no \"I\". What does it mean?",
@@ -999,6 +1033,7 @@
       "answer": 0
     },
     {
+      "lesson": "l03",
       "type": "mc",
       "prompt": {
         "en": "Which particle marks the object (the thing you eat, drink or watch)?",
@@ -1013,6 +1048,7 @@
       "answer": 0
     },
     {
+      "lesson": "l03",
       "type": "mc",
       "prompt": {
         "en": "What does this mean?",
@@ -1040,6 +1076,7 @@
       "answer": 0
     },
     {
+      "lesson": "l02",
       "type": "mc",
       "prompt": {
         "en": "Japanese has no \"a / the\" and no plural -s. So 「ほん」 can mean…",

@@ -54,11 +54,30 @@ const joinParts = parts => parts.map(p => p.t).join('');
 const exampleBlock = ex => `<div class="card flat" style="margin:.6rem 0">${sentence(ex.parts)}
   <div class="ex-tr"><div class="romaji">${esc(ex.romaji || '')}</div><b>${esc(L(ex))}</b> ${speakBtn(joinParts(ex.parts), '🔊', '', SENTENCE_SPEED)}</div></div>`;
 
-function practiceButton(body, items, label) {
+// Basics can be opened any time, so each rule says which lesson teaches it, and practice
+// only asks about lessons the learner has started (Lesson 0 always counts).
+const lessonNo = id => (id ? parseInt(id.slice(1), 10) : 0);
+function reachedLesson() {
+  let r = 0;
+  for (const [id, l] of Object.entries(store.get().lessons || {})) {
+    if (/^l\d\d$/.test(id) && Object.values(l?.tabs || {}).some(Boolean)) r = Math.max(r, lessonNo(id));
+  }
+  return r;
+}
+const lessonBadge = id => (id ? `<a class="badge book" href="#/lesson/${id}/grammar">📘 ${esc(t('basics.introducedIn', { n: lessonNo(id) }))}</a>` : '');
+
+function practiceButton(body, all, label) {
+  const reached = reachedLesson();
+  const items = all.filter(it => lessonNo(it.lesson) <= reached);
+  const locked = all.filter(it => lessonNo(it.lesson) > reached);
+  const next = locked.length ? Math.min(...locked.map(it => lessonNo(it.lesson))) : 0;
   const wrap = document.createElement('div');
   wrap.className = 'section';
-  wrap.innerHTML = `<div class="center"><button class="btn purple" data-go>✏️ ${esc(label || t('basics.practiceN', { n: items.length }))}</button></div><div data-q style="margin-top:1rem"></div>`;
+  wrap.innerHTML = `<div class="center">${items.length ? `<button class="btn purple" data-go>✏️ ${esc(label || t('basics.practiceN', { n: items.length }))}</button>` : ''}
+    ${locked.length ? `<p class="small muted" style="margin-top:.6rem">🔒 ${esc(t(items.length ? 'basics.lockedSome' : 'basics.lockedAll', { n: locked.length, l: next }))}
+      <a href="#/lesson/l0${next}">${esc(t('basics.openLesson', { n: next }))}</a></p>` : ''}</div><div data-q style="margin-top:1rem"></div>`;
   body.append(wrap);
+  if (!items.length) return () => {};
   let cleanup = null;
   const start = () => {
     cleanup?.();
@@ -75,15 +94,15 @@ async function structure(body) {
   body.innerHTML = `<p class="muted" style="max-width:46rem">${L(d.intro)}</p>
     <h2 class="section-title">📌 ${esc(t('basics.rules'))}</h2>
     <div class="grid grid-3">${d.rules.map((r, i) => `<div class="card" style="animation:fadeUp .5s ${i * 80}ms both">
-      <div style="font-size:2rem">${r.emoji}</div><h3>${esc(L(r.title))}</h3><p class="small" style="margin:0">${L(r.body)}</p></div>`).join('')}</div>
+      <div class="row" style="align-items:center"><span style="font-size:2rem">${r.emoji}</span><span class="spacer"></span>${lessonBadge(r.lesson)}</div><h3>${esc(L(r.title))}</h3><p class="small" style="margin:0">${L(r.body)}</p></div>`).join('')}</div>
     <h2 class="section-title section">🎬 ${esc(t('basics.watch'))}</h2>
-    ${d.builds.map((b, bi) => `<article class="card gcard" data-build="${bi}"><h3>${esc(L(b.title))}</h3><p>${L(b.explain)}</p>
+    ${d.builds.map((b, bi) => `<article class="card gcard" data-build="${bi}"><h3>${esc(L(b.title))} <span class="spacer"></span>${lessonBadge(b.lesson)}</h3><p>${L(b.explain)}</p>
       <div class="card flat"><div data-stage></div>
       <div class="ex-nav"><button class="btn small" data-play>▶ ${esc(t('basics.play'))}</button>
       <button class="btn secondary small" data-step>${esc(t('basics.next'))} ›</button><div class="dots" data-dots></div></div></div></article>`).join('')}
     <h2 class="section-title section">↔️ ${esc(t('basics.compare'))}</h2>
     ${d.compare.map(c => `<div class="card" style="margin-bottom:1rem">
-      <div class="row"><span class="chip">${esc(t('basics.english'))}</span><b style="direction:ltr">${esc(c.en)}</b></div>
+      <div class="row"><span class="chip">${esc(t('basics.english'))}</span><b style="direction:ltr">${esc(c.en)}</b><span class="spacer"></span>${lessonBadge(c.lesson)}</div>
       ${document.documentElement.lang === 'ar' ? `<div class="row" style="margin-top:.3rem"><span class="chip">ع</span><b>${esc(c.ar)}</b></div>` : ''}
       <div class="row" style="margin-top:.6rem"><span class="chip">${esc(t('basics.japanese'))}</span>${speakBtn(joinParts(c.parts), '🔊', '', SENTENCE_SPEED)}</div>
       ${sentence(c.parts)}<div class="center romaji">${esc(c.romaji || '')}</div></div>`).join('')}`;
@@ -126,7 +145,7 @@ async function particles(body) {
     <div data-detail></div>
     <h2 class="section-title section">⚖️ ${esc(t('basics.pairs'))}</h2>
     <div class="grid grid-2">${d.pairs.map(pr => `<div class="card"><h3><span class="pattern" lang="ja" style="margin:0">${esc(pr.a)}</span> ⇄ <span class="pattern" lang="ja" style="margin:0">${esc(pr.b)}</span></h3>
-      <p><b>${esc(L(pr.title))}</b></p><p class="small">${L(pr.explain)}</p>${pr.examples.map(exampleBlock).join('')}</div>`).join('')}</div>`;
+      <p><b>${esc(L(pr.title))}</b> ${lessonBadge(pr.lesson)}</p><p class="small">${L(pr.explain)}</p>${pr.examples.map(exampleBlock).join('')}</div>`).join('')}</div>`;
   const detail = body.querySelector('[data-detail]');
   const open = i => {
     const p = d.particles[i];

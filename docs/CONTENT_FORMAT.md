@@ -95,7 +95,7 @@ Aim for a mix of roughly 12 mc, 10 fill, 8 order, 6 type, 6 listen. Keep sentenc
 
 # Basics content (`site/content/basics/`)
 
-Same rules: original writing, `{"en","ar"}` objects (Egyptian Arabic), Japanese as plain strings, `parts` use the same kinds as grammar examples, and practice items use the same PracticeItem types. Use only vocabulary from Lessons 0–3 (plus very common words).
+Basics can be opened before the lessons, so every rule, build, comparison, pair and practice item has `"lesson": "lNN"`: the lesson that teaches what it uses. The page shows it as a "Taught in Lesson N" badge, and practice only asks questions from lessons the learner has started (the validator checks the field). Same rules: original writing, `{"en","ar"}` objects (Egyptian Arabic), Japanese as plain strings, `parts` use the same kinds as grammar examples, and practice items use the same PracticeItem types. Use only vocabulary from Lessons 0–3 (plus very common words).
 
 ## `structure.json`: how a Japanese sentence is built
 ```json
