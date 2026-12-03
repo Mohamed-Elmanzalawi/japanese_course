@@ -511,5 +511,15 @@
   "romaji": "ki ya",
   "en": "ki + ya: two separate sounds (full-size や)",
   "ar": "كي + يا: صوتين منفصلين (や كبيرة)"
+ },
+ "びょう": {
+  "romaji": "byou",
+  "en": "second(s) (of time)",
+  "ar": "ثانية (في الوقت)"
+ },
+ "じゅうびょう": {
+  "romaji": "juubyou",
+  "en": "ten seconds",
+  "ar": "عشر ثواني"
  }
 }

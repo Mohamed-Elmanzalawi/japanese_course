@@ -4,6 +4,7 @@
 import { setting } from './store.js';
 import { toast } from './components/ui.js';
 import { t } from './i18n.js';
+import { piecesOf } from './numbers.js';
 
 const synth = window.speechSynthesis;
 let voice = null;
@@ -93,22 +94,31 @@ export function speak(text, { rate, btn, voice, speed = 1 } = {}) {
     };
     const fallback = () => { if (!finished) { clearTimeout(guard); speakSynth(s, r, done); } };
     btn?.classList.add('playing');
-    const go = () => {
+    // the character's own voice first, then the narrator's recording of the same text
+    const clipFor = x => clips[voice || 'narrator']?.[x] || clips.narrator?.[x];
+    const play = (files, i = 0) => {
       if (finished) return;
-      // the character's own voice first, then the narrator's recording of the same text
-      const file = clips[voice || 'narrator']?.[s] || clips.narrator?.[s];
-      if (!file) return speakSynth(s, r, done);
-      player.src = `audio/${file}`;
+      clearTimeout(guard);
+      player.src = `audio/${files[i]}`;
       // Clips are recorded at natural speed; slow them down for "slow" playback.
       player.defaultPlaybackRate = player.playbackRate = Math.min(1, Math.max(0.5, r / 0.9));
       player.preservesPitch = true;
-      player.onended = done;
+      player.onended = i + 1 < files.length ? () => play(files, i + 1) : done;
       player.onerror = fallback; // missing clip or offline: use the browser voice
       // never hang "Play all" on a stalled clip
       guard = setTimeout(done, 15000);
       player.onloadedmetadata = () => { clearTimeout(guard); guard = setTimeout(done, (player.duration / player.playbackRate) * 1000 + 3000); };
       stopCurrent = () => { player.pause(); done(); };
       player.play()?.catch?.(e => { if (e?.name !== 'AbortError') fallback(); });
+    };
+    const go = () => {
+      if (finished) return;
+      const file = clipFor(s);
+      if (file) return play([file]);
+      // a number or time without its own recording: play its recorded pieces in a row
+      const parts = piecesOf(s)?.map(clipFor);
+      if (parts?.length && parts.every(Boolean)) return play(parts);
+      speakSynth(s, r, done);
     };
     if (loaded) go(); else ready.then(go); // normally already loaded: play right inside the tap
   });

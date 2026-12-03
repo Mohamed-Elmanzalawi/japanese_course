@@ -248,6 +248,12 @@ def collect():
                 add(time_any(h, m, ap))
     for m in range(1, 60):
         add(minutes_kana(m))
+        add(_under10000(m) + "びょう")  # seconds
+    # ---- pieces: any number or time without its own clip is played from these (numberPieces in numbers.js) ----
+    for n in list(range(1, 100)) + [h * 100 for h in range(1, 10)] + [k * 1000 for k in range(1, 10)]:
+        add(_under10000(n))
+    for piece in ("いっせん", "まん", "えん", "ゼロ", "ごぜん", "ごご"):
+        add(piece)
     add("さんじゅっぷん")
     for w in WEEKDAYS:
         add(w)

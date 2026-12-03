@@ -271,6 +271,7 @@ body.hide-tr .line-tr { display: none; }
 .numcell.special { box-shadow: 0 0 0 3px var(--yellow), 0 3px 0 var(--line); }
 .numcell.special::after { content: "⭐"; position: absolute; top: 2px; inset-inline-end: 4px; font-size: .7rem; }
 .numcell .jp { color: var(--ink2); font-weight: 700; }
+.numcell .tr { font-size: .72rem; font-weight: 800; color: var(--teal); line-height: 1.1; text-align: center; }
 .numtool input[type="number"] { font-size: 1.6rem; font-weight: 800; }
 select { font: inherit; font-weight: 800; padding: .4rem .6rem; border-radius: 10px; border: 2px solid var(--line); background: #fff; }
 @media (max-width: 560px) { .numgrid.cal .jp { font-size: .55rem !important; } .numgrid.week .k { font-size: .9rem !important; } }

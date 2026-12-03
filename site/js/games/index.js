@@ -153,13 +153,14 @@ export function speedRound(root, { vocab, onEnd }) {
 }
 
 // ---------------- Clock game (Lesson 1) ----------------
-export function clockSVG(h, m) {
+export function clockSVG(h, m, sec = null) {
   const ha = (h % 12) * 30 + m / 2, ma = m * 6;
-  return `<svg class="clock" viewBox="0 0 200 200" aria-label="${timeDigits(h, m)}">
+  return `<svg class="clock" viewBox="0 0 200 200" aria-label="${timeDigits(h, m)}${sec ? ':' + String(sec).padStart(2, '0') : ''}">
     <circle cx="100" cy="100" r="92" fill="#fff" stroke="#1f2a44" stroke-width="6"/>
     ${Array.from({ length: 12 }, (_, i) => { const a = (i + 1) * 30 * Math.PI / 180; return `<text x="${100 + 72 * Math.sin(a)}" y="${106 - 72 * Math.cos(a)}" text-anchor="middle" font-weight="800" font-size="16" fill="#1f2a44">${i + 1}</text>`; }).join('')}
     <line class="hand" x1="100" y1="100" x2="100" y2="52" stroke="#1f2a44" stroke-width="8" stroke-linecap="round" style="transform:rotate(${ha}deg)"/>
     <line class="hand" x1="100" y1="100" x2="100" y2="28" stroke="#e8505b" stroke-width="5" stroke-linecap="round" style="transform:rotate(${ma}deg)"/>
+    ${sec ? `<line class="hand" x1="100" y1="112" x2="100" y2="22" stroke="#13b5a5" stroke-width="2.5" stroke-linecap="round" style="transform:rotate(${sec * 6}deg)"/>` : ''}
     <circle cx="100" cy="100" r="7" fill="#e8505b"/></svg>`;
 }
 export function clockGame(root, { onEnd } = {}) {

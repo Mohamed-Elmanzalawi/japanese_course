@@ -14,14 +14,35 @@ function under10000(n) {
 // Before まん, a leading 1000 is いっせん (10,000,000 = いっせんまん).
 const manKana = m => (Math.floor(m / 1000) === 1 ? 'いっ' : '') + under10000(m) + 'まん';
 
+// ---------- spoken pieces ----------
+// Not every number or time has its own recording. Each reading made here remembers the pieces
+// it is built from (each one recorded: see scripts/build_audio.py, "pieces"), so tts.js can
+// play them one after another in the real voice instead of falling back to the browser voice.
+const PIECES = new Map();
+export const piecesOf = text => PIECES.get(text);
+const remember = (text, parts) => { if (parts.length > 1) PIECES.set(text, parts); return text; };
+function blockPieces(v, beforeMan = false) {
+  const sen = Math.floor(v / 1000), hyaku = Math.floor(v / 100) % 10, tail = v % 100;
+  const out = [];
+  if (sen) out.push(beforeMan && sen === 1 ? 'いっせん' : under10000(sen * 1000));
+  if (hyaku) out.push(under10000(hyaku * 100));
+  if (tail) out.push(under10000(tail));
+  return out;
+}
+function numberPieces(n) {
+  if (n === 0) return ['ゼロ'];
+  const man = Math.floor(n / 10000), rest = n % 10000;
+  return [...(man ? [...blockPieces(man, true), 'まん'] : []), ...blockPieces(rest)];
+}
+
 /** 0–99,999,999 in hiragana. */
 export function numberKana(n) {
   if (n === 0) return 'ゼロ';
   const man = Math.floor(n / 10000), rest = n % 10000;
-  return (man ? manKana(man) : '') + under10000(rest);
+  return remember((man ? manKana(man) : '') + under10000(rest), numberPieces(n));
 }
 
-export const priceKana = n => numberKana(n) + 'えん';
+export const priceKana = n => remember(numberKana(n) + 'えん', [...numberPieces(n), 'えん']);
 
 const HOURS = ['', 'いちじ', 'にじ', 'さんじ', 'よじ', 'ごじ', 'ろくじ', 'しちじ', 'はちじ', 'くじ', 'じゅうじ', 'じゅういちじ', 'じゅうにじ'];
 const FUN = {
@@ -42,9 +63,12 @@ export function minutesKana(m) {
   if (!o) return TENS[t].replace(/じゅう$/, 'じゅっぷん');
   return TENS[t] + MIN_ONES[o];
 }
-/** Any time: hour 1–12, minute 0–59. ampm: '', 'am', 'pm'. */
-export function timeKanaAny(h, m, ampm = '') {
-  return (ampm === 'am' ? 'ごぜん' : ampm === 'pm' ? 'ごご' : '') + HOURS[h] + minutesKana(m);
+/** Seconds 1–59: number + びょう (no sound changes). */
+export const secondsKana = s => (s ? under10000(s) + 'びょう' : '');
+/** Any time: hour 1–12, minute 0–59, optional seconds 0–59. ampm: '', 'am', 'pm'. */
+export function timeKanaAny(h, m, ampm = '', sec = 0) {
+  const parts = [ampm === 'am' ? 'ごぜん' : ampm === 'pm' ? 'ごご' : '', HOURS[h], minutesKana(m), secondsKana(sec)].filter(Boolean);
+  return remember(parts.join(''), parts);
 }
 export const HOUR_LIST = HOURS.slice(1);
 

@@ -279,7 +279,11 @@
     "quizTime": "Time quiz",
     "quizCal": "Days & months quiz",
     "quizNum": "Numbers quiz",
-    "min": "{n} min"
+    "min": "{n} min",
+    "dayNames": "Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday",
+    "monthNames": "January|February|March|April|May|June|July|August|September|October|November|December",
+    "seconds": "Seconds",
+    "secondsTip": "Seconds are simply number + びょう (no sound changes): 10 seconds = じゅうびょう."
   },
   "error": {
     "notFound": "Page not found.",

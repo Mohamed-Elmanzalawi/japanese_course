@@ -200,7 +200,8 @@ function time(body) {
       <div class="card center"><h3>🕒 ${esc(t('basics.setClock'))}</h3><div data-clock></div>
         <div class="row" dir="ltr" style="justify-content:center">
           <select data-h>${HOUR_LIST.map((_, i) => `<option value="${i + 1}" ${i === 2 ? 'selected' : ''}>${i + 1}</option>`).join('')}</select> :
-          <select data-m>${Array.from({ length: 60 }, (_, m) => `<option value="${m}" ${m === 15 ? 'selected' : ''}>${String(m).padStart(2, '0')}</option>`).join('')}</select>
+          <select data-m>${Array.from({ length: 60 }, (_, m) => `<option value="${m}" ${m === 15 ? 'selected' : ''}>${String(m).padStart(2, '0')}</option>`).join('')}</select> :
+          <select data-s aria-label="${esc(t('basics.seconds'))}">${Array.from({ length: 60 }, (_, x) => `<option value="${x}">${String(x).padStart(2, '0')}</option>`).join('')}</select>
           <select data-ap><option value="">${esc(t('basics.none'))}</option><option value="am">${esc(t('basics.am'))}</option><option value="pm">${esc(t('basics.pm'))}</option></select>
         </div><div data-read style="margin-top:.6rem"></div></div>
       <div class="card"><h3>${esc(t('basics.hours'))}</h3><div class="tip">⚠️ ${esc(t('basics.hoursTip'))}</div>
@@ -208,11 +209,12 @@ function time(body) {
         <div class="tip" style="margin-top:1rem">🌗 ${esc(t('basics.ampm'))}</div></div>
     </div>
     <div class="card section"><h3>${esc(t('basics.minutes'))}</h3><div class="tip">💡 ${esc(t('basics.minutesTip'))}</div>
-      <div class="numgrid">${mins.map(m => { const k = m === 30 ? 'さんじゅっぷん' : minutesKana(m); return `<button class="kcell numcell ${/ぷん/.test(k) ? 'special' : ''}" data-say="${k}"><span class="k" style="font-size:1rem">${esc(t('basics.min', { n: m }))}</span><span class="jp" lang="ja" style="font-size:.9rem">${k}</span>${m === 30 ? '<span class="r" lang="ja">= はん</span>' : ''}</button>`; }).join('')}</div></div>
+      <div class="numgrid">${mins.map(m => { const k = m === 30 ? 'さんじゅっぷん' : minutesKana(m); return `<button class="kcell numcell ${/ぷん/.test(k) ? 'special' : ''}" data-say="${k}"><span class="k" style="font-size:1rem">${esc(t('basics.min', { n: m }))}</span><span class="jp" lang="ja" style="font-size:.9rem">${k}</span>${m === 30 ? '<span class="r" lang="ja">= はん</span>' : ''}</button>`; }).join('')}</div>
+      <div class="tip" style="margin-top:1rem">⏱️ ${esc(t('basics.secondsTip'))}</div></div>
     <div class="card section"><h3>📅 ${esc(t('basics.weekdays'))}</h3><div class="tip">💡 ${esc(t('basics.weekTip'))}</div>
-      <div class="numgrid week">${WEEKDAYS.map((w, i) => `<button class="kcell numcell" data-say="${w.kana}" style="--i:${i}"><span style="font-size:1.8rem">${w.emoji}</span><span class="k" lang="ja" style="font-size:1.2rem">${w.jp}</span><span class="jp" lang="ja" style="font-size:.85rem">${w.kana}</span></button>`).join('')}</div></div>
+      <div class="numgrid week">${WEEKDAYS.map((w, i) => `<button class="kcell numcell" data-say="${w.kana}" style="--i:${i}"><span style="font-size:1.8rem">${w.emoji}</span><span class="k" lang="ja" style="font-size:1.2rem">${w.jp}</span><span class="jp" lang="ja" style="font-size:.85rem">${w.kana}</span><span class="tr">${esc(t('basics.dayNames').split('|')[i])}</span></button>`).join('')}</div></div>
     <div class="card section"><h3>🗓️ ${esc(t('basics.months'))}</h3><div class="tip">💡 ${esc(t('basics.monthsTip'))}</div>
-      <div class="numgrid">${Array.from({ length: 12 }, (_, i) => `<button class="kcell numcell ${MONTH_SPECIAL.includes(i + 1) ? 'special' : ''}" data-say="${monthKana(i + 1)}"><span class="k" lang="ja" style="font-size:1.1rem">${i + 1}月</span><span class="jp" lang="ja" style="font-size:.85rem">${monthKana(i + 1)}</span></button>`).join('')}</div></div>
+      <div class="numgrid">${Array.from({ length: 12 }, (_, i) => `<button class="kcell numcell ${MONTH_SPECIAL.includes(i + 1) ? 'special' : ''}" data-say="${monthKana(i + 1)}"><span class="k" lang="ja" style="font-size:1.1rem">${i + 1}月</span><span class="jp" lang="ja" style="font-size:.85rem">${monthKana(i + 1)}</span><span class="tr">${esc(t('basics.monthNames').split('|')[i])}</span></button>`).join('')}</div></div>
     <div class="card section"><h3>📆 ${esc(t('basics.dates'))}</h3><div class="tip">💡 ${esc(t('basics.datesTip'))}</div>
       <div class="numgrid cal">${Array.from({ length: 31 }, (_, i) => `<button class="kcell numcell ${isSpecialDate(i + 1) ? 'special' : ''}" data-say="${dateKana(i + 1)}"><span class="k" style="font-size:1.1rem">${i + 1}</span><span class="jp" lang="ja" style="font-size:.75rem">${dateKana(i + 1)}</span></button>`).join('')}</div></div>
     <div class="row section" style="justify-content:center"><button class="btn purple" data-qt>✏️ ${esc(t('basics.quizTime'))}</button>
@@ -220,15 +222,15 @@ function time(body) {
     <div data-q></div>`;
   bindSpeak(body);
 
-  const [hS, mS, apS] = ['[data-h]', '[data-m]', '[data-ap]'].map(s => body.querySelector(s));
+  const [hS, mS, sS, apS] = ['[data-h]', '[data-m]', '[data-s]', '[data-ap]'].map(s => body.querySelector(s));
   const drawClock = () => {
-    const h = +hS.value, m = +mS.value, ap = apS.value;
-    const k = timeKanaAny(h, m, ap);
-    body.querySelector('[data-clock]').innerHTML = clockSVG(h, m);
+    const h = +hS.value, m = +mS.value, sec = +sS.value, ap = apS.value;
+    const k = timeKanaAny(h, m, ap, sec);
+    body.querySelector('[data-clock]').innerHTML = clockSVG(h, m, sec);
     body.querySelector('[data-read]').innerHTML = `<div class="qjp" style="margin:.2rem 0;font-size:1.6rem">${jp(k)} ${speakBtn(k)}</div>`;
     bindSpeak(body.querySelector('[data-read]'));
   };
-  [hS, mS, apS].forEach(s => s.addEventListener('change', () => { drawClock(); speak(timeKanaAny(+hS.value, +mS.value, apS.value)); }));
+  [hS, mS, sS, apS].forEach(s => s.addEventListener('change', () => { drawClock(); speak(timeKanaAny(+hS.value, +mS.value, apS.value, +sS.value)); }));
   drawClock();
 
   const q = body.querySelector('[data-q]');
