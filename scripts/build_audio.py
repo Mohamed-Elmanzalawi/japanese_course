@@ -246,7 +246,7 @@ def collect():
     # ---- Basics: time & dates ----
     for h in range(1, 13):
         add(HOURS[h])
-        for m in range(0, 60, 5):
+        for m in range(60):  # every minute has its own recording; seconds are joined on (timeKanaAny in numbers.js)
             for ap in ("", "am", "pm"):
                 add(time_any(h, m, ap))
     for m in range(1, 60):

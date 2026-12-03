@@ -19,8 +19,13 @@ const manKana = m => (Math.floor(m / 1000) === 1 ? 'いっ' : '') + under10000(m
 // it is built from (each one recorded: see scripts/build_audio.py, "pieces"), so tts.js can
 // play them one after another in the real voice instead of falling back to the browser voice.
 const PIECES = new Map();
+/** Ways to play text from recorded pieces, best first (each a list of clip texts), or undefined. */
 export const piecesOf = text => PIECES.get(text);
-const remember = (text, parts) => { if (parts.length > 1) PIECES.set(text, parts); return text; };
+const remember = (text, ...ways) => {
+  ways = ways.filter(w => w.length > 1);
+  if (ways.length) PIECES.set(text, ways);
+  return text;
+};
 function blockPieces(v, beforeMan = false) {
   const sen = Math.floor(v / 1000), hyaku = Math.floor(v / 100) % 10, tail = v % 100;
   const out = [];
@@ -67,8 +72,10 @@ export function minutesKana(m) {
 export const secondsKana = s => (s ? under10000(s) + 'びょう' : '');
 /** Any time: hour 1–12, minute 0–59, optional seconds 0–59. ampm: '', 'am', 'pm'. */
 export function timeKanaAny(h, m, ampm = '', sec = 0) {
-  const parts = [ampm === 'am' ? 'ごぜん' : ampm === 'pm' ? 'ごご' : '', HOURS[h], minutesKana(m), secondsKana(sec)].filter(Boolean);
-  return remember(parts.join(''), parts);
+  const parts = [ampm === 'am' ? 'ごぜん' : ampm === 'pm' ? 'ごご' : '', HOURS[h], minutesKana(m)].filter(Boolean);
+  const toMinute = parts.join(''), secs = secondsKana(sec);
+  // every time to the minute has its own recording: add the seconds to it; or build it all from pieces
+  return remember(toMinute + secs, secs ? [toMinute, secs] : [], [...parts, ...(secs ? [secs] : [])]);
 }
 export const HOUR_LIST = HOURS.slice(1);
 

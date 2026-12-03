@@ -35,6 +35,68 @@ player.preload = 'auto';
 
 const norm = text => String(text).replace(/[＿_]+/g, '、').trim();
 
+// ---------- joined pieces (numbers, times) ----------
+// A plain <audio> leaves a gap between clips, and each clip has a little silence at both ends.
+// Pieces are decoded with Web Audio instead, trimmed to the voice, and scheduled back to back.
+const JOIN_GAP = 0.03; // seconds between pieces
+let ctx = null;
+const decoded = new Map(); // file → Promise<{ buf, from, to }>
+function audioCtx() {
+  const C = window.AudioContext || window.webkitAudioContext;
+  if (!C) return null;
+  try {
+    // iPhone: let Web Audio play with the ring/silent switch on, like the <audio> clips do
+    if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback';
+    ctx ||= new C();
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+  } catch { return null; }
+  return ctx;
+}
+// where the voice starts and ends in a clip (the rest is silence or encoder padding)
+function voiced(buf) {
+  const d = buf.getChannelData(0), win = Math.max(1, Math.round(buf.sampleRate * 0.005)), loud = 0.008;
+  let first = -1, last = -1;
+  for (let i = 0; i + win <= d.length; i += win) {
+    let peak = 0;
+    for (let j = i; j < i + win; j++) { const v = d[j] < 0 ? -d[j] : d[j]; if (v > peak) peak = v; }
+    if (peak > loud) { if (first < 0) first = i; last = i + win; }
+  }
+  if (first < 0) return { from: 0, to: buf.duration };
+  return { from: Math.max(0, first - 2 * win) / buf.sampleRate, to: Math.min(d.length, last + 4 * win) / buf.sampleRate };
+}
+function loadPiece(c, file) {
+  if (!decoded.has(file)) {
+    const p = fetch(`audio/${file}`)
+      .then(r => { if (!r.ok) throw new Error(`clip ${r.status}`); return r.arrayBuffer(); })
+      .then(b => new Promise((ok, bad) => c.decodeAudioData(b, ok, bad))) // callback form: older Safari
+      .then(buf => ({ buf, ...voiced(buf) }));
+    p.catch(() => decoded.delete(file));
+    decoded.set(file, p);
+  }
+  return decoded.get(file);
+}
+/** Play files back to back; returns a stop function, or null if Web Audio isn't available. */
+function playJoined(files, done, fail) {
+  const c = audioCtx();
+  if (!c) return null;
+  let stopped = false;
+  const nodes = [];
+  Promise.all(files.map(f => loadPiece(c, f))).then(parts => {
+    if (stopped) return;
+    let at = c.currentTime + 0.03;
+    parts.forEach((p, i) => {
+      const src = c.createBufferSource();
+      src.buffer = p.buf;
+      src.connect(c.destination);
+      src.start(at, p.from, p.to - p.from);
+      if (i === parts.length - 1) src.onended = () => { if (!stopped) done(); };
+      nodes.push(src);
+      at += p.to - p.from + JOIN_GAP;
+    });
+  }).catch(() => { if (!stopped) fail(); });
+  return () => { stopped = true; nodes.forEach(n => { try { n.stop(); } catch { /* not started */ } }); };
+}
+
 let stopCurrent = null;
 export function stopSpeech() {
   stopCurrent?.();
@@ -116,8 +178,18 @@ export function speak(text, { rate, btn, voice, speed = 1 } = {}) {
       const file = clipFor(s);
       if (file) return play([file]);
       // a number or time without its own recording: play its recorded pieces in a row
-      const parts = piecesOf(s)?.map(clipFor);
-      if (parts?.length && parts.every(Boolean)) return play(parts);
+      const parts = (piecesOf(s) || []).map(way => way.map(clipFor)).find(way => way.every(Boolean));
+      if (parts) {
+        const rate = Math.min(1, Math.max(0.5, r / 0.9));
+        // at normal speed, join them seamlessly; slowed down, <audio> keeps the pitch right
+        const stop = rate > 0.99 && playJoined(parts, done, () => play(parts));
+        if (stop) {
+          guard = setTimeout(done, 20000);
+          stopCurrent = () => { stop(); done(); };
+          return;
+        }
+        return play(parts);
+      }
       speakSynth(s, r, done);
     };
     if (loaded) go(); else ready.then(go); // normally already loaded: play right inside the tap

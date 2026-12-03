@@ -51,6 +51,8 @@ To add a character, give them a voice that **no other character (and not the nar
 
 The audio build fixes one VOICEVOX habit by itself: a word that starts with は or へ right at the start or after a comma (なな、はち) is misread as the particle ("wa", "e"). Such words are checked one by one and respelled for the engine (はち → 八, otherwise katakana); add a better spelling to `SPELL` in `scripts/build_audio.py` if the accent comes out wrong.
 
+Numbers, prices and clock times can be any value, so they aren't all recorded. Every time to the minute has its own clip; anything else (big numbers, seconds) is played from recorded pieces (`numberPieces` / `timeKanaAny` in `site/js/numbers.js`, the same list in `collect()`), which `site/js/tts.js` trims and joins back to back with Web Audio (with "Slow voice" on they play one after another instead, so the pitch stays right).
+
 ### Vocab
 ```json
 {"id": "l01v001", "jp": "学生", "kana": "がくせい", "romaji": "gakusei",
