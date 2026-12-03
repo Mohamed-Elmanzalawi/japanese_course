@@ -1,0 +1,21 @@
+rules_version = '2';
+// Nihongo Path: each signed-in learner can read and write only their own progress record,
+// users/<their uid>. Everything else is closed. Paste this into Firebase console →
+// Firestore Database → Rules, then press Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['progress', 'name', 'updated'])
+        && request.resource.data.progress is string
+        && request.resource.data.progress.size() < 300000
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.updated is timestamp;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

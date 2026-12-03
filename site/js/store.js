@@ -1,4 +1,5 @@
-// Learner progress, saved in localStorage. No accounts, nothing leaves the browser.
+// Learner progress, saved in localStorage. With an optional account (js/account.js) it is also
+// copied to the learner's own record online; this file knows nothing about that.
 const KEY = 'jc.progress.v1';
 const DAY = 86400000;
 const BOXES = [0, 1, 2, 4, 8, 16, 32]; // Leitner intervals in days
@@ -13,18 +14,20 @@ const blank = () => ({
   hasBook: false,
 });
 
-let state;
-try { state = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }
-catch { state = blank(); }
-// repair anything missing or of the wrong type (old or hand-edited data)
-{
+// repair anything missing or of the wrong type (old, hand-edited or downloaded data)
+function repair(raw) {
+  const st = Object.assign(blank(), raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {});
   const b = blank();
   for (const k of Object.keys(b)) {
-    if (typeof state[k] !== typeof b[k] || (b[k] && typeof b[k] === 'object' && (!state[k] || Array.isArray(state[k])))) state[k] = b[k];
+    if (typeof st[k] !== typeof b[k] || (b[k] && typeof b[k] === 'object' && (!st[k] || Array.isArray(st[k])))) st[k] = b[k];
   }
-  state.settings = Object.assign(b.settings, state.settings);
-  state.streak = Object.assign(b.streak, state.streak);
+  st.settings = Object.assign(b.settings, st.settings);
+  st.streak = Object.assign(b.streak, st.streak);
+  return st;
 }
+let state;
+try { state = repair(JSON.parse(localStorage.getItem(KEY) || '{}')); }
+catch { state = blank(); }
 
 const listeners = new Set();
 export const onChange = fn => listeners.add(fn);
@@ -112,3 +115,21 @@ export function setting(k, v) {
 }
 export function setHasBook() { state.hasBook = true; save(); }
 export function resetAll() { state = blank(); save(); }
+/** Replace all progress (used by account sync after merging with the saved copy). */
+export function replaceAll(next) { state = repair(next); save(); }
+/** Combine two copies of progress without losing anything either one has. */
+export function merge(a, b) {
+  a = repair(structuredClone(a)); b = repair(structuredClone(b));
+  const out = a;
+  out.xp = Math.max(a.xp, b.xp);
+  if ((b.streak.last || '') > (a.streak.last || '') || (b.streak.last === a.streak.last && b.streak.count > a.streak.count)) out.streak = b.streak;
+  for (const [id, l] of Object.entries(b.lessons)) {
+    const m = out.lessons[id] ||= { tabs: {}, best: 0 };
+    m.tabs = { ...(m.tabs || {}), ...(l?.tabs || {}) };
+    m.best = Math.max(m.best || 0, l?.best || 0);
+  }
+  for (const [ch, k] of Object.entries(b.kana)) if (!out.kana[ch] || (k?.a || 0) > (out.kana[ch].a || 0)) out.kana[ch] = k;
+  for (const [id, r] of Object.entries(b.srs)) if (!out.srs[id] || (r?.due || 0) > (out.srs[id].due || 0)) out.srs[id] = r;
+  out.hasBook = a.hasBook || b.hasBook;
+  return out; // settings stay as they are on this device
+}

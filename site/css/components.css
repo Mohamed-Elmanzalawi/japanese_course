@@ -320,3 +320,21 @@ html[dir="rtl"] .qprogress i { background: linear-gradient(to left, var(--teal),
 .kx:hover { transform: translateY(-2px); }
 .kx .k { font-family: var(--font-jp); font-size: 1.35rem; font-weight: 600; line-height: 1.15; }
 .kx .r { font-size: .72rem; color: var(--muted); font-weight: 700; }
+
+/* ---- account (👤) ---- */
+.acctbtn { position: relative; }
+.acctbtn.signed-in::after { content: ""; position: absolute; bottom: 1px; inset-inline-end: 1px; width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 2px #fff; }
+.acct-seg { display: flex; margin: .4rem 0 .9rem; }
+.acct-seg button { flex: 1; white-space: nowrap; }
+.acct-form { display: flex; flex-direction: column; gap: .7rem; }
+.acct-field { display: flex; flex-direction: column; gap: .3rem; font-weight: 700; font-size: .9rem; }
+.acct-field input { font: inherit; font-weight: 600; padding: .65rem .8rem; border-radius: 12px; border: 2px solid var(--line); background: #fff; }
+.acct-field input:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; border-color: transparent; }
+.acct-err { color: var(--red); font-weight: 700; min-height: 1.2em; margin: 0; font-size: .9rem; }
+.acct-err:empty { display: none; }
+.acct-ok { font-weight: 700; color: var(--ink); }
+.acct-who { margin: .2rem 0 .6rem; }
+.acct-sync { font-weight: 700; color: var(--ink2); min-height: 1.2em; }
+.acct-actions { margin-top: 1rem; }
+.acct-privacy { margin-top: 1rem; }
+.linkbtn { border: 0; background: none; padding: 0; color: var(--blue); font-weight: 700; text-decoration: underline; cursor: pointer; }

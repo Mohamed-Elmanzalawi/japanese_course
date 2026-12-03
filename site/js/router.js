@@ -33,7 +33,8 @@ export function loadErrorView(app, e) {
 }
 
 let renderId = 0;
-export async function render() {
+/** Draw the current page. keepModals: redraw in place (e.g. new progress arrived) without closing an open pop-up. */
+export async function render({ keepModals = false } = {}) {
   const id = ++renderId;
   let r;
   try { r = parse(); } catch { r = { name: '?', parts: [], query: new URLSearchParams() }; } // malformed %-escape
@@ -42,7 +43,7 @@ export async function render() {
   cleanup = null;
   document.body.dataset.busy = '';
   stopSpeech();
-  closeAllModals(); // pop-ups belong to the page being left
+  if (!keepModals) closeAllModals(); // pop-ups belong to the page being left
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === r.name));
   const view = routes.get(r.name) || notFound;
   app.classList.remove('page-enter'); void app.offsetWidth; app.classList.add('page-enter');

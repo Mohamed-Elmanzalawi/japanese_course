@@ -8,6 +8,7 @@ import { showBookReminder } from './components/book-reminder.js';
 import { initGloss } from './components/gloss.js';
 import { loadReadings } from './components/readings.js';
 import { speak } from './tts.js';
+import { initAccount, onAccount, user } from './account.js';
 import { esc } from './util.js';
 import { renderHome, renderLessons } from './views/home.js';
 
@@ -76,6 +77,19 @@ async function main() {
 
   document.querySelectorAll('.langswitch button').forEach(b => b.addEventListener('click', () => switchLang(b.dataset.lang)));
   document.getElementById('settingsBtn').addEventListener('click', openSettings);
+  const acctBtn = document.getElementById('accountBtn');
+  acctBtn.addEventListener('click', async () => (await import('./components/account-ui.js')).openAccount());
+  const showAccount = () => {
+    const u = user();
+    acctBtn.classList.toggle('signed-in', !!u);
+    acctBtn.setAttribute('aria-label', u ? t('account.buttonIn', { name: u.name || u.email }) : t('a11y.account'));
+    acctBtn.title = acctBtn.getAttribute('aria-label');
+  };
+  onAccount(showAccount); onLang(showAccount); showAccount();
+  // progress arrived from another device (or was cleared on sign-out): redraw, unless mid-exercise
+  addEventListener('jc:progress-replaced', () => { if (!document.body.dataset.busy) render({ keepModals: true }); });
+  addEventListener('jc:signed-out', () => toast(t('account.expired'), { ms: 8000 }));
+  initAccount();
   onLang(() => render());
   store.onChange(updateHeader);
   updateHeader();

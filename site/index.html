@@ -6,7 +6,7 @@
   <title>Nihongo Path · a Genki I companion</title>
   <meta name="description" content="Free, animated practice course that follows Genki I. For owners of the book.">
   <meta name="theme-color" content="#e8505b">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="app-build" content="%BUILD%">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -37,6 +37,7 @@
     <div class="topbar-right">
       <span class="pill streak" title="Streak" data-i18n-title="a11y.streak" id="streak">🔥 <b>0</b></span>
       <span class="pill xp" title="XP" data-i18n-title="a11y.xp" id="xp">⭐ <b>0</b></span>
+      <button class="iconbtn acctbtn" id="accountBtn" aria-label="Account">👤</button>
       <button class="iconbtn" id="settingsBtn" aria-label="Settings" data-i18n-label="a11y.settings">⚙️</button>
       <div class="langswitch" role="group" aria-label="Language" data-i18n-label="a11y.language">
         <button data-lang="en" aria-pressed="true">EN</button>
