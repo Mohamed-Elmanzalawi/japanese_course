@@ -6,116 +6,116 @@
   "book": "Genki I · Lesson 3",
   "scene": "plans",
   "goals": [
-    {"en": "Talk about your daily routine with polite verbs", "ar": "التحدث عن روتينك اليومي باستخدام الأفعال المهذبة"},
-    {"en": "Say what you do and where you do it", "ar": "قول ما تفعله وأين تفعله"},
-    {"en": "Say when and where you go", "ar": "قول متى وإلى أين تذهب"},
-    {"en": "Invite a friend, and accept or decline politely", "ar": "دعوة صديق، وقبول الدعوة أو رفضها بأدب"},
-    {"en": "Describe how often you do things", "ar": "وصف عدد المرات التي تقوم فيها بالأشياء"}
+    {"en": "Talk about your daily routine with polite verbs", "ar": "تتكلم عن يومك العادي بالأفعال المؤدبة"},
+    {"en": "Say what you do and where you do it", "ar": "تقول بتعمل إيه وبتعمله فين"},
+    {"en": "Say when and where you go", "ar": "تقول هتروح فين وإمتى"},
+    {"en": "Invite a friend, and accept or decline politely", "ar": "تعزم صاحبك، وتقبل العزومة أو تعتذر بذوق"},
+    {"en": "Describe how often you do things", "ar": "تقول بتعمل الحاجات دي قد إيه"}
   ],
   "dialogue": {
-    "title": {"en": "Lina invites Omar to a movie", "ar": "لينا تدعو عمر إلى فيلم"},
+    "title": {"en": "Lina invites Omar to a movie", "ar": "لينا بتعزم عمر على فيلم"},
     "lines": [
-      {"speaker": "a", "name": "Lina", "jp": "オマルさん、週末は なにを しますか。", "kana": "オマルさん、しゅうまつは なにを しますか。", "romaji": "omaru san, shuumatsu wa nani o shimasu ka.", "en": "Omar, what are you doing this weekend?", "ar": "يا عمر، ماذا ستفعل في عطلة نهاية الأسبوع؟"},
-      {"speaker": "b", "name": "Omar", "jp": "土曜日は 図書館で 勉強します。", "kana": "どようびは としょかんで べんきょうします。", "romaji": "doyoubi wa toshokan de benkyou shimasu.", "en": "On Saturday I'll study at the library.", "ar": "يوم السبت سأدرس في المكتبة."},
-      {"speaker": "a", "name": "Lina", "jp": "そうですか。日曜日は？", "kana": "そうですか。にちようびは？", "romaji": "sou desu ka. nichiyoubi wa?", "en": "I see. What about Sunday?", "ar": "هكذا إذن. وماذا عن يوم الأحد؟"},
-      {"speaker": "b", "name": "Omar", "jp": "日曜日は うちで 本を 読みます。", "kana": "にちようびは うちで ほんを よみます。", "romaji": "nichiyoubi wa uchi de hon o yomimasu.", "en": "On Sunday I'll read a book at home.", "ar": "يوم الأحد سأقرأ كتابًا في البيت."},
-      {"speaker": "a", "name": "Lina", "jp": "じゃあ、日曜日に いっしょに 映画を 見ませんか。", "kana": "じゃあ、にちようびに いっしょに えいがを みませんか。", "romaji": "jaa, nichiyoubi ni issho ni eiga o mimasen ka.", "en": "Then would you like to watch a movie together on Sunday?", "ar": "إذن، ما رأيك أن نشاهد فيلمًا معًا يوم الأحد؟"},
-      {"speaker": "b", "name": "Omar", "jp": "いいですね！なんじごろ 行きますか。", "kana": "いいですね！なんじごろ いきますか。", "romaji": "ii desu ne! nanji goro ikimasu ka.", "en": "Sounds great! Around what time shall we go?", "ar": "فكرة رائعة! في أي ساعة تقريبًا سنذهب؟"},
-      {"speaker": "a", "name": "Lina", "jp": "にじごろは どうですか。", "kana": "にじごろは どうですか。", "romaji": "niji goro wa dou desu ka.", "en": "How about around two o'clock?", "ar": "ما رأيك في الساعة الثانية تقريبًا؟"},
-      {"speaker": "b", "name": "Omar", "jp": "ええ、いいですよ。そして、コーヒーも 飲みませんか。", "kana": "ええ、いいですよ。そして、コーヒーも のみませんか。", "romaji": "ee, ii desu yo. soshite, koohii mo nomimasen ka.", "en": "Sure, that works. And shall we get coffee too?", "ar": "نعم، لا بأس. وما رأيك أن نشرب القهوة أيضًا؟"},
-      {"speaker": "a", "name": "Lina", "jp": "いいですね。でも、わたしは コーヒーを あまり 飲みません。おちゃを 飲みます。", "kana": "いいですね。でも、わたしは コーヒーを あまり のみません。おちゃを のみます。", "romaji": "ii desu ne. demo, watashi wa koohii o amari nomimasen. ocha o nomimasu.", "en": "Sounds good. But I don't drink coffee much. I'll have tea.", "ar": "فكرة جميلة. لكنني لا أشرب القهوة كثيرًا. سأشرب الشاي."},
-      {"speaker": "b", "name": "Omar", "jp": "わかりました。じゃあ、日曜日に！", "kana": "わかりました。じゃあ、にちようびに！", "romaji": "wakarimashita. jaa, nichiyoubi ni!", "en": "Got it. See you on Sunday, then!", "ar": "حسنًا. إذن، نلتقي يوم الأحد!"}
+      {"speaker": "a", "name": "Lina", "jp": "オマルさん、週末は なにを しますか。", "kana": "オマルさん、しゅうまつは なにを しますか。", "romaji": "omaru san, shuumatsu wa nani o shimasu ka.", "en": "Omar, what are you doing this weekend?", "ar": "يا عمر، هتعمل إيه في الويك إند؟"},
+      {"speaker": "b", "name": "Omar", "jp": "土曜日は 図書館で 勉強します。", "kana": "どようびは としょかんで べんきょうします。", "romaji": "doyoubi wa toshokan de benkyou shimasu.", "en": "On Saturday I'll study at the library.", "ar": "يوم السبت هذاكر في المكتبة."},
+      {"speaker": "a", "name": "Lina", "jp": "そうですか。日曜日は？", "kana": "そうですか。にちようびは？", "romaji": "sou desu ka. nichiyoubi wa?", "en": "I see. What about Sunday?", "ar": "آه كده. طب ويوم الحد؟"},
+      {"speaker": "b", "name": "Omar", "jp": "日曜日は うちで 本を 読みます。", "kana": "にちようびは うちで ほんを よみます。", "romaji": "nichiyoubi wa uchi de hon o yomimasu.", "en": "On Sunday I'll read a book at home.", "ar": "يوم الحد هقرا كتاب في البيت."},
+      {"speaker": "a", "name": "Lina", "jp": "じゃあ、日曜日に いっしょに 映画を 見ませんか。", "kana": "じゃあ、にちようびに いっしょに えいがを みませんか。", "romaji": "jaa, nichiyoubi ni issho ni eiga o mimasen ka.", "en": "Then would you like to watch a movie together on Sunday?", "ar": "طب إيه رأيك نتفرج على فيلم سوا يوم الحد؟"},
+      {"speaker": "b", "name": "Omar", "jp": "いいですね！なんじごろ 行きますか。", "kana": "いいですね！なんじごろ いきますか。", "romaji": "ii desu ne! nanji goro ikimasu ka.", "en": "Sounds great! Around what time shall we go?", "ar": "فكرة حلوة! هنروح الساعة كام تقريبًا؟"},
+      {"speaker": "a", "name": "Lina", "jp": "にじごろは どうですか。", "kana": "にじごろは どうですか。", "romaji": "niji goro wa dou desu ka.", "en": "How about around two o'clock?", "ar": "إيه رأيك الساعة اتنين كده؟"},
+      {"speaker": "b", "name": "Omar", "jp": "ええ、いいですよ。そして、コーヒーも 飲みませんか。", "kana": "ええ、いいですよ。そして、コーヒーも のみませんか。", "romaji": "ee, ii desu yo. soshite, koohii mo nomimasen ka.", "en": "Sure, that works. And shall we get coffee too?", "ar": "آه، تمام. وإيه رأيك نشرب قهوة كمان؟"},
+      {"speaker": "a", "name": "Lina", "jp": "いいですね。でも、わたしは コーヒーを あまり 飲みません。おちゃを 飲みます。", "kana": "いいですね。でも、わたしは コーヒーを あまり のみません。おちゃを のみます。", "romaji": "ii desu ne. demo, watashi wa koohii o amari nomimasen. ocha o nomimasu.", "en": "Sounds good. But I don't drink coffee much. I'll have tea.", "ar": "فكرة حلوة. بس أنا مش بشرب قهوة كتير. هشرب شاي."},
+      {"speaker": "b", "name": "Omar", "jp": "わかりました。じゃあ、日曜日に！", "kana": "わかりました。じゃあ、にちようびに！", "romaji": "wakarimashita. jaa, nichiyoubi ni!", "en": "Got it. See you on Sunday, then!", "ar": "تمام. يبقى نتقابل يوم الحد!"}
     ]
   },
   "vocab": [
-    {"id": "l03v001", "jp": "行く", "kana": "いく", "romaji": "iku", "en": "to go", "ar": "يذهب", "emoji": "🚶", "cat": "verbs", "verb": "u", "masu": "いきます"},
-    {"id": "l03v002", "jp": "帰る", "kana": "かえる", "romaji": "kaeru", "en": "to go back; to return home", "ar": "يعود (إلى البيت)", "emoji": "🏃‍♂️", "cat": "verbs", "verb": "u", "masu": "かえります"},
-    {"id": "l03v003", "jp": "聞く", "kana": "きく", "romaji": "kiku", "en": "to listen; to hear", "ar": "يستمع؛ يسمع", "emoji": "🎧", "cat": "verbs", "verb": "u", "masu": "ききます"},
+    {"id": "l03v001", "jp": "行く", "kana": "いく", "romaji": "iku", "en": "to go", "ar": "يروح", "emoji": "🚶", "cat": "verbs", "verb": "u", "masu": "いきます"},
+    {"id": "l03v002", "jp": "帰る", "kana": "かえる", "romaji": "kaeru", "en": "to go back; to return home", "ar": "يرجع (البيت)", "emoji": "🏃‍♂️", "cat": "verbs", "verb": "u", "masu": "かえります"},
+    {"id": "l03v003", "jp": "聞く", "kana": "きく", "romaji": "kiku", "en": "to listen; to hear", "ar": "يسمع", "emoji": "🎧", "cat": "verbs", "verb": "u", "masu": "ききます"},
     {"id": "l03v004", "jp": "飲む", "kana": "のむ", "romaji": "nomu", "en": "to drink", "ar": "يشرب", "emoji": "🥤", "cat": "verbs", "verb": "u", "masu": "のみます"},
-    {"id": "l03v005", "jp": "話す", "kana": "はなす", "romaji": "hanasu", "en": "to speak; to talk", "ar": "يتكلم؛ يتحدث", "emoji": "🗣️", "cat": "verbs", "verb": "u", "masu": "はなします"},
-    {"id": "l03v006", "jp": "読む", "kana": "よむ", "romaji": "yomu", "en": "to read", "ar": "يقرأ", "emoji": "📖", "cat": "verbs", "verb": "u", "masu": "よみます"},
-    {"id": "l03v007", "jp": "起きる", "kana": "おきる", "romaji": "okiru", "en": "to get up; to wake up", "ar": "يستيقظ", "emoji": "⏰", "cat": "verbs", "verb": "ru", "masu": "おきます"},
-    {"id": "l03v008", "jp": "食べる", "kana": "たべる", "romaji": "taberu", "en": "to eat", "ar": "يأكل", "emoji": "🍙", "cat": "verbs", "verb": "ru", "masu": "たべます"},
-    {"id": "l03v009", "jp": "寝る", "kana": "ねる", "romaji": "neru", "en": "to sleep; to go to bed", "ar": "ينام؛ يذهب إلى الفراش", "emoji": "😴", "cat": "verbs", "verb": "ru", "masu": "ねます"},
-    {"id": "l03v010", "jp": "見る", "kana": "みる", "romaji": "miru", "en": "to see; to watch; to look at", "ar": "يرى؛ يشاهد", "emoji": "👀", "cat": "verbs", "verb": "ru", "masu": "みます"},
-    {"id": "l03v011", "jp": "来る", "kana": "くる", "romaji": "kuru", "en": "to come", "ar": "يأتي", "emoji": "👋", "cat": "verbs", "verb": "irr", "masu": "きます"},
-    {"id": "l03v012", "jp": "する", "kana": "する", "romaji": "suru", "en": "to do; to play (a sport)", "ar": "يفعل؛ يمارس", "emoji": "🛠️", "cat": "verbs", "verb": "irr", "masu": "します"},
-    {"id": "l03v013", "jp": "勉強する", "kana": "べんきょうする", "romaji": "benkyousuru", "en": "to study", "ar": "يدرس؛ يذاكر", "emoji": "✏️", "cat": "verbs", "verb": "irr", "masu": "べんきょうします"},
+    {"id": "l03v005", "jp": "話す", "kana": "はなす", "romaji": "hanasu", "en": "to speak; to talk", "ar": "يتكلم", "emoji": "🗣️", "cat": "verbs", "verb": "u", "masu": "はなします"},
+    {"id": "l03v006", "jp": "読む", "kana": "よむ", "romaji": "yomu", "en": "to read", "ar": "يقرا", "emoji": "📖", "cat": "verbs", "verb": "u", "masu": "よみます"},
+    {"id": "l03v007", "jp": "起きる", "kana": "おきる", "romaji": "okiru", "en": "to get up; to wake up", "ar": "يصحى", "emoji": "⏰", "cat": "verbs", "verb": "ru", "masu": "おきます"},
+    {"id": "l03v008", "jp": "食べる", "kana": "たべる", "romaji": "taberu", "en": "to eat", "ar": "ياكل", "emoji": "🍙", "cat": "verbs", "verb": "ru", "masu": "たべます"},
+    {"id": "l03v009", "jp": "寝る", "kana": "ねる", "romaji": "neru", "en": "to sleep; to go to bed", "ar": "ينام", "emoji": "😴", "cat": "verbs", "verb": "ru", "masu": "ねます"},
+    {"id": "l03v010", "jp": "見る", "kana": "みる", "romaji": "miru", "en": "to see; to watch; to look at", "ar": "يشوف؛ يتفرج", "emoji": "👀", "cat": "verbs", "verb": "ru", "masu": "みます"},
+    {"id": "l03v011", "jp": "来る", "kana": "くる", "romaji": "kuru", "en": "to come", "ar": "ييجي", "emoji": "👋", "cat": "verbs", "verb": "irr", "masu": "きます"},
+    {"id": "l03v012", "jp": "する", "kana": "する", "romaji": "suru", "en": "to do; to play (a sport)", "ar": "يعمل؛ يلعب (رياضة)", "emoji": "🛠️", "cat": "verbs", "verb": "irr", "masu": "します"},
+    {"id": "l03v013", "jp": "勉強する", "kana": "べんきょうする", "romaji": "benkyousuru", "en": "to study", "ar": "يذاكر", "emoji": "✏️", "cat": "verbs", "verb": "irr", "masu": "べんきょうします"},
     {"id": "l03v014", "jp": "映画", "kana": "えいが", "romaji": "eiga", "en": "movie", "ar": "فيلم", "emoji": "🎬", "cat": "things"},
-    {"id": "l03v015", "jp": "音楽", "kana": "おんがく", "romaji": "ongaku", "en": "music", "ar": "موسيقى", "emoji": "🎵", "cat": "things"},
+    {"id": "l03v015", "jp": "音楽", "kana": "おんがく", "romaji": "ongaku", "en": "music", "ar": "مزيكا", "emoji": "🎵", "cat": "things"},
     {"id": "l03v016", "jp": "雑誌", "kana": "ざっし", "romaji": "zasshi", "en": "magazine", "ar": "مجلة", "emoji": "📰", "cat": "things"},
     {"id": "l03v017", "jp": "本", "kana": "ほん", "romaji": "hon", "en": "book", "ar": "كتاب", "emoji": "📕", "cat": "things"},
-    {"id": "l03v018", "jp": "テニス", "kana": "テニス", "romaji": "tenisu", "en": "tennis", "ar": "التنس", "emoji": "🎾", "cat": "sports"},
-    {"id": "l03v019", "jp": "サッカー", "kana": "サッカー", "romaji": "sakka-", "en": "soccer; football", "ar": "كرة القدم", "emoji": "⚽", "cat": "sports"},
-    {"id": "l03v020", "jp": "テレビ", "kana": "テレビ", "romaji": "terebi", "en": "TV", "ar": "التلفاز", "emoji": "📺", "cat": "things"},
+    {"id": "l03v018", "jp": "テニス", "kana": "テニス", "romaji": "tenisu", "en": "tennis", "ar": "تنس", "emoji": "🎾", "cat": "sports"},
+    {"id": "l03v019", "jp": "サッカー", "kana": "サッカー", "romaji": "sakka-", "en": "soccer; football", "ar": "كورة", "emoji": "⚽", "cat": "sports"},
+    {"id": "l03v020", "jp": "テレビ", "kana": "テレビ", "romaji": "terebi", "en": "TV", "ar": "تليفزيون", "emoji": "📺", "cat": "things"},
     {"id": "l03v021", "jp": "学校", "kana": "がっこう", "romaji": "gakkou", "en": "school", "ar": "مدرسة", "emoji": "🏫", "cat": "places"},
-    {"id": "l03v022", "jp": "うち", "kana": "うち", "romaji": "uchi", "en": "home; my place", "ar": "البيت؛ منزلي", "emoji": "🏡", "cat": "places"},
-    {"id": "l03v023", "jp": "家", "kana": "いえ", "romaji": "ie", "en": "house; home", "ar": "منزل", "emoji": "🏠", "cat": "places"},
+    {"id": "l03v022", "jp": "うち", "kana": "うち", "romaji": "uchi", "en": "home; my place", "ar": "البيت؛ بيتي", "emoji": "🏡", "cat": "places"},
+    {"id": "l03v023", "jp": "家", "kana": "いえ", "romaji": "ie", "en": "house; home", "ar": "بيت", "emoji": "🏠", "cat": "places"},
     {"id": "l03v024", "jp": "図書館", "kana": "としょかん", "romaji": "toshokan", "en": "library", "ar": "مكتبة", "emoji": "📚", "cat": "places"},
-    {"id": "l03v025", "jp": "朝ご飯", "kana": "あさごはん", "romaji": "asagohan", "en": "breakfast", "ar": "الفطور", "emoji": "🍳", "cat": "food"},
-    {"id": "l03v026", "jp": "昼ご飯", "kana": "ひるごはん", "romaji": "hirugohan", "en": "lunch", "ar": "الغداء", "emoji": "🍱", "cat": "food"},
-    {"id": "l03v027", "jp": "晩ご飯", "kana": "ばんごはん", "romaji": "bangohan", "en": "dinner", "ar": "العشاء", "emoji": "🍛", "cat": "food"},
+    {"id": "l03v025", "jp": "朝ご飯", "kana": "あさごはん", "romaji": "asagohan", "en": "breakfast", "ar": "الفطار", "emoji": "🍳", "cat": "food"},
+    {"id": "l03v026", "jp": "昼ご飯", "kana": "ひるごはん", "romaji": "hirugohan", "en": "lunch", "ar": "الغدا", "emoji": "🍱", "cat": "food"},
+    {"id": "l03v027", "jp": "晩ご飯", "kana": "ばんごはん", "romaji": "bangohan", "en": "dinner", "ar": "العشا", "emoji": "🍛", "cat": "food"},
     {"id": "l03v028", "jp": "コーヒー", "kana": "コーヒー", "romaji": "ko-hi-", "en": "coffee", "ar": "قهوة", "emoji": "☕", "cat": "food"},
-    {"id": "l03v029", "jp": "お酒", "kana": "おさけ", "romaji": "osake", "en": "alcohol; sake", "ar": "مشروب كحولي؛ ساكي", "emoji": "🍶", "cat": "food"},
+    {"id": "l03v029", "jp": "お酒", "kana": "おさけ", "romaji": "osake", "en": "alcohol; sake", "ar": "خمرة؛ ساكي", "emoji": "🍶", "cat": "food"},
     {"id": "l03v030", "jp": "毎日", "kana": "まいにち", "romaji": "mainichi", "en": "every day", "ar": "كل يوم", "emoji": "🔁", "cat": "time"},
-    {"id": "l03v031", "jp": "明日", "kana": "あした", "romaji": "ashita", "en": "tomorrow", "ar": "غدًا", "emoji": "🌅", "cat": "time"},
-    {"id": "l03v032", "jp": "今日", "kana": "きょう", "romaji": "kyou", "en": "today", "ar": "اليوم", "emoji": "📅", "cat": "time"},
-    {"id": "l03v033", "jp": "今晩", "kana": "こんばん", "romaji": "konban", "en": "tonight", "ar": "الليلة", "emoji": "🌙", "cat": "time"},
-    {"id": "l03v034", "jp": "週末", "kana": "しゅうまつ", "romaji": "shuumatsu", "en": "weekend", "ar": "عطلة نهاية الأسبوع", "emoji": "🎉", "cat": "time"},
+    {"id": "l03v031", "jp": "明日", "kana": "あした", "romaji": "ashita", "en": "tomorrow", "ar": "بكرة", "emoji": "🌅", "cat": "time"},
+    {"id": "l03v032", "jp": "今日", "kana": "きょう", "romaji": "kyou", "en": "today", "ar": "النهارده", "emoji": "📅", "cat": "time"},
+    {"id": "l03v033", "jp": "今晩", "kana": "こんばん", "romaji": "konban", "en": "tonight", "ar": "الليلة دي", "emoji": "🌙", "cat": "time"},
+    {"id": "l03v034", "jp": "週末", "kana": "しゅうまつ", "romaji": "shuumatsu", "en": "weekend", "ar": "الويك إند (آخر الأسبوع)", "emoji": "🎉", "cat": "time"},
     {"id": "l03v035", "jp": "土曜日", "kana": "どようび", "romaji": "doyoubi", "en": "Saturday", "ar": "السبت", "emoji": "🗓️", "cat": "time"},
-    {"id": "l03v036", "jp": "日曜日", "kana": "にちようび", "romaji": "nichiyoubi", "en": "Sunday", "ar": "الأحد", "emoji": "☀️", "cat": "time"},
-    {"id": "l03v037", "jp": "朝", "kana": "あさ", "romaji": "asa", "en": "morning", "ar": "الصباح", "emoji": "🌄", "cat": "time"},
-    {"id": "l03v038", "jp": "夜", "kana": "よる", "romaji": "yoru", "en": "night", "ar": "الليل", "emoji": "🌃", "cat": "time"},
+    {"id": "l03v036", "jp": "日曜日", "kana": "にちようび", "romaji": "nichiyoubi", "en": "Sunday", "ar": "الحد", "emoji": "☀️", "cat": "time"},
+    {"id": "l03v037", "jp": "朝", "kana": "あさ", "romaji": "asa", "en": "morning", "ar": "الصبح", "emoji": "🌄", "cat": "time"},
+    {"id": "l03v038", "jp": "夜", "kana": "よる", "romaji": "yoru", "en": "night", "ar": "بالليل", "emoji": "🌃", "cat": "time"},
     {"id": "l03v039", "jp": "〜ごろ", "kana": "ごろ", "romaji": "goro", "en": "around (a time)", "ar": "حوالي (مع الوقت)", "emoji": "🕘", "cat": "time"},
-    {"id": "l03v040", "jp": "よく", "kana": "よく", "romaji": "yoku", "en": "often; a lot", "ar": "كثيرًا؛ غالبًا", "emoji": "🔂", "cat": "adverbs"},
-    {"id": "l03v041", "jp": "時々", "kana": "ときどき", "romaji": "tokidoki", "en": "sometimes", "ar": "أحيانًا", "emoji": "🔀", "cat": "adverbs"},
-    {"id": "l03v042", "jp": "あまり", "kana": "あまり", "romaji": "amari", "en": "not much (with a negative verb)", "ar": "ليس كثيرًا (مع الفعل المنفي)", "emoji": "🤏", "cat": "adverbs"},
-    {"id": "l03v043", "jp": "全然", "kana": "ぜんぜん", "romaji": "zenzen", "en": "not at all; never (with a negative verb)", "ar": "إطلاقًا؛ أبدًا (مع الفعل المنفي)", "emoji": "🚫", "cat": "adverbs"},
-    {"id": "l03v044", "jp": "いっしょに", "kana": "いっしょに", "romaji": "isshoni", "en": "together", "ar": "معًا", "emoji": "👫", "cat": "expressions"},
-    {"id": "l03v045", "jp": "ちょっと…", "kana": "ちょっと", "romaji": "chotto", "en": "a little; (polite way to decline)", "ar": "قليلًا؛ (طريقة مهذبة للرفض)", "emoji": "😅", "cat": "expressions"}
+    {"id": "l03v040", "jp": "よく", "kana": "よく", "romaji": "yoku", "en": "often; a lot", "ar": "كتير؛ على طول", "emoji": "🔂", "cat": "adverbs"},
+    {"id": "l03v041", "jp": "時々", "kana": "ときどき", "romaji": "tokidoki", "en": "sometimes", "ar": "ساعات", "emoji": "🔀", "cat": "adverbs"},
+    {"id": "l03v042", "jp": "あまり", "kana": "あまり", "romaji": "amari", "en": "not much (with a negative verb)", "ar": "مش كتير (مع الفعل المنفي)", "emoji": "🤏", "cat": "adverbs"},
+    {"id": "l03v043", "jp": "全然", "kana": "ぜんぜん", "romaji": "zenzen", "en": "not at all; never (with a negative verb)", "ar": "خالص؛ أبدًا (مع الفعل المنفي)", "emoji": "🚫", "cat": "adverbs"},
+    {"id": "l03v044", "jp": "いっしょに", "kana": "いっしょに", "romaji": "isshoni", "en": "together", "ar": "سوا؛ مع بعض", "emoji": "👫", "cat": "expressions"},
+    {"id": "l03v045", "jp": "ちょっと…", "kana": "ちょっと", "romaji": "chotto", "en": "a little; (polite way to decline)", "ar": "شوية؛ (طريقة مؤدبة للاعتذار)", "emoji": "😅", "cat": "expressions"}
   ],
   "grammar": [
     {
       "id": "l03g1",
-      "title": {"en": "Three verb groups: る, う and irregular", "ar": "ثلاث مجموعات من الأفعال: る وう والشاذة"},
+      "title": {"en": "Three verb groups: る, う and irregular", "ar": "تلات مجموعات أفعال: る وう والشاذة"},
       "pattern": "〜る ・ 〜う ・ する／くる",
       "book": "Lesson 3 · Grammar 1",
       "explain": {
         "en": "In their dictionary form, all Japanese verbs end in an <b>-u sound</b>. <b>る-verbs</b> end in <span class=\"jp\">いる</span> or <span class=\"jp\">える</span> (like <span class=\"jp\">たべる</span>, <span class=\"jp\">みる</span>). <b>う-verbs</b> end in any other -u sound (like <span class=\"jp\">のむ</span>, <span class=\"jp\">はなす</span>, <span class=\"jp\">いく</span>). Only two verbs are <b>irregular</b>: <span class=\"jp\">する</span> and <span class=\"jp\">くる</span>.",
-        "ar": "تنتهي كل الأفعال اليابانية في صيغة القاموس <b>بصوت -u</b>. <b>أفعال る</b> تنتهي بـ <span class=\"jp\">いる</span> أو <span class=\"jp\">える</span> (مثل <span class=\"jp\">たべる</span> و<span class=\"jp\">みる</span>). أما <b>أفعال う</b> فتنتهي بأي صوت -u آخر (مثل <span class=\"jp\">のむ</span> و<span class=\"jp\">はなす</span> و<span class=\"jp\">いく</span>). ولا يوجد إلا فعلان <b>شاذان</b>: <span class=\"jp\">する</span> و<span class=\"jp\">くる</span>."
+        "ar": "كل الأفعال اليابانية في صيغة القاموس بتخلص <b>بصوت -u</b>. <b>أفعال る</b> بتخلص بـ <span class=\"jp\">いる</span> أو <span class=\"jp\">える</span> (زي <span class=\"jp\">たべる</span> و<span class=\"jp\">みる</span>). أما <b>أفعال う</b> فبتخلص بأي صوت -u تاني (زي <span class=\"jp\">のむ</span> و<span class=\"jp\">はなす</span> و<span class=\"jp\">いく</span>). وفيه فعلين <b>شاذين</b> بس: <span class=\"jp\">する</span> و<span class=\"jp\">くる</span>."
       },
       "tips": [
-        {"en": "Careful: <span class=\"jp\">かえる</span> looks like a る-verb, but it is a う-verb!", "ar": "انتبه: الفعل <span class=\"jp\">かえる</span> يبدو من أفعال る، لكنه في الحقيقة من أفعال う!"},
-        {"en": "Many nouns + <span class=\"jp\">する</span> become verbs: <span class=\"jp\">べんきょう</span> + <span class=\"jp\">する</span> = to study.", "ar": "كثير من الأسماء تصبح أفعالًا عند إضافة <span class=\"jp\">する</span>: <span class=\"jp\">べんきょう</span> + <span class=\"jp\">する</span> = يدرس."}
+        {"en": "Careful: <span class=\"jp\">かえる</span> looks like a る-verb, but it is a う-verb!", "ar": "خلي بالك: الفعل <span class=\"jp\">かえる</span> شكله من أفعال る، بس هو في الحقيقة من أفعال う!"},
+        {"en": "Many nouns + <span class=\"jp\">する</span> become verbs: <span class=\"jp\">べんきょう</span> + <span class=\"jp\">する</span> = to study.", "ar": "أسماء كتير بتبقى أفعال لما تزوّد عليها <span class=\"jp\">する</span>: <span class=\"jp\">べんきょう</span> + <span class=\"jp\">する</span> = يذاكر."}
       ],
       "examples": [
-        {"parts": [{"t": "たべる", "k": "verb"}, {"t": "→", "k": "other"}, {"t": "たべます", "k": "verb"}], "romaji": "taberu → tabemasu", "en": "to eat (る-verb)", "ar": "يأكل (فعل る)"},
+        {"parts": [{"t": "たべる", "k": "verb"}, {"t": "→", "k": "other"}, {"t": "たべます", "k": "verb"}], "romaji": "taberu → tabemasu", "en": "to eat (る-verb)", "ar": "ياكل (فعل る)"},
         {"parts": [{"t": "のむ", "k": "verb"}, {"t": "→", "k": "other"}, {"t": "のみます", "k": "verb"}], "romaji": "nomu → nomimasu", "en": "to drink (う-verb)", "ar": "يشرب (فعل う)"},
-        {"parts": [{"t": "かえる", "k": "verb"}, {"t": "→", "k": "other"}, {"t": "かえります", "k": "verb"}], "romaji": "kaeru → kaerimasu", "en": "to go home (う-verb, the tricky one!)", "ar": "يعود إلى البيت (فعل う، وهو الفعل المخادع!)"},
-        {"parts": [{"t": "くる", "k": "verb"}, {"t": "→", "k": "other"}, {"t": "きます", "k": "verb"}], "romaji": "kuru → kimasu", "en": "to come (irregular)", "ar": "يأتي (فعل شاذ)"}
+        {"parts": [{"t": "かえる", "k": "verb"}, {"t": "→", "k": "other"}, {"t": "かえります", "k": "verb"}], "romaji": "kaeru → kaerimasu", "en": "to go home (う-verb, the tricky one!)", "ar": "يرجع البيت (فعل う، وده الفعل اللي بيضحك عليك!)"},
+        {"parts": [{"t": "くる", "k": "verb"}, {"t": "→", "k": "other"}, {"t": "きます", "k": "verb"}], "romaji": "kuru → kimasu", "en": "to come (irregular)", "ar": "ييجي (فعل شاذ)"}
       ],
-      "check": {"type": "mc", "prompt": {"en": "Which group does のむ belong to?", "ar": "إلى أي مجموعة ينتمي الفعل のむ؟"}, "options": [{"en": "る-verb", "ar": "فعل る"}, {"en": "う-verb", "ar": "فعل う"}, {"en": "Irregular verb", "ar": "فعل شاذ"}], "answer": 1}
+      "check": {"type": "mc", "prompt": {"en": "Which group does のむ belong to?", "ar": "الفعل のむ من أنهي مجموعة؟"}, "options": [{"en": "る-verb", "ar": "فعل る"}, {"en": "う-verb", "ar": "فعل う"}, {"en": "Irregular verb", "ar": "فعل شاذ"}], "answer": 1}
     },
     {
       "id": "l03g2",
-      "title": {"en": "Polite verbs: 〜ます and 〜ません", "ar": "الأفعال المهذبة: 〜ます و〜ません"},
+      "title": {"en": "Polite verbs: 〜ます and 〜ません", "ar": "الأفعال المؤدبة: 〜ます و〜ません"},
       "pattern": "verb stem + ます ／ ません",
       "book": "Lesson 3 · Grammar 2",
       "explain": {
         "en": "To speak politely, change the verb ending. <b>る-verbs</b>: drop <span class=\"jp\">る</span> and add <span class=\"jp\">ます</span> (<span class=\"jp\">たべる → たべます</span>). <b>う-verbs</b>: change the final -u sound to its -i sound and add <span class=\"jp\">ます</span> (<span class=\"jp\">のむ → のみます</span>). For “not”, use <span class=\"jp\">ません</span> instead. This one form covers habits (“I eat”) <i>and</i> the future (“I will eat”).",
-        "ar": "للتحدث بأدب نغيّر نهاية الفعل. <b>أفعال る</b>: نحذف <span class=\"jp\">る</span> ونضيف <span class=\"jp\">ます</span> (<span class=\"jp\">たべる → たべます</span>). <b>أفعال う</b>: نحوّل صوت -u الأخير إلى صوت -i ونضيف <span class=\"jp\">ます</span> (<span class=\"jp\">のむ → のみます</span>). وللنفي نستخدم <span class=\"jp\">ません</span> بدلًا منها. وهذه الصيغة الواحدة تعبّر عن العادة («آكل») <i>وعن</i> المستقبل («سآكل»)."
+        "ar": "عشان تتكلم بأدب بتغيّر آخر الفعل. <b>أفعال る</b>: تشيل <span class=\"jp\">る</span> وتحط <span class=\"jp\">ます</span> (<span class=\"jp\">たべる → たべます</span>). <b>أفعال う</b>: تحوّل صوت -u الأخير لصوت -i وتحط <span class=\"jp\">ます</span> (<span class=\"jp\">のむ → のみます</span>). وللنفي بتستخدم <span class=\"jp\">ません</span> بدلها. والصيغة دي لوحدها بتعبّر عن العادة («باكل») <i>وكمان</i> عن المستقبل («هاكل»)."
       },
       "tips": [
         {"en": "Irregular: <span class=\"jp\">する → します</span>, <span class=\"jp\">くる → きます</span>.", "ar": "الأفعال الشاذة: <span class=\"jp\">する → します</span>، <span class=\"jp\">くる → きます</span>."},
         {"en": "う-verb pattern: む→み, す→し, く→き, る→り.", "ar": "نمط أفعال う: む←み، す←し، く←き، る←り."}
       ],
       "examples": [
-        {"parts": [{"t": "まいにち", "k": "time"}, {"t": "コーヒー", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "のみます", "k": "verb"}], "romaji": "mainichi koohii o nomimasu", "en": "I drink coffee every day.", "ar": "أشرب القهوة كل يوم."},
-        {"parts": [{"t": "あした", "k": "time"}, {"t": "がっこう", "k": "noun"}, {"t": "に", "k": "particle"}, {"t": "いきません", "k": "verb"}], "romaji": "ashita gakkou ni ikimasen", "en": "I won't go to school tomorrow.", "ar": "لن أذهب إلى المدرسة غدًا."},
-        {"parts": [{"t": "こんばん", "k": "time"}, {"t": "べんきょうします", "k": "verb"}], "romaji": "konban benkyou shimasu", "en": "I will study tonight.", "ar": "سأدرس الليلة."},
-        {"parts": [{"t": "あさごはん", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "たべません", "k": "verb"}], "romaji": "asagohan o tabemasen", "en": "I don't eat breakfast.", "ar": "لا أتناول الفطور."}
+        {"parts": [{"t": "まいにち", "k": "time"}, {"t": "コーヒー", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "のみます", "k": "verb"}], "romaji": "mainichi koohii o nomimasu", "en": "I drink coffee every day.", "ar": "بشرب قهوة كل يوم."},
+        {"parts": [{"t": "あした", "k": "time"}, {"t": "がっこう", "k": "noun"}, {"t": "に", "k": "particle"}, {"t": "いきません", "k": "verb"}], "romaji": "ashita gakkou ni ikimasen", "en": "I won't go to school tomorrow.", "ar": "مش هروح المدرسة بكرة."},
+        {"parts": [{"t": "こんばん", "k": "time"}, {"t": "べんきょうします", "k": "verb"}], "romaji": "konban benkyou shimasu", "en": "I will study tonight.", "ar": "هذاكر الليلة دي."},
+        {"parts": [{"t": "あさごはん", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "たべません", "k": "verb"}], "romaji": "asagohan o tabemasen", "en": "I don't eat breakfast.", "ar": "مش بفطر."}
       ],
-      "check": {"type": "mc", "prompt": {"en": "What is the ません form of はなす?", "ar": "ما صيغة ません للفعل はなす؟"}, "options": ["はなさません", "はなすません", "はなしません", "はなせません"], "answer": 2}
+      "check": {"type": "mc", "prompt": {"en": "What is the ません form of はなす?", "ar": "إيه صيغة ません للفعل はなす؟"}, "options": ["はなさません", "はなすません", "はなしません", "はなせません"], "answer": 2}
     },
     {
       "id": "l03g3",
@@ -124,139 +124,139 @@
       "book": "Lesson 3 · Grammar 3",
       "explain": {
         "en": "<span class=\"jp\">を</span> (pronounced “o”) marks the thing an action is done to: <i>what</i> you eat, drink, read or watch. <span class=\"jp\">で</span> marks <i>where</i> the action happens.",
-        "ar": "تدل <span class=\"jp\">を</span> (وتُنطق «o») على الشيء الذي يقع عليه الفعل: <i>ماذا</i> تأكل أو تشرب أو تقرأ أو تشاهد. أما <span class=\"jp\">で</span> فتدل على <i>المكان</i> الذي يحدث فيه الفعل."
+        "ar": "<span class=\"jp\">を</span> (وبتتنطق «o») بتوضّح الحاجة اللي الفعل واقع عليها: <i>إيه</i> اللي بتاكله أو تشربه أو تقراه أو تتفرج عليه. أما <span class=\"jp\">で</span> فبتوضّح <i>المكان</i> اللي الفعل بيحصل فيه."
       },
       "tips": [
-        {"en": "A natural order is: time → place で → object を → verb.", "ar": "الترتيب الطبيعي هو: الوقت ← المكان + で ← المفعول + を ← الفعل."}
+        {"en": "A natural order is: time → place で → object を → verb.", "ar": "الترتيب الطبيعي: الوقت ← المكان + で ← المفعول + を ← الفعل."}
       ],
       "examples": [
-        {"parts": [{"t": "としょかん", "k": "noun"}, {"t": "で", "k": "particle"}, {"t": "ざっし", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "よみます", "k": "verb"}], "romaji": "toshokan de zasshi o yomimasu", "en": "I read magazines at the library.", "ar": "أقرأ المجلات في المكتبة."},
-        {"parts": [{"t": "うち", "k": "noun"}, {"t": "で", "k": "particle"}, {"t": "ばんごはん", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "たべます", "k": "verb"}], "romaji": "uchi de bangohan o tabemasu", "en": "I eat dinner at home.", "ar": "أتناول العشاء في البيت."},
-        {"parts": [{"t": "がっこう", "k": "noun"}, {"t": "で", "k": "particle"}, {"t": "テニス", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "します", "k": "verb"}], "romaji": "gakkou de tenisu o shimasu", "en": "I play tennis at school.", "ar": "ألعب التنس في المدرسة."},
-        {"parts": [{"t": "いえ", "k": "noun"}, {"t": "で", "k": "particle"}, {"t": "おんがく", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "ききます", "k": "verb"}], "romaji": "ie de ongaku o kikimasu", "en": "I listen to music at home.", "ar": "أستمع إلى الموسيقى في المنزل."}
+        {"parts": [{"t": "としょかん", "k": "noun"}, {"t": "で", "k": "particle"}, {"t": "ざっし", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "よみます", "k": "verb"}], "romaji": "toshokan de zasshi o yomimasu", "en": "I read magazines at the library.", "ar": "بقرا مجلات في المكتبة."},
+        {"parts": [{"t": "うち", "k": "noun"}, {"t": "で", "k": "particle"}, {"t": "ばんごはん", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "たべます", "k": "verb"}], "romaji": "uchi de bangohan o tabemasu", "en": "I eat dinner at home.", "ar": "بتعشى في البيت."},
+        {"parts": [{"t": "がっこう", "k": "noun"}, {"t": "で", "k": "particle"}, {"t": "テニス", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "します", "k": "verb"}], "romaji": "gakkou de tenisu o shimasu", "en": "I play tennis at school.", "ar": "بلعب تنس في المدرسة."},
+        {"parts": [{"t": "いえ", "k": "noun"}, {"t": "で", "k": "particle"}, {"t": "おんがく", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "ききます", "k": "verb"}], "romaji": "ie de ongaku o kikimasu", "en": "I listen to music at home.", "ar": "بسمع مزيكا في البيت."}
       ],
-      "check": {"type": "fill", "jp": "うち＿＿えいがを みます。", "options": ["を", "で", "へ", "か"], "answer": 1, "en": "I watch movies at home.", "ar": "أشاهد الأفلام في البيت."}
+      "check": {"type": "fill", "jp": "うち＿＿えいがを みます。", "options": ["を", "で", "へ", "か"], "answer": 1, "en": "I watch movies at home.", "ar": "بتفرج على أفلام في البيت."}
     },
     {
       "id": "l03g4",
-      "title": {"en": "に／へ (going somewhere) and に (at a time)", "ar": "に／へ (الذهاب إلى مكان) وに (في وقت معيّن)"},
+      "title": {"en": "に／へ (going somewhere) and に (at a time)", "ar": "に／へ (الرايح على مكان) وに (في وقت معيّن)"},
       "pattern": "place に／へ いく・くる・かえる ／ time に",
       "book": "Lesson 3 · Grammar 4",
       "explain": {
         "en": "With movement verbs (<span class=\"jp\">いく, くる, かえる</span>), mark the destination with <span class=\"jp\">に</span> or <span class=\"jp\">へ</span> (pronounced “e”). <span class=\"jp\">に</span> also marks an exact time: clock times and days of the week. Relative time words like <span class=\"jp\">きょう, あした, まいにち, こんばん</span> take <b>no</b> particle.",
-        "ar": "مع أفعال الحركة (<span class=\"jp\">いく وくる وかえる</span>) نحدد الوجهة بـ <span class=\"jp\">に</span> أو <span class=\"jp\">へ</span> (وتُنطق «e»). وتأتي <span class=\"jp\">に</span> أيضًا مع الوقت المحدد: الساعة وأيام الأسبوع. أما كلمات الوقت النسبية مثل <span class=\"jp\">きょう وあした وまいにち وこんばん</span> فلا تأخذ <b>أي</b> أداة."
+        "ar": "مع أفعال الحركة (<span class=\"jp\">いく وくる وかえる</span>) بنحدد إحنا رايحين فين بـ <span class=\"jp\">に</span> أو <span class=\"jp\">へ</span> (وبتتنطق «e»). و<span class=\"jp\">に</span> كمان بتيجي مع الوقت المحدد: الساعة وأيام الأسبوع. أما كلمات الوقت النسبية زي <span class=\"jp\">きょう وあした وまいにち وこんばん</span> فمش بتاخد <b>أي</b> أداة."
       },
       "tips": [
-        {"en": "Add <span class=\"jp\">ごろ</span> for “around”: <span class=\"jp\">さんじごろ</span> = around three o'clock.", "ar": "أضف <span class=\"jp\">ごろ</span> بمعنى «حوالي»: <span class=\"jp\">さんじごろ</span> = حوالي الساعة الثالثة."},
-        {"en": "With <span class=\"jp\">しゅうまつ</span>, <span class=\"jp\">に</span> is optional.", "ar": "مع <span class=\"jp\">しゅうまつ</span> تكون <span class=\"jp\">に</span> اختيارية."}
+        {"en": "Add <span class=\"jp\">ごろ</span> for “around”: <span class=\"jp\">さんじごろ</span> = around three o'clock.", "ar": "زوّد <span class=\"jp\">ごろ</span> بمعنى «حوالي»: <span class=\"jp\">さんじごろ</span> = حوالي الساعة تلاتة."},
+        {"en": "With <span class=\"jp\">しゅうまつ</span>, <span class=\"jp\">に</span> is optional.", "ar": "مع <span class=\"jp\">しゅうまつ</span> الـ <span class=\"jp\">に</span> اختيارية."}
       ],
       "examples": [
-        {"parts": [{"t": "どようび", "k": "time"}, {"t": "に", "k": "particle"}, {"t": "としょかん", "k": "noun"}, {"t": "に", "k": "particle"}, {"t": "いきます", "k": "verb"}], "romaji": "doyoubi ni toshokan ni ikimasu", "en": "I go to the library on Saturday.", "ar": "أذهب إلى المكتبة يوم السبت."},
-        {"parts": [{"t": "くじ", "k": "time"}, {"t": "に", "k": "particle"}, {"t": "うち", "k": "noun"}, {"t": "へ", "k": "particle"}, {"t": "かえります", "k": "verb"}], "romaji": "kuji ni uchi e kaerimasu", "en": "I go home at nine.", "ar": "أعود إلى البيت في الساعة التاسعة."},
-        {"parts": [{"t": "あした", "k": "time"}, {"t": "がっこう", "k": "noun"}, {"t": "に", "k": "particle"}, {"t": "きます", "k": "verb"}], "romaji": "ashita gakkou ni kimasu", "en": "I will come to school tomorrow.", "ar": "سآتي إلى المدرسة غدًا."},
-        {"parts": [{"t": "じゅういちじごろ", "k": "time"}, {"t": "ねます", "k": "verb"}], "romaji": "juuichiji goro nemasu", "en": "I go to bed around eleven.", "ar": "أنام حوالي الساعة الحادية عشرة."}
+        {"parts": [{"t": "どようび", "k": "time"}, {"t": "に", "k": "particle"}, {"t": "としょかん", "k": "noun"}, {"t": "に", "k": "particle"}, {"t": "いきます", "k": "verb"}], "romaji": "doyoubi ni toshokan ni ikimasu", "en": "I go to the library on Saturday.", "ar": "بروح المكتبة يوم السبت."},
+        {"parts": [{"t": "くじ", "k": "time"}, {"t": "に", "k": "particle"}, {"t": "うち", "k": "noun"}, {"t": "へ", "k": "particle"}, {"t": "かえります", "k": "verb"}], "romaji": "kuji ni uchi e kaerimasu", "en": "I go home at nine.", "ar": "برجع البيت الساعة تسعة."},
+        {"parts": [{"t": "あした", "k": "time"}, {"t": "がっこう", "k": "noun"}, {"t": "に", "k": "particle"}, {"t": "きます", "k": "verb"}], "romaji": "ashita gakkou ni kimasu", "en": "I will come to school tomorrow.", "ar": "هاجي المدرسة بكرة."},
+        {"parts": [{"t": "じゅういちじごろ", "k": "time"}, {"t": "ねます", "k": "verb"}], "romaji": "juuichiji goro nemasu", "en": "I go to bed around eleven.", "ar": "بنام حوالي الساعة حداشر."}
       ],
-      "check": {"type": "mc", "prompt": {"en": "Which sentence is correct?", "ar": "أي جملة صحيحة؟"}, "options": ["あしたに いきます。", "あした いきます。", "あしたで いきます。", "あしたを いきます。"], "answer": 1}
+      "check": {"type": "mc", "prompt": {"en": "Which sentence is correct?", "ar": "أنهي جملة صح؟"}, "options": ["あしたに いきます。", "あした いきます。", "あしたで いきます。", "あしたを いきます。"], "answer": 1}
     },
     {
       "id": "l03g5",
-      "title": {"en": "Inviting: 〜ませんか", "ar": "الدعوة: 〜ませんか"},
+      "title": {"en": "Inviting: 〜ませんか", "ar": "العزومة: 〜ませんか"},
       "pattern": "〜ませんか",
       "book": "Lesson 3 · Grammar 5",
       "explain": {
         "en": "To invite someone, ask a negative question: <span class=\"jp\">〜ませんか</span> (“Won't you…?” / “Would you like to…?”). It sounds gentle and polite. Accept with <span class=\"jp\">ええ、いいですね</span>. To say no kindly, use a soft <span class=\"jp\">ちょっと…</span> and let the sentence trail off.",
-        "ar": "لدعوة شخص ما نطرح سؤالًا منفيًا: <span class=\"jp\">〜ませんか</span> («ألا ...؟» / «هل تودّ أن ...؟»). وهو أسلوب لطيف ومهذب. نقبل الدعوة بقول <span class=\"jp\">ええ、いいですね</span>. ولنرفض بلطف نقول <span class=\"jp\">ちょっと…</span> بنبرة هادئة ونترك الجملة دون إكمال."
+        "ar": "عشان تعزم حد بتسأل سؤال منفي: <span class=\"jp\">〜ませんか</span> («مش ...؟» / «تحب ...؟»). وده أسلوب لطيف ومؤدب. بتقبل العزومة بإنك تقول <span class=\"jp\">ええ、いいですね</span>. ولو عايز تعتذر بذوق بتقول <span class=\"jp\">ちょっと…</span> بنبرة هادية وتسيب الجملة من غير ما تكمّلها."
       },
       "tips": [
-        {"en": "Add <span class=\"jp\">いっしょに</span> (together) to make the invitation warmer.", "ar": "أضف <span class=\"jp\">いっしょに</span> (معًا) لتجعل الدعوة أكثر ودًّا."}
+        {"en": "Add <span class=\"jp\">いっしょに</span> (together) to make the invitation warmer.", "ar": "زوّد <span class=\"jp\">いっしょに</span> (سوا) عشان العزومة تبقى أدفى."}
       ],
       "examples": [
-        {"parts": [{"t": "いっしょに", "k": "other"}, {"t": "えいが", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "みませんか", "k": "verb"}], "romaji": "issho ni eiga o mimasen ka", "en": "Would you like to watch a movie together?", "ar": "هل تودّ أن نشاهد فيلمًا معًا؟"},
-        {"parts": [{"t": "コーヒー", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "のみませんか", "k": "verb"}], "romaji": "koohii o nomimasen ka", "en": "Shall we have some coffee?", "ar": "ما رأيك أن نشرب القهوة؟"},
-        {"parts": [{"t": "ええ", "k": "other"}, {"t": "いいですね", "k": "adj"}], "romaji": "ee, ii desu ne", "en": "Yes, that sounds good.", "ar": "نعم، فكرة جميلة."},
-        {"parts": [{"t": "どようび", "k": "time"}, {"t": "は", "k": "particle"}, {"t": "ちょっと…", "k": "other"}], "romaji": "doyoubi wa chotto…", "en": "Saturday is a bit… (= I can't).", "ar": "يوم السبت قليلًا… (= لا أستطيع)."}
+        {"parts": [{"t": "いっしょに", "k": "other"}, {"t": "えいが", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "みませんか", "k": "verb"}], "romaji": "issho ni eiga o mimasen ka", "en": "Would you like to watch a movie together?", "ar": "تحب نتفرج على فيلم سوا؟"},
+        {"parts": [{"t": "コーヒー", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "のみませんか", "k": "verb"}], "romaji": "koohii o nomimasen ka", "en": "Shall we have some coffee?", "ar": "إيه رأيك نشرب قهوة؟"},
+        {"parts": [{"t": "ええ", "k": "other"}, {"t": "いいですね", "k": "adj"}], "romaji": "ee, ii desu ne", "en": "Yes, that sounds good.", "ar": "آه، فكرة حلوة."},
+        {"parts": [{"t": "どようび", "k": "time"}, {"t": "は", "k": "particle"}, {"t": "ちょっと…", "k": "other"}], "romaji": "doyoubi wa chotto…", "en": "Saturday is a bit… (= I can't).", "ar": "يوم السبت شوية… (= مش هقدر)."}
       ],
-      "check": {"type": "mc", "prompt": {"en": "Your friend says “テニスを しませんか”. How do you accept?", "ar": "صديقك يقول «テニスを しませんか». كيف تقبل الدعوة؟"}, "options": ["テニスを しません。", "ちょっと…", "ええ、いいですね。", "いいえ、テニスです。"], "answer": 2}
+      "check": {"type": "mc", "prompt": {"en": "Your friend says “テニスを しませんか”. How do you accept?", "ar": "صاحبك بيقولك «テニスを しませんか». تقبل العزومة إزاي؟"}, "options": ["テニスを しません。", "ちょっと…", "ええ、いいですね。", "いいえ、テニスです。"], "answer": 2}
     },
     {
       "id": "l03g6",
-      "title": {"en": "How often: よく, ときどき, あまり, ぜんぜん", "ar": "كم مرة: よく وときどき وあまり وぜんぜん"},
+      "title": {"en": "How often: よく, ときどき, あまり, ぜんぜん", "ar": "قد إيه: よく وときどき وあまり وぜんぜん"},
       "pattern": "よく／ときどき ＋ 〜ます ・ あまり／ぜんぜん ＋ 〜ません",
       "book": "Lesson 3 · Grammar 6",
       "explain": {
         "en": "Put a frequency word before the verb phrase. <span class=\"jp\">よく</span> (often) and <span class=\"jp\">ときどき</span> (sometimes) go with positive verbs. <span class=\"jp\">あまり</span> (not much) and <span class=\"jp\">ぜんぜん</span> (not at all) <b>must</b> go with a negative verb.",
-        "ar": "ضع كلمة التكرار قبل عبارة الفعل. تأتي <span class=\"jp\">よく</span> (كثيرًا) و<span class=\"jp\">ときどき</span> (أحيانًا) مع الأفعال المثبتة. أما <span class=\"jp\">あまり</span> (ليس كثيرًا) و<span class=\"jp\">ぜんぜん</span> (إطلاقًا) فلا بد أن تأتيا مع فعل <b>منفي</b>."
+        "ar": "حط كلمة التكرار قبل الفعل. <span class=\"jp\">よく</span> (كتير) و<span class=\"jp\">ときどき</span> (ساعات) بييجوا مع الأفعال المثبتة. أما <span class=\"jp\">あまり</span> (مش كتير) و<span class=\"jp\">ぜんぜん</span> (خالص) فلازم ييجوا مع فعل <b>منفي</b>."
       },
       "tips": [
-        {"en": "Scale from most to least: <span class=\"jp\">まいにち → よく → ときどき → あまり〜ません → ぜんぜん〜ません</span>.", "ar": "من الأكثر إلى الأقل: <span class=\"jp\">まいにち → よく → ときどき → あまり〜ません → ぜんぜん〜ません</span>."}
+        {"en": "Scale from most to least: <span class=\"jp\">まいにち → よく → ときどき → あまり〜ません → ぜんぜん〜ません</span>.", "ar": "من الأكتر للأقل: <span class=\"jp\">まいにち → よく → ときどき → あまり〜ません → ぜんぜん〜ません</span>."}
       ],
       "examples": [
-        {"parts": [{"t": "よく", "k": "other"}, {"t": "おんがく", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "ききます", "k": "verb"}], "romaji": "yoku ongaku o kikimasu", "en": "I often listen to music.", "ar": "أستمع إلى الموسيقى كثيرًا."},
-        {"parts": [{"t": "ときどき", "k": "other"}, {"t": "サッカー", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "します", "k": "verb"}], "romaji": "tokidoki sakkaa o shimasu", "en": "I sometimes play soccer.", "ar": "ألعب كرة القدم أحيانًا."},
-        {"parts": [{"t": "あまり", "k": "other"}, {"t": "テレビ", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "みません", "k": "verb"}], "romaji": "amari terebi o mimasen", "en": "I don't watch TV much.", "ar": "لا أشاهد التلفاز كثيرًا."},
-        {"parts": [{"t": "ぜんぜん", "k": "other"}, {"t": "おさけ", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "のみません", "k": "verb"}], "romaji": "zenzen osake o nomimasen", "en": "I never drink alcohol.", "ar": "لا أشرب الكحول إطلاقًا."}
+        {"parts": [{"t": "よく", "k": "other"}, {"t": "おんがく", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "ききます", "k": "verb"}], "romaji": "yoku ongaku o kikimasu", "en": "I often listen to music.", "ar": "بسمع مزيكا كتير."},
+        {"parts": [{"t": "ときどき", "k": "other"}, {"t": "サッカー", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "します", "k": "verb"}], "romaji": "tokidoki sakkaa o shimasu", "en": "I sometimes play soccer.", "ar": "ساعات بلعب كورة."},
+        {"parts": [{"t": "あまり", "k": "other"}, {"t": "テレビ", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "みません", "k": "verb"}], "romaji": "amari terebi o mimasen", "en": "I don't watch TV much.", "ar": "مش بتفرج على التليفزيون كتير."},
+        {"parts": [{"t": "ぜんぜん", "k": "other"}, {"t": "おさけ", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "のみません", "k": "verb"}], "romaji": "zenzen osake o nomimasen", "en": "I never drink alcohol.", "ar": "مش بشرب خمرة خالص."}
       ],
-      "check": {"type": "fill", "jp": "＿＿ コーヒーを のみません。", "options": ["よく", "ときどき", "ぜんぜん", "まいにち"], "answer": 2, "en": "I don't drink coffee at all.", "ar": "لا أشرب القهوة إطلاقًا."}
+      "check": {"type": "fill", "jp": "＿＿ コーヒーを のみません。", "options": ["よく", "ときどき", "ぜんぜん", "まいにち"], "answer": 2, "en": "I don't drink coffee at all.", "ar": "مش بشرب قهوة خالص."}
     }
   ],
   "culture": {
     "emoji": "🤔",
-    "title": {"en": "The art of the soft “no”", "ar": "فن الرفض اللطيف"},
+    "title": {"en": "The art of the soft “no”", "ar": "فن الاعتذار بذوق"},
     "body": {
       "en": "In Japan, answering an invitation with a flat <span class=\"jp\">いいえ</span> can feel cold. People usually say <span class=\"jp\">ちょっと…</span> with an apologetic smile, or name the time that doesn't work: <span class=\"jp\">どようびは ちょっと…</span> (“Saturday is a bit…”). Both sides understand it means “no”, and nobody feels embarrassed. If a friend answers you with <span class=\"jp\">ちょっと…</span>, don't push. Just suggest another day!",
-      "ar": "في اليابان قد يبدو الرد على الدعوة بكلمة <span class=\"jp\">いいえ</span> الصريحة باردًا. لذلك يقول الناس عادةً <span class=\"jp\">ちょっと…</span> مع ابتسامة اعتذار، أو يذكرون الوقت غير المناسب: <span class=\"jp\">どようびは ちょっと…</span> («يوم السبت قليلًا…»). ويفهم الطرفان أن المعنى «لا» دون أن يشعر أحد بالحرج. وإذا ردّ عليك صديق بـ <span class=\"jp\">ちょっと…</span> فلا تُلحّ عليه، بل اقترح يومًا آخر!"
+      "ar": "في اليابان، لو رديت على عزومة بـ <span class=\"jp\">いいえ</span> على طول ممكن تبان قاسي شوية. عشان كده الناس عادةً بتقول <span class=\"jp\">ちょっと…</span> مع ابتسامة اعتذار، أو بيقولوا الوقت اللي مش مناسب: <span class=\"jp\">どようびは ちょっと…</span> («يوم السبت شوية…»). والاتنين بيفهموا إن المعنى «لأ» من غير ما حد يتكسف. ولو صاحبك رد عليك بـ <span class=\"jp\">ちょっと…</span> متضغطش عليه، اقترح يوم تاني!"
     }
   },
   "practice": [
-    {"type": "mc", "prompt": {"en": "What is the ます form of たべる?", "ar": "ما صيغة ます للفعل たべる؟"}, "options": ["たべります", "たべます", "たべきます", "たべみます"], "answer": 1},
-    {"type": "mc", "prompt": {"en": "What is the ます form of いく?", "ar": "ما صيغة ます للفعل いく؟"}, "options": ["いくます", "いります", "いきます", "いけます"], "answer": 2},
-    {"type": "mc", "prompt": {"en": "What is the ません form of くる?", "ar": "ما صيغة ません للفعل くる؟"}, "options": ["くりません", "こません", "くません", "きません"], "answer": 3},
-    {"type": "mc", "prompt": {"en": "Which verb is irregular?", "ar": "أي فعل من هذه الأفعال شاذ؟"}, "options": ["みる", "のむ", "する", "はなす"], "answer": 2},
-    {"type": "mc", "prompt": {"en": "Which group does かえる (to go home) belong to?", "ar": "إلى أي مجموعة ينتمي الفعل かえる (يعود إلى البيت)؟"}, "options": [{"en": "う-verb", "ar": "فعل う"}, {"en": "る-verb", "ar": "فعل る"}, {"en": "Irregular verb", "ar": "فعل شاذ"}], "answer": 0, "hint": {"en": "It's the famous exception!", "ar": "إنه الاستثناء المشهور!"}},
-    {"type": "mc", "prompt": {"en": "Which verb is a る-verb?", "ar": "أي فعل من أفعال る؟"}, "options": ["かえる", "きく", "おきる", "はなす"], "answer": 2},
-    {"type": "mc", "prompt": {"en": "Which word means “weekend”?", "ar": "أي كلمة تعني «عطلة نهاية الأسبوع»؟"}, "options": ["まいにち", "しゅうまつ", "こんばん", "あさ"], "answer": 1},
-    {"type": "mc", "prompt": {"en": "How do you say “Would you like to watch a movie?”", "ar": "كيف تقول «هل تودّ أن تشاهد فيلمًا؟»"}, "options": ["えいがを みます。", "えいがで みませんか。", "えいがを みませんか。", "えいがに みません。"], "answer": 2},
-    {"type": "mc", "prompt": {"en": "Which time word does NOT take に?", "ar": "أي كلمة وقت لا تأخذ に؟"}, "options": ["どようび", "さんじ", "にちようび", "あした"], "answer": 3},
-    {"type": "mc", "prompt": {"en": "What does this sentence mean?", "ar": "ما معنى هذه الجملة؟"}, "jp": "ぜんぜん テレビを みません。", "options": [{"en": "I often watch TV.", "ar": "أشاهد التلفاز كثيرًا."}, {"en": "I sometimes watch TV.", "ar": "أشاهد التلفاز أحيانًا."}, {"en": "I never watch TV.", "ar": "لا أشاهد التلفاز إطلاقًا."}, {"en": "I watch TV every day.", "ar": "أشاهد التلفاز كل يوم."}], "answer": 2},
-    {"type": "mc", "prompt": {"en": "You can't go. How do you decline politely?", "ar": "لا تستطيع الذهاب. كيف ترفض بأدب؟"}, "options": ["ええ、いいですね。", "ちょっと…", "よく いきます。", "はい、みます。"], "answer": 1},
-    {"type": "mc", "prompt": {"en": "In this sentence, what does で show?", "ar": "في هذه الجملة، على ماذا تدل で؟"}, "jp": "としょかんで べんきょうします。", "options": [{"en": "The place where the action happens", "ar": "المكان الذي يحدث فيه الفعل"}, {"en": "The object of the verb", "ar": "المفعول به"}, {"en": "The time", "ar": "الوقت"}, {"en": "The destination", "ar": "الوجهة"}], "answer": 0},
-    {"type": "mc", "prompt": {"en": "What does ときどき mean?", "ar": "ما معنى ときどき؟"}, "options": [{"en": "often", "ar": "كثيرًا"}, {"en": "never", "ar": "أبدًا"}, {"en": "every day", "ar": "كل يوم"}, {"en": "sometimes", "ar": "أحيانًا"}], "answer": 3},
+    {"type": "mc", "prompt": {"en": "What is the ます form of たべる?", "ar": "إيه صيغة ます للفعل たべる؟"}, "options": ["たべります", "たべます", "たべきます", "たべみます"], "answer": 1},
+    {"type": "mc", "prompt": {"en": "What is the ます form of いく?", "ar": "إيه صيغة ます للفعل いく؟"}, "options": ["いくます", "いります", "いきます", "いけます"], "answer": 2},
+    {"type": "mc", "prompt": {"en": "What is the ません form of くる?", "ar": "إيه صيغة ません للفعل くる؟"}, "options": ["くりません", "こません", "くません", "きません"], "answer": 3},
+    {"type": "mc", "prompt": {"en": "Which verb is irregular?", "ar": "أنهي فعل من دول شاذ؟"}, "options": ["みる", "のむ", "する", "はなす"], "answer": 2},
+    {"type": "mc", "prompt": {"en": "Which group does かえる (to go home) belong to?", "ar": "الفعل かえる (يرجع البيت) من أنهي مجموعة؟"}, "options": [{"en": "う-verb", "ar": "فعل う"}, {"en": "る-verb", "ar": "فعل る"}, {"en": "Irregular verb", "ar": "فعل شاذ"}], "answer": 0, "hint": {"en": "It's the famous exception!", "ar": "ده الاستثناء المشهور!"}},
+    {"type": "mc", "prompt": {"en": "Which verb is a る-verb?", "ar": "أنهي فعل من أفعال る؟"}, "options": ["かえる", "きく", "おきる", "はなす"], "answer": 2},
+    {"type": "mc", "prompt": {"en": "Which word means “weekend”?", "ar": "أنهي كلمة معناها «الويك إند»؟"}, "options": ["まいにち", "しゅうまつ", "こんばん", "あさ"], "answer": 1},
+    {"type": "mc", "prompt": {"en": "How do you say “Would you like to watch a movie?”", "ar": "إزاي تقول «تحب تتفرج على فيلم؟»"}, "options": ["えいがを みます。", "えいがで みませんか。", "えいがを みませんか。", "えいがに みません。"], "answer": 2},
+    {"type": "mc", "prompt": {"en": "Which time word does NOT take に?", "ar": "أنهي كلمة وقت مش بتاخد に؟"}, "options": ["どようび", "さんじ", "にちようび", "あした"], "answer": 3},
+    {"type": "mc", "prompt": {"en": "What does this sentence mean?", "ar": "الجملة دي معناها إيه؟"}, "jp": "ぜんぜん テレビを みません。", "options": [{"en": "I often watch TV.", "ar": "بتفرج على التليفزيون كتير."}, {"en": "I sometimes watch TV.", "ar": "ساعات بتفرج على التليفزيون."}, {"en": "I never watch TV.", "ar": "مش بتفرج على التليفزيون خالص."}, {"en": "I watch TV every day.", "ar": "بتفرج على التليفزيون كل يوم."}], "answer": 2},
+    {"type": "mc", "prompt": {"en": "You can't go. How do you decline politely?", "ar": "مش هتقدر تروح. تعتذر بذوق إزاي؟"}, "options": ["ええ、いいですね。", "ちょっと…", "よく いきます。", "はい、みます。"], "answer": 1},
+    {"type": "mc", "prompt": {"en": "In this sentence, what does で show?", "ar": "في الجملة دي، で بتوضّح إيه؟"}, "jp": "としょかんで べんきょうします。", "options": [{"en": "The place where the action happens", "ar": "المكان اللي الفعل بيحصل فيه"}, {"en": "The object of the verb", "ar": "المفعول به"}, {"en": "The time", "ar": "الوقت"}, {"en": "The destination", "ar": "المكان اللي رايحله"}], "answer": 0},
+    {"type": "mc", "prompt": {"en": "What does ときどき mean?", "ar": "ときどき معناها إيه؟"}, "options": [{"en": "often", "ar": "كتير"}, {"en": "never", "ar": "أبدًا"}, {"en": "every day", "ar": "كل يوم"}, {"en": "sometimes", "ar": "ساعات"}], "answer": 3},
 
-    {"type": "fill", "jp": "まいにち コーヒー＿＿のみます。", "options": ["で", "を", "に", "へ"], "answer": 1, "en": "I drink coffee every day.", "ar": "أشرب القهوة كل يوم."},
-    {"type": "fill", "jp": "としょかん＿＿ほんを よみます。", "options": ["で", "を", "に", "か"], "answer": 0, "en": "I read books at the library.", "ar": "أقرأ الكتب في المكتبة."},
-    {"type": "fill", "jp": "あした がっこう＿＿いきます。", "options": ["を", "で", "に", "の"], "answer": 2, "en": "I will go to school tomorrow.", "ar": "سأذهب إلى المدرسة غدًا."},
-    {"type": "fill", "jp": "どようび＿＿テニスを します。", "options": ["を", "に", "で", "か"], "answer": 1, "en": "I play tennis on Saturday.", "ar": "ألعب التنس يوم السبت."},
-    {"type": "fill", "jp": "くじに うち＿＿かえります。", "options": ["を", "で", "か", "へ"], "answer": 3, "en": "I go home at nine.", "ar": "أعود إلى البيت في الساعة التاسعة."},
-    {"type": "fill", "jp": "しちじ＿＿おきます。", "options": ["に", "で", "を", "へ"], "answer": 0, "en": "I get up at seven.", "ar": "أستيقظ في الساعة السابعة."},
-    {"type": "fill", "jp": "こんばん えいがを みません＿＿。", "options": ["を", "に", "か", "で"], "answer": 2, "en": "Would you like to watch a movie tonight?", "ar": "هل تودّ أن تشاهد فيلمًا الليلة؟"},
-    {"type": "fill", "jp": "あまり おさけを のみ＿＿。", "options": ["ます", "ません", "ませんか", "る"], "answer": 1, "en": "I don't drink alcohol much.", "ar": "لا أشرب الكحول كثيرًا."},
-    {"type": "fill", "jp": "いえで おんがくを ＿＿。", "options": ["のみます", "たべます", "ききます", "ねます"], "answer": 2, "en": "I listen to music at home.", "ar": "أستمع إلى الموسيقى في المنزل."},
-    {"type": "fill", "jp": "じゅうにじ＿＿ ねます。", "options": ["を", "ごろ", "で", "へ"], "answer": 1, "en": "I go to bed around twelve.", "ar": "أنام حوالي الساعة الثانية عشرة."},
-    {"type": "fill", "jp": "よく うちで ばんごはんを ＿＿。", "options": ["たべます", "ききます", "いきます", "きます"], "answer": 0, "en": "I often eat dinner at home.", "ar": "كثيرًا ما أتناول العشاء في البيت."},
+    {"type": "fill", "jp": "まいにち コーヒー＿＿のみます。", "options": ["で", "を", "に", "へ"], "answer": 1, "en": "I drink coffee every day.", "ar": "بشرب قهوة كل يوم."},
+    {"type": "fill", "jp": "としょかん＿＿ほんを よみます。", "options": ["で", "を", "に", "か"], "answer": 0, "en": "I read books at the library.", "ar": "بقرا كتب في المكتبة."},
+    {"type": "fill", "jp": "あした がっこう＿＿いきます。", "options": ["を", "で", "に", "の"], "answer": 2, "en": "I will go to school tomorrow.", "ar": "هروح المدرسة بكرة."},
+    {"type": "fill", "jp": "どようび＿＿テニスを します。", "options": ["を", "に", "で", "か"], "answer": 1, "en": "I play tennis on Saturday.", "ar": "بلعب تنس يوم السبت."},
+    {"type": "fill", "jp": "くじに うち＿＿かえります。", "options": ["を", "で", "か", "へ"], "answer": 3, "en": "I go home at nine.", "ar": "برجع البيت الساعة تسعة."},
+    {"type": "fill", "jp": "しちじ＿＿おきます。", "options": ["に", "で", "を", "へ"], "answer": 0, "en": "I get up at seven.", "ar": "بصحى الساعة سبعة."},
+    {"type": "fill", "jp": "こんばん えいがを みません＿＿。", "options": ["を", "に", "か", "で"], "answer": 2, "en": "Would you like to watch a movie tonight?", "ar": "تحب تتفرج على فيلم الليلة دي؟"},
+    {"type": "fill", "jp": "あまり おさけを のみ＿＿。", "options": ["ます", "ません", "ませんか", "る"], "answer": 1, "en": "I don't drink alcohol much.", "ar": "مش بشرب خمرة كتير."},
+    {"type": "fill", "jp": "いえで おんがくを ＿＿。", "options": ["のみます", "たべます", "ききます", "ねます"], "answer": 2, "en": "I listen to music at home.", "ar": "بسمع مزيكا في البيت."},
+    {"type": "fill", "jp": "じゅうにじ＿＿ ねます。", "options": ["を", "ごろ", "で", "へ"], "answer": 1, "en": "I go to bed around twelve.", "ar": "بنام حوالي الساعة اتناشر."},
+    {"type": "fill", "jp": "よく うちで ばんごはんを ＿＿。", "options": ["たべます", "ききます", "いきます", "きます"], "answer": 0, "en": "I often eat dinner at home.", "ar": "كتير بتعشى في البيت."},
 
-    {"type": "order", "tiles": ["まいにち", "がっこうに", "いきます"], "en": "I go to school every day.", "ar": "أذهب إلى المدرسة كل يوم."},
-    {"type": "order", "tiles": ["わたしは", "としょかんで", "べんきょうします"], "en": "I study at the library.", "ar": "أدرس في المكتبة."},
-    {"type": "order", "tiles": ["しゅうまつ", "いっしょに", "えいがを", "みませんか"], "en": "Would you like to watch a movie together this weekend?", "ar": "هل تودّ أن نشاهد فيلمًا معًا في عطلة نهاية الأسبوع؟"},
-    {"type": "order", "tiles": ["わたしは", "よく", "ざっしを", "よみます"], "en": "I often read magazines.", "ar": "كثيرًا ما أقرأ المجلات."},
-    {"type": "order", "tiles": ["にちようびに", "テニスを", "します"], "en": "I play tennis on Sunday.", "ar": "ألعب التنس يوم الأحد."},
-    {"type": "order", "tiles": ["あさ", "コーヒーを", "のみます"], "en": "I drink coffee in the morning.", "ar": "أشرب القهوة في الصباح."},
-    {"type": "order", "tiles": ["ぜんぜん", "おさけを", "のみません"], "en": "I never drink alcohol.", "ar": "لا أشرب الكحول إطلاقًا."},
-    {"type": "order", "tiles": ["くじごろ", "うちへ", "かえります"], "en": "I go home around nine.", "ar": "أعود إلى البيت حوالي الساعة التاسعة."},
+    {"type": "order", "tiles": ["まいにち", "がっこうに", "いきます"], "en": "I go to school every day.", "ar": "بروح المدرسة كل يوم."},
+    {"type": "order", "tiles": ["わたしは", "としょかんで", "べんきょうします"], "en": "I study at the library.", "ar": "بذاكر في المكتبة."},
+    {"type": "order", "tiles": ["しゅうまつ", "いっしょに", "えいがを", "みませんか"], "en": "Would you like to watch a movie together this weekend?", "ar": "تحب نتفرج على فيلم سوا في الويك إند؟"},
+    {"type": "order", "tiles": ["わたしは", "よく", "ざっしを", "よみます"], "en": "I often read magazines.", "ar": "كتير بقرا مجلات."},
+    {"type": "order", "tiles": ["にちようびに", "テニスを", "します"], "en": "I play tennis on Sunday.", "ar": "بلعب تنس يوم الحد."},
+    {"type": "order", "tiles": ["あさ", "コーヒーを", "のみます"], "en": "I drink coffee in the morning.", "ar": "بشرب قهوة الصبح."},
+    {"type": "order", "tiles": ["ぜんぜん", "おさけを", "のみません"], "en": "I never drink alcohol.", "ar": "مش بشرب خمرة خالص."},
+    {"type": "order", "tiles": ["くじごろ", "うちへ", "かえります"], "en": "I go home around nine.", "ar": "برجع البيت حوالي الساعة تسعة."},
 
     {"type": "type", "prompt": {"en": "Type the ます form of のむ (to drink).", "ar": "اكتب صيغة ます للفعل のむ (يشرب)."}, "answer": "のみます"},
-    {"type": "type", "prompt": {"en": "Type the ません form of みる (to watch).", "ar": "اكتب صيغة ません للفعل みる (يشاهد)."}, "answer": "みません"},
+    {"type": "type", "prompt": {"en": "Type the ません form of みる (to watch).", "ar": "اكتب صيغة ません للفعل みる (يتفرج)."}, "answer": "みません"},
     {"type": "type", "prompt": {"en": "Type the ます form of はなす (to speak).", "ar": "اكتب صيغة ます للفعل はなす (يتكلم)."}, "answer": "はなします"},
-    {"type": "type", "prompt": {"en": "Type the ません form of する (to do).", "ar": "اكتب صيغة ません للفعل する (يفعل)."}, "answer": "しません"},
-    {"type": "type", "prompt": {"en": "Type the ます form of かえる (to go home).", "ar": "اكتب صيغة ます للفعل かえる (يعود إلى البيت)."}, "answer": "かえります", "hint": {"en": "Remember: it's a う-verb.", "ar": "تذكّر: إنه فعل う."}},
-    {"type": "type", "prompt": {"en": "Type the ません form of くる (to come).", "ar": "اكتب صيغة ません للفعل くる (يأتي)."}, "answer": "きません"},
-    {"type": "type", "prompt": {"en": "Type the ます form of おきる (to get up).", "ar": "اكتب صيغة ます للفعل おきる (يستيقظ)."}, "answer": "おきます"},
-    {"type": "type", "prompt": {"en": "Type “tomorrow” in Japanese.", "ar": "اكتب كلمة «غدًا» باليابانية."}, "answer": "あした"},
+    {"type": "type", "prompt": {"en": "Type the ません form of する (to do).", "ar": "اكتب صيغة ません للفعل する (يعمل)."}, "answer": "しません"},
+    {"type": "type", "prompt": {"en": "Type the ます form of かえる (to go home).", "ar": "اكتب صيغة ます للفعل かえる (يرجع البيت)."}, "answer": "かえります", "hint": {"en": "Remember: it's a う-verb.", "ar": "افتكر: ده فعل う."}},
+    {"type": "type", "prompt": {"en": "Type the ません form of くる (to come).", "ar": "اكتب صيغة ません للفعل くる (ييجي)."}, "answer": "きません"},
+    {"type": "type", "prompt": {"en": "Type the ます form of おきる (to get up).", "ar": "اكتب صيغة ます للفعل おきる (يصحى)."}, "answer": "おきます"},
+    {"type": "type", "prompt": {"en": "Type “tomorrow” in Japanese.", "ar": "اكتب كلمة «بكرة» بالياباني."}, "answer": "あした"},
 
-    {"type": "listen", "say": "えいがを みます。", "options": [{"en": "I listen to music.", "ar": "أستمع إلى الموسيقى."}, {"en": "I watch a movie.", "ar": "أشاهد فيلمًا."}, {"en": "I read a book.", "ar": "أقرأ كتابًا."}, {"en": "I eat breakfast.", "ar": "أتناول الفطور."}], "answer": 1},
-    {"type": "listen", "say": "まいにち", "options": [{"en": "tomorrow", "ar": "غدًا"}, {"en": "today", "ar": "اليوم"}, {"en": "every day", "ar": "كل يوم"}, {"en": "tonight", "ar": "الليلة"}], "answer": 2},
-    {"type": "listen", "say": "としょかんで べんきょうします。", "options": [{"en": "I study at the library.", "ar": "أدرس في المكتبة."}, {"en": "I read a magazine at home.", "ar": "أقرأ مجلة في البيت."}, {"en": "I go to school.", "ar": "أذهب إلى المدرسة."}, {"en": "I drink coffee at home.", "ar": "أشرب القهوة في البيت."}], "answer": 0},
-    {"type": "listen", "say": "ときどき テニスを します。", "options": [{"en": "I often play soccer.", "ar": "ألعب كرة القدم كثيرًا."}, {"en": "I never play tennis.", "ar": "لا ألعب التنس أبدًا."}, {"en": "I play tennis every day.", "ar": "ألعب التنس كل يوم."}, {"en": "I sometimes play tennis.", "ar": "ألعب التنس أحيانًا."}], "answer": 3},
+    {"type": "listen", "say": "えいがを みます。", "options": [{"en": "I listen to music.", "ar": "بسمع مزيكا."}, {"en": "I watch a movie.", "ar": "بتفرج على فيلم."}, {"en": "I read a book.", "ar": "بقرا كتاب."}, {"en": "I eat breakfast.", "ar": "بفطر."}], "answer": 1},
+    {"type": "listen", "say": "まいにち", "options": [{"en": "tomorrow", "ar": "بكرة"}, {"en": "today", "ar": "النهارده"}, {"en": "every day", "ar": "كل يوم"}, {"en": "tonight", "ar": "الليلة دي"}], "answer": 2},
+    {"type": "listen", "say": "としょかんで べんきょうします。", "options": [{"en": "I study at the library.", "ar": "بذاكر في المكتبة."}, {"en": "I read a magazine at home.", "ar": "بقرا مجلة في البيت."}, {"en": "I go to school.", "ar": "بروح المدرسة."}, {"en": "I drink coffee at home.", "ar": "بشرب قهوة في البيت."}], "answer": 0},
+    {"type": "listen", "say": "ときどき テニスを します。", "options": [{"en": "I often play soccer.", "ar": "بلعب كورة كتير."}, {"en": "I never play tennis.", "ar": "مش بلعب تنس أبدًا."}, {"en": "I play tennis every day.", "ar": "بلعب تنس كل يوم."}, {"en": "I sometimes play tennis.", "ar": "ساعات بلعب تنس."}], "answer": 3},
     {"type": "listen", "say": "きません", "options": ["ききません", "きません", "きます", "ききます"], "answer": 1},
-    {"type": "listen", "say": "あさごはんを たべません。", "options": [{"en": "I eat lunch.", "ar": "أتناول الغداء."}, {"en": "I eat dinner.", "ar": "أتناول العشاء."}, {"en": "I don't eat breakfast.", "ar": "لا أتناول الفطور."}, {"en": "I don't drink coffee.", "ar": "لا أشرب القهوة."}], "answer": 2}
+    {"type": "listen", "say": "あさごはんを たべません。", "options": [{"en": "I eat lunch.", "ar": "بتغدى."}, {"en": "I eat dinner.", "ar": "بتعشى."}, {"en": "I don't eat breakfast.", "ar": "مش بفطر."}, {"en": "I don't drink coffee.", "ar": "مش بشرب قهوة."}], "answer": 2}
   ]
 }
