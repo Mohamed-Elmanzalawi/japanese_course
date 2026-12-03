@@ -76,12 +76,14 @@ function warn() {
 /**
  * Speak Japanese text. Resolves when finished.
  * rate: 0.55 = slow … 0.9 = normal (browser-voice scale).
+ * speed: extra multiplier, e.g. 0.85 for grammar example sentences.
  */
-export function speak(text, { rate, btn, voice } = {}) {
+export const SENTENCE_SPEED = 0.85; // grammar examples: a little slower than natural
+export function speak(text, { rate, btn, voice, speed = 1 } = {}) {
   return new Promise(resolve => {
     stopSpeech();
     const s = norm(text);
-    const r = rate ?? (setting('slowVoice') ? 0.6 : 0.9);
+    const r = (rate ?? (setting('slowVoice') ? 0.6 : 0.9)) * speed;
     let finished = false, guard = 0;
     const done = () => {
       if (finished) return;
@@ -119,8 +121,8 @@ export function bindSpeak(root) {
   root.querySelectorAll('[data-say]').forEach(b => {
     if (b._spk) return;
     b._spk = true;
-    b.addEventListener('click', e => { e.stopPropagation(); speak(b.dataset.say, { btn: b, voice: b.dataset.voice }); });
+    b.addEventListener('click', e => { e.stopPropagation(); speak(b.dataset.say, { btn: b, voice: b.dataset.voice, speed: +b.dataset.speed || 1 }); });
   });
 }
-export const speakBtn = (text, label = '🔊', voice = '') =>
-  `<button class="speak" type="button" data-say="${String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"${voice ? ` data-voice="${voice}"` : ''} aria-label="${t('tts.play').replace(/"/g, '&quot;')}">${label}</button>`;
+export const speakBtn = (text, label = '🔊', voice = '', speed = 1) =>
+  `<button class="speak" type="button" data-say="${String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"${voice ? ` data-voice="${voice}"` : ''}${speed !== 1 ? ` data-speed="${speed}"` : ''} aria-label="${t('tts.play').replace(/"/g, '&quot;')}">${label}</button>`;

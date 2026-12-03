@@ -502,7 +502,7 @@
               "k": "verb"
             }
           ],
-          "romaji": "yui san wa ko-hi- o nomimasu",
+          "romaji": "yui san wa koohii o nomimasu",
           "en": "Yui drinks coffee.",
           "ar": "يوي بتشرب قهوة."
         },
@@ -533,7 +533,7 @@
               "k": "question"
             }
           ],
-          "romaji": "yui san wa ko-hi- o nomimasu ka",
+          "romaji": "yui san wa koohii o nomimasu ka",
           "en": "Does Yui drink coffee?",
           "ar": "يوي بتشرب قهوة؟"
         },
@@ -712,6 +712,7 @@
   "practice": [
     {
       "type": "order",
+      "free": true,
       "tiles": [
         "わたしは",
         "パンを",
@@ -732,6 +733,7 @@
     },
     {
       "type": "order",
+      "free": true,
       "tiles": [
         "あした",
         "がっこうに",
@@ -742,6 +744,7 @@
     },
     {
       "type": "order",
+      "free": true,
       "tiles": [
         "うちで",
         "テレビを",
@@ -752,6 +755,7 @@
     },
     {
       "type": "order",
+      "free": true,
       "tiles": [
         "オマルさんは",
         "なにを",
@@ -772,6 +776,7 @@
     },
     {
       "type": "order",
+      "free": true,
       "tiles": [
         "わたしは",
         "としょかんで",
@@ -783,6 +788,7 @@
     },
     {
       "type": "order",
+      "free": true,
       "tiles": [
         "リナさんは",
         "どようびに",

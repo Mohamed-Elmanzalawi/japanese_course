@@ -18,6 +18,10 @@ export function toast(msg, { action, onAction, ms = 4000 } = {}) {
   return n;
 }
 
+const openModals = new Set();
+/** Close every open pop-up (used when the learner moves to another page). */
+export function closeAllModals() { [...openModals].forEach(close => close({ keepFocus: true })); }
+
 export function modal(html, { onClose, dismissable = true } = {}) {
   const root = document.getElementById('modal-root');
   const opener = document.activeElement; // focus goes back here on close
@@ -28,11 +32,13 @@ export function modal(html, { onClose, dismissable = true } = {}) {
   const title = dlg.querySelector('h1, h2, h3');
   if (title) { title.id ||= `dlg-${Date.now()}`; dlg.setAttribute('aria-labelledby', title.id); }
   let closed = false;
-  const close = () => {
+  const close = ({ keepFocus = false } = {}) => {
     if (closed) return; closed = true;
+    openModals.delete(close);
     back.remove(); document.removeEventListener('keydown', onKey); onClose?.();
-    if (opener?.isConnected) opener.focus?.({ preventScroll: true });
+    if (!keepFocus && opener?.isConnected) opener.focus?.({ preventScroll: true });
   };
+  openModals.add(close);
   const onKey = e => {
     if (e.key === 'Escape' && dismissable) return close();
     if (e.key !== 'Tab') return;
@@ -46,9 +52,9 @@ export function modal(html, { onClose, dismissable = true } = {}) {
   if (dismissable) back.addEventListener('click', e => { if (e.target === back) close(); });
   document.addEventListener('keydown', onKey);
   root.append(back);
-  back.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', close));
+  back.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => close()));
   back.querySelector('button, a')?.focus();
-  return { el: dlg, close };
+  return { el: dlg, close: () => close() };
 }
 
 export function xpFloat(n, from) {

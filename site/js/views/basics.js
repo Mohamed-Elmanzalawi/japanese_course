@@ -2,7 +2,7 @@
 import { t } from '../i18n.js';
 import { esc, L, jp, getJSON, shuffle, sample, pick, sleep, smooth } from '../util.js';
 import * as store from '../store.js';
-import { speak, speakBtn, bindSpeak } from '../tts.js';
+import { speak, speakBtn, bindSpeak, SENTENCE_SPEED } from '../tts.js';
 import { runQuiz } from '../components/quiz.js';
 import { clockSVG, clockGame } from '../games/index.js';
 import {
@@ -52,7 +52,7 @@ const sentence = (parts, cls = '') => `<div class="sentence ${cls}">${parts.map(
   `<span class="part" data-k="${p.k}" style="--i:${i}" lang="ja">${esc(p.t)}<small>${esc(t('kinds.' + p.k))}</small></span>`).join('')}</div>`;
 const joinParts = parts => parts.map(p => p.t).join('');
 const exampleBlock = ex => `<div class="card flat" style="margin:.6rem 0">${sentence(ex.parts)}
-  <div class="ex-tr"><div class="romaji">${esc(ex.romaji || '')}</div><b>${esc(L(ex))}</b> ${speakBtn(joinParts(ex.parts))}</div></div>`;
+  <div class="ex-tr"><div class="romaji">${esc(ex.romaji || '')}</div><b>${esc(L(ex))}</b> ${speakBtn(joinParts(ex.parts), '🔊', '', SENTENCE_SPEED)}</div></div>`;
 
 function practiceButton(body, items, label) {
   const wrap = document.createElement('div');
@@ -85,7 +85,7 @@ async function structure(body) {
     ${d.compare.map(c => `<div class="card" style="margin-bottom:1rem">
       <div class="row"><span class="chip">${esc(t('basics.english'))}</span><b style="direction:ltr">${esc(c.en)}</b></div>
       ${document.documentElement.lang === 'ar' ? `<div class="row" style="margin-top:.3rem"><span class="chip">ع</span><b>${esc(c.ar)}</b></div>` : ''}
-      <div class="row" style="margin-top:.6rem"><span class="chip">${esc(t('basics.japanese'))}</span>${speakBtn(joinParts(c.parts))}</div>
+      <div class="row" style="margin-top:.6rem"><span class="chip">${esc(t('basics.japanese'))}</span>${speakBtn(joinParts(c.parts), '🔊', '', SENTENCE_SPEED)}</div>
       ${sentence(c.parts)}<div class="center romaji">${esc(c.romaji || '')}</div></div>`).join('')}`;
   bindSpeak(body);
 
@@ -101,13 +101,13 @@ async function structure(body) {
       stage.innerHTML = `<div class="sentence">${f.parts.map((p, j) => `<span class="part" data-k="${p.k}" lang="ja" style="${prev.has(p.t) ? 'animation:none' : `--i:0;box-shadow:0 0 0 3px var(--yellow)`}">${esc(p.t)}<small>${esc(t('kinds.' + p.k))}</small></span>`).join('')}</div>
         <div class="ex-tr"><div class="romaji">${esc(f.romaji || '')}</div><b>${esc(L(f))}</b></div>`;
       dots.innerHTML = b.frames.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('');
-      if (say) speak(joinParts(f.parts));
+      if (say) speak(joinParts(f.parts), { speed: SENTENCE_SPEED });
     };
     show(0);
     art.querySelector('[data-step]').onclick = () => { k = (k + 1) % b.frames.length; show(k, true); };
     art.querySelector('[data-play]').onclick = async () => {
       stop = false;
-      for (k = 0; k < b.frames.length && !stop; k++) { show(k); await speak(joinParts(b.frames[k].parts)); await sleep(500); }
+      for (k = 0; k < b.frames.length && !stop; k++) { show(k); await speak(joinParts(b.frames[k].parts), { speed: SENTENCE_SPEED }); await sleep(500); }
       k = b.frames.length - 1;
     };
   });
@@ -165,8 +165,9 @@ function numbers(body) {
     <p class="small muted" style="margin-top:.6rem">⭐ = ${esc(t('basics.numSpecial'))}</p>`;
   const inp = body.querySelector('[data-num]');
   const out = body.querySelector('[data-out]');
+  const value = () => Math.max(0, Math.min(99999999, Math.floor(+inp.value || 0)));
   const draw = () => {
-    const n = Math.max(0, Math.min(99999999, Math.floor(+inp.value || 0)));
+    const n = value();
     const parts = numberParts(n);
     out.innerHTML = `<div class="center" style="margin:.8rem 0"><div class="qjp" style="margin:.2rem 0">${jp(numberKana(n))} ${speakBtn(numberKana(n))}</div>
       <div class="muted">${esc(t('basics.numKanji'))}: <b lang="ja">${kanjiNumber(n)}</b></div></div>
@@ -174,7 +175,7 @@ function numbers(body) {
     bindSpeak(out);
   };
   inp.addEventListener('input', draw);
-  inp.addEventListener('keydown', e => { if (e.key === 'Enter') speak(numberKana(+inp.value || 0)); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') speak(numberKana(value())); });
   draw();
   body.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { speak(numberKana(+b.dataset.n)); inp.value = b.dataset.n; draw(); });
 

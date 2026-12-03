@@ -3,7 +3,7 @@ import { t } from '../i18n.js';
 import { esc, getJSON, shuffle, sample, pick, choices, smooth } from '../util.js';
 import * as store from '../store.js';
 import { speak, speakBtn, bindSpeak } from '../tts.js';
-import { modal } from '../components/ui.js';
+import { modal, toast } from '../components/ui.js';
 import { playStrokes } from '../components/stroke-player.js';
 import { runQuiz } from '../components/quiz.js';
 import { memoryGame, kanaRain } from '../games/index.js';
@@ -12,13 +12,14 @@ const ROW_KEY = 'jc.kanaRows';
 
 export async function renderKana(app, route) {
   const data = await getJSON('content/kana.json');
-  const script = route.query.get('s') === 'k' ? 'k' : 'h';
-  const group = ['basic', 'dakuten', 'yoon'].includes(route.query.get('g')) ? route.query.get('g') : 'basic';
+  let script = route.query.get('s') === 'k' ? 'k' : 'h';
+  let group = ['basic', 'dakuten', 'yoon'].includes(route.query.get('g')) ? route.query.get('g') : 'basic';
   let cleanup = null;
 
   // Flat list of every character in the chosen script.
-  const all = ['basic', 'dakuten', 'yoon'].flatMap(g => data[g].flatMap(row =>
+  const buildAll = () => ['basic', 'dakuten', 'yoon'].flatMap(g => data[g].flatMap(row =>
     row[script].map((ch, i) => ch && { ch, r: row.r[i], row: row.id, g }).filter(Boolean)));
+  let all = buildAll();
 
   const link = (s, g) => `#/kana?s=${s}&g=${g}`;
   app.innerHTML = `
@@ -26,16 +27,16 @@ export async function renderKana(app, route) {
       <div style="flex:1;min-width:260px"><h1>あ ${esc(t('kana.title'))}</h1><p class="muted">${esc(t('kana.intro'))}</p></div>
     </div>
     <div class="row" style="margin-bottom:1rem">
-      <div class="seg"><a class="btn small ${script === 'h' ? '' : 'secondary'}" href="${link('h', group)}">${esc(t('kana.hira'))} あ</a>
-        <a class="btn small ${script === 'k' ? '' : 'secondary'}" href="${link('k', group)}" style="margin-inline-start:.3rem">${esc(t('kana.kata'))} ア</a></div>
-      <div class="seg">${['basic', 'dakuten', 'yoon'].map(g => `<button class="${g === group ? 'on' : ''}" data-grp="${g}">${esc(t('kana.' + g))}</button>`).join('')}</div>
+      <div class="seg"><button class="btn small" data-script="h">${esc(t('kana.hira'))} あ</button>
+        <button class="btn small" data-script="k" style="margin-inline-start:.3rem">${esc(t('kana.kata'))} ア</button></div>
+      <div class="seg">${['basic', 'dakuten', 'yoon'].map(g => `<button data-grp="${g}">${esc(t('kana.' + g))}</button>`).join('')}</div>
     </div>
     <div class="grid" style="grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);align-items:start" data-cols>
       <div class="card">
-        <div class="kana-grid ${group === 'yoon' ? 'yoon' : ''}" data-grid></div>
+        <div class="kana-grid" data-grid></div>
         <p class="small muted" style="margin-top:.8rem">🟩 ${esc(t('kana.mastery'))}</p>
       </div>
-      <div class="card"><h3>💡 ${esc(t('kana.tips'))}</h3>
+      <div class="card" data-gloss-letters><h3>💡 ${esc(t('kana.tips'))}</h3>
         <div class="tip">${esc(t('kana.tip1'))}</div><div class="tip">${esc(t('kana.tip2'))}</div><div class="tip">${esc(t('kana.tip3'))}</div></div>
     </div>
     <section class="section" data-drills>
@@ -54,20 +55,37 @@ export async function renderKana(app, route) {
   if (innerWidth < 760) app.querySelector('[data-cols]').style.gridTemplateColumns = '1fr';
 
   // --- chart ---
+  // Switching script or group redraws only the chart (a running drill keeps going),
+  // and updates the address without a page change.
   const grid = app.querySelector('[data-grid]');
-  let n = 0;
-  grid.innerHTML = data[group].map(row => `<div class="rowlabel">${esc(row.id)}</div>${row[script].map((ch, i) => ch
-    ? `<button class="kcell" style="--i:${n++}" data-ch="${ch}" data-r="${row.r[i]}" data-m="${store.kanaMastery(ch) ?? ''}"><span class="k" lang="ja">${ch}</span><span class="r">${row.r[i]}</span><span class="m"></span></button>`
-    : '<span class="kcell empty"></span>').join('')}`).join('');
-  grid.querySelectorAll('.kcell[data-ch]').forEach(b => b.onclick = () => openChar(b.dataset.ch, b.dataset.r));
-  app.querySelectorAll('[data-grp]').forEach(b => b.onclick = () => { location.hash = link(script, b.dataset.grp); });
+  const drawChart = () => {
+    let n = 0;
+    grid.classList.toggle('yoon', group === 'yoon');
+    grid.innerHTML = data[group].map(row => `<div class="rowlabel">${esc(row.id)}</div>${row[script].map((ch, i) => ch
+      ? `<button class="kcell" style="--i:${n++}" data-ch="${ch}" data-r="${row.r[i]}" data-m="${store.kanaMastery(ch) ?? ''}"><span class="k" lang="ja">${ch}</span><span class="r">${row.r[i]}</span><span class="m"></span></button>`
+      : '<span class="kcell empty"></span>').join('')}`).join('');
+    grid.querySelectorAll('.kcell[data-ch]').forEach(b => b.onclick = () => openChar(b.dataset.ch, b.dataset.r));
+    app.querySelectorAll('[data-grp]').forEach(b => b.classList.toggle('on', b.dataset.grp === group));
+    app.querySelectorAll('[data-script]').forEach(b => b.classList.toggle('secondary', b.dataset.script !== script));
+    history.replaceState(null, '', link(script, group));
+  };
+  drawChart();
+  app.querySelectorAll('[data-grp]').forEach(b => b.onclick = () => { group = b.dataset.grp; drawChart(); });
+  app.querySelectorAll('[data-script]').forEach(b => b.onclick = () => {
+    if (b.dataset.script === script) return;
+    script = b.dataset.script; all = buildAll(); loadRows(); drawChart();
+  });
 
   // --- row picker ---
-  const rows = ['basic', 'dakuten', 'yoon'].flatMap(g => data[g].map(r => ({ id: `${g}:${r.id}`, label: r[script].find(Boolean) })));
-  let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(ROW_KEY + script) || 'null'); } catch { /* blocked or corrupt */ }
-  let chosen = new Set(Array.isArray(saved) ? saved : data.basic.slice(0, 5).map(r => `basic:${r.id}`));
+  let rows, chosen;
   const rowBox = app.querySelector('[data-rows]');
+  function loadRows() { // row labels and the saved choice depend on the script
+    rows = ['basic', 'dakuten', 'yoon'].flatMap(g => data[g].map(r => ({ id: `${g}:${r.id}`, label: r[script].find(Boolean) })));
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(ROW_KEY + script) || 'null'); } catch { /* blocked or corrupt */ }
+    chosen = new Set(Array.isArray(saved) ? saved : data.basic.slice(0, 5).map(r => `basic:${r.id}`));
+    if (rowBox.isConnected && typeof drawRows === 'function') drawRows();
+  }
   const drawRows = () => {
     rowBox.innerHTML = rows.map(r => `<label><input type="checkbox" value="${r.id}" ${chosen.has(r.id) ? 'checked' : ''}><span lang="ja">${r.label}</span></label>`).join('');
     rowBox.querySelectorAll('input').forEach(i => i.onchange = () => { i.checked ? chosen.add(i.value) : chosen.delete(i.value); save(); });
@@ -75,22 +93,28 @@ export async function renderKana(app, route) {
   const save = () => { try { localStorage.setItem(ROW_KEY + script, JSON.stringify([...chosen])); } catch { /* not saved */ } };
   app.querySelector('[data-all]').onclick = () => { chosen = new Set(rows.map(r => r.id)); save(); drawRows(); };
   app.querySelector('[data-none]').onclick = () => { chosen = new Set(); save(); drawRows(); };
-  drawRows();
+  loadRows(); drawRows();
+  // One kana per reading (じ/ぢ and ず/づ sound the same), from the chosen rows.
+  const byReading = list => { const seen = new Set(); return list.filter(k => !seen.has(k.r) && seen.add(k.r)); };
   const pool = () => {
-    const p = all.filter(k => chosen.has(`${k.g}:${k.row}`));
-    return p.length >= 4 ? p : all.filter(k => k.g === 'basic').slice(0, 15);
+    const p = byReading(all.filter(k => chosen.has(`${k.g}:${k.row}`)));
+    if (p.length >= 4) return p;
+    toast(t('kana.pickMore'));
+    app.querySelector('[data-rows]')?.scrollIntoView({ behavior: smooth(), block: 'center' });
+    return null;
   };
 
   // --- drills ---
   const stage = app.querySelector('[data-stage]');
   const record = (item, ok) => { if (item._ch) store.recordKana(item._ch, ok); };
   const startDrill = kind => {
+    const P = kind === 'twins' ? all : pool();
+    if (!P) return;
     cleanup?.();
-    const P = pool();
-    const twins = data.confusable[script].flat().map(ch => all.find(k => k.ch === ch)).filter(Boolean);
+    const twins = [...new Set(data.confusable[script].flat())].map(ch => all.find(k => k.ch === ch)).filter(Boolean);
     const items = (kind === 'twins' ? sample(twins, Math.min(12, twins.length)) : sample(P, Math.min(15, P.length))).map(k => {
       if (kind === 'read') {
-        const c = choices(k, P.length >= 4 ? P : all, 4, x => x.r);
+        const c = choices(k, P, 4, x => x.r);
         const q = t('quiz.whichRomaji');
         return { type: 'mc', prompt: { en: q, ar: q }, jp: k.ch, say: k.ch, options: c.options.map(o => ({ en: o.r, ar: o.r })), answer: c.answer, _ch: k.ch };
       }
@@ -101,7 +125,7 @@ export async function renderKana(app, route) {
         const q = t('quiz.whichKana', { r: k.r });
         return { type: 'mc', prompt: { en: q, ar: q }, options: opts.map(o => o.ch), answer: opts.indexOf(k), _ch: k.ch };
       }
-      const c = choices(k, P.length >= 4 ? P : all, 4, x => x.ch);
+      const c = choices(k, P, 4, x => x.r); // distinct readings, so only one answer fits
       if (kind === 'listen') return { type: 'listen', say: k.ch, options: c.options.map(o => o.ch), answer: c.answer, _ch: k.ch };
       const q = t('quiz.whichKana', { r: k.r });
       return { type: 'mc', prompt: { en: q, ar: q }, options: c.options.map(o => o.ch), answer: c.answer, _ch: k.ch };
@@ -113,12 +137,14 @@ export async function renderKana(app, route) {
   app.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {
     const d = b.dataset.d;
     if (d === 'memory') {
+      const P = pool(); if (!P) return;
       cleanup?.();
-      cleanup = memoryGame(stage, { pairs: sample(pool(), 8).map(k => ({ a: k.ch, b: k.r, say: k.ch })) });
+      cleanup = memoryGame(stage, { pairs: sample(P, 8).map(k => ({ a: k.ch, b: k.r, say: k.ch })) });
       stage.scrollIntoView({ behavior: smooth() });
     } else if (d === 'rain') {
+      const P = pool(); if (!P) return;
       cleanup?.();
-      cleanup = kanaRain(stage, { pool: pool() });
+      cleanup = kanaRain(stage, { pool: P, onEnd: refreshMastery });
       stage.scrollIntoView({ behavior: smooth() });
     } else startDrill(d);
   });

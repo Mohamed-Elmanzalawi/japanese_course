@@ -164,7 +164,8 @@
     "tips": "Tips",
     "tip1": "Dakuten (゛) makes sounds voiced: か ka → が ga. Handakuten (゜) turns h into p: は ha → ぱ pa.",
     "tip2": "Small ゃゅょ combine with an i-row kana: き + ゃ = きゃ kya.",
-    "tip3": "A small っ doubles the next consonant: きって kitte. In katakana, ー makes a vowel long: コーヒー kōhī."
+    "tip3": "A small っ doubles the next consonant: きって kitte. In katakana, ー makes a vowel long: コーヒー kōhī.",
+    "pickMore": "Pick at least 4 kana: tick more rows above."
   },
   "review": {
     "title": "Spaced review",
@@ -319,5 +320,14 @@
     "verbs": "Verbs",
     "adverbs": "Adverbs",
     "suffixes": "Suffixes"
+  },
+  "gloss": {
+    "title": "Word help",
+    "close": "Close",
+    "particle": "particle",
+    "letterH": "a hiragana letter",
+    "letterK": "a katakana letter",
+    "missing": "Couldn't load the meaning. Check your connection.",
+    "unknown": "No meaning saved for this word yet."
   }
 }

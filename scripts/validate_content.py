@@ -2,7 +2,9 @@
 
 Checks: required fields, en+ar on every bilingual text, unique vocab ids,
 answer indexes in range, one blank per fill item, romaji present, UI string
-keys identical in en.json and ar.json.
+keys identical in en.json and ar.json, and a glossary meaning for every
+Japanese word shown inside English/Arabic text (python3 scripts/validate_content.py --gloss
+prints how each one is looked up).
 """
 import json
 import pathlib
@@ -10,6 +12,8 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "site"
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import glossary_lib  # noqa: E402
 errors = []
 
 
@@ -76,6 +80,8 @@ def check_item(item, where):
         tiles = item.get("tiles")
         if not isinstance(tiles, list) or not 2 <= len(tiles) <= 8:
             err(where, "order needs 2–8 tiles")
+        if "free" in item and (item["free"] is not True or not isinstance(tiles, list) or len(tiles) < 3):
+            err(where, '"free" must be true and needs 3+ tiles (the last tile, the verb, stays last)')
         bi(item, where)
     elif typ == "type":
         bi(item.get("prompt"), where + ".prompt")
@@ -207,6 +213,31 @@ def leaves(d, p=""):
             yield p + k, v
 
 
+def check_glossary(show=False):
+    where = "content/glossary.json"
+    gloss = json.loads((ROOT / where).read_text(encoding="utf-8"))
+    for k, e in gloss.items():
+        if k.startswith("_"):
+            continue
+        if not isinstance(e, dict) or not e.get("romaji") or not isinstance(e.get("en"), str) or not isinstance(e.get("ar"), str):
+            err(f"{where}:{k}", "needs romaji, en and ar")
+            continue
+        egyptian(e["ar"], f"{where}:{k}")
+        if re.search(r"[\u3400-\u9FFF々]", k) and not e.get("kana"):
+            err(f"{where}:{k}", "has kanji: add its reading as kana")
+        if "alone" in e and e["alone"] is not True:
+            err(f"{where}:{k}", '"alone" must be true')
+        if "say" in e and not (e["say"] is False or isinstance(e["say"], str)):
+            err(f"{where}:{k}", '"say" must be false or the kana to read')
+    lookup = glossary_lib.load()
+    for s, at in sorted(glossary_lib.prose_snippets().items(), key=lambda x: (len(x[0]), x[0])):
+        r = glossary_lib.resolve(s, *lookup)
+        if r is None:
+            err(at, f"Japanese {s!r} has no meaning: add it to content/glossary.json")
+        elif show:
+            print(f"{s:<14} = " + " + ".join(e["w"] for e in r) + "   · " + " / ".join(e["en"] if "en" in e else "letter" for e in r))
+
+
 def main():
     load_characters()
     CATS.update(json.loads((ROOT / "i18n/en.json").read_text(encoding="utf-8")).get("vocabCat", {}))
@@ -228,6 +259,7 @@ def main():
     if diff:
         err("i18n", f"key mismatch: {sorted(diff)}")
     json.loads((ROOT / "content/kana.json").read_text(encoding="utf-8"))
+    check_glossary(show="--gloss" in sys.argv)
     if errors:
         print("\n".join(errors))
         print(f"\n✗ {len(errors)} problem(s)")

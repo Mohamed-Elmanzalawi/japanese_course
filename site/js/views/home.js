@@ -31,7 +31,7 @@ export async function renderHome(app) {
   const { html: map, firstOpen } = await courseMap();
   const due = store.srsDue().length;
   const floating = 'あいうえおかきくけこさしすアイウエオ日本語'.split('').slice(0, 14).map((c, i) =>
-    `<span class="float-kana" style="left:${(i * 37) % 95}%;top:${(i * 53) % 85}%;font-size:${1.4 + (i % 4) * .6}rem;animation-delay:${-i * .7}s">${c}</span>`).join('');
+    `<span class="float-kana" aria-hidden="true" style="left:${(i * 37) % 95}%;top:${(i * 53) % 85}%;font-size:${1.4 + (i % 4) * .6}rem;animation-delay:${-i * .7}s">${c}</span>`).join('');
   app.innerHTML = `
     <section class="hero">
       ${floating}

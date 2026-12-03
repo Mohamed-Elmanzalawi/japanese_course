@@ -38,6 +38,8 @@ export function toHiragana(input) {
   let i = 0;
   while (i < s.length) {
     const c = s[i];
+    // Hepburn "tch" → っち (kotchi, matcha)
+    if (c === 't' && s[i + 1] === 'c' && s[i + 2] === 'h') { out += 'っ'; i++; continue; }
     // double consonant → っ
     if (i + 1 < s.length && c === s[i + 1] && /[bcdfghjklmpqrstvwxyz]/.test(c) && c !== 'n') {
       out += 'っ'; i++; continue;
@@ -64,9 +66,9 @@ export function toHiragana(input) {
   return out;
 }
 
-/** Final conversion: a trailing single n also becomes ん. */
+/** Final conversion: a trailing single n also becomes ん ("sumimasen" and "sumimasenn" both work). */
 export function toHiraganaFinal(input) {
-  return toHiragana(input.trim().replace(/n$/i, 'nn'));
+  return toHiragana(input.trim().replace(/(^|[^n])n$/i, '$1nn'));
 }
 
 /** Hiragana ↔ katakana helpers. */
@@ -82,5 +84,31 @@ export function normalizeKana(s) {
   return toHira(String(s))
     .replace(/[\s、。，．,.!?！？～〜「」・]/g, '')
     .replace(/(.)ー/g, (_, k) => k + (VOWEL_OF[k] || ''))
-    .replace(/は/g, 'わ').replace(/へ/g, 'え').replace(/を/g, 'お');
+    .replace(/は/g, 'わ').replace(/へ/g, 'え').replace(/を/g, 'お')
+    .replace(/ぢ/g, 'じ').replace(/づ/g, 'ず'); // same sound
+}
+
+// Kana → romaji (wāpuro style like the lessons: がっこう → gakkou, を → o).
+const ROMA = {};
+for (const [r, k] of Object.entries(BASE)) if (/^[a-z]+$/.test(r) && !(k in ROMA)) ROMA[k] = r;
+Object.assign(ROMA, { し: 'shi', ち: 'chi', つ: 'tsu', ふ: 'fu', じ: 'ji', ぢ: 'ji', づ: 'zu', を: 'o', ん: 'n',
+  しゃ: 'sha', しゅ: 'shu', しょ: 'sho', ちゃ: 'cha', ちゅ: 'chu', ちょ: 'cho', じゃ: 'ja', じゅ: 'ju', じょ: 'jo' });
+
+export function toRomaji(kana) {
+  const s = toHira(String(kana));
+  const parts = [];
+  for (let i = 0; i < s.length; i++) {
+    const two = s.slice(i, i + 2);
+    if (two.length === 2 && ROMA[two]) { parts.push(ROMA[two]); i++; continue; }
+    parts.push(s[i] === 'ー' || s[i] === 'っ' ? s[i] : (ROMA[s[i]] ?? s[i]));
+  }
+  let out = '';
+  parts.forEach((p, i) => {
+    const next = parts[i + 1] || '';
+    if (p === 'っ') out += next.startsWith('ch') ? 't' : (/^[a-z]/.test(next) ? next[0] : '');
+    else if (p === 'ー') out += out.match(/[aeiou]$/)?.[0] || '';
+    else if (p === 'n' && /^[aeiouy]/.test(next)) out += "n'";
+    else out += p;
+  });
+  return out;
 }

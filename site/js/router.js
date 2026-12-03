@@ -1,4 +1,5 @@
 import { stopSpeech } from './tts.js';
+import { closeAllModals } from './components/ui.js';
 import { t } from './i18n.js';
 import { esc } from './util.js';
 
@@ -31,7 +32,9 @@ export function loadErrorView(app, e) {
   app.querySelector('[data-retry]').onclick = () => render();
 }
 
+let renderId = 0;
 export async function render() {
+  const id = ++renderId;
   let r;
   try { r = parse(); } catch { r = { name: '?', parts: [], query: new URLSearchParams() }; } // malformed %-escape
   const app = document.getElementById('app');
@@ -39,14 +42,23 @@ export async function render() {
   cleanup = null;
   document.body.dataset.busy = '';
   stopSpeech();
+  closeAllModals(); // pop-ups belong to the page being left
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === r.name));
   const view = routes.get(r.name) || notFound;
   app.classList.remove('page-enter'); void app.offsetWidth; app.classList.add('page-enter');
+  // Each render draws into its own box. If the learner moves on while this page is
+  // still loading, the newer page replaces the box, and this late one is thrown away.
+  const page = document.createElement('div');
+  page.className = 'page';
+  app.replaceChildren(page);
+  let stop;
   try {
-    cleanup = await view(app, r);
+    stop = await view(page, r);
   } catch (e) {
-    loadErrorView(app, e);
+    if (id === renderId) loadErrorView(page, e);
   }
+  if (id !== renderId) { if (typeof stop === 'function') { try { stop(); } catch {} } return; }
+  cleanup = stop;
 }
 
 // After moving to another page, put keyboard / screen-reader focus on its heading.

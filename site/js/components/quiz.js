@@ -98,7 +98,8 @@ export function runQuiz(root, items, opts = {}) {
   }
 
   function onKey(e) {
-    if (e.target.tagName === 'INPUT') return;
+    // only while this quiz is on screen, not while typing or behind a dialog
+    if (!stage.isConnected || document.querySelector('.modal-back') || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     const nextBtn = stage.querySelector('[data-next]');
     if (e.key === 'Enter' && nextBtn) { e.preventDefault(); nextBtn.click(); return; }
     const n = parseInt(e.key, 10);
@@ -205,8 +206,12 @@ export function renderItem(card, item, done) {
         line.innerHTML = ''; chosen.length = 0; pool.querySelectorAll('.tile').forEach(x => x.classList.remove('used')); check.disabled = true;
       };
       check.onclick = () => {
-        const got = [...line.children].map(c => c.textContent).join('');
-        const ok = got === item.tiles.join('');
+        const order = [...line.children].map(c => c.textContent);
+        const got = order.join('');
+        // "free" items: the verb (last tile) stays last; the pieces before it may come in any order
+        const sorted = a => [...a].sort().join('|');
+        const ok = got === item.tiles.join('') || (!!item.free && order.at(-1) === item.tiles.at(-1)
+          && sorted(order.slice(0, -1)) === sorted(item.tiles.slice(0, -1)));
         check.dataset.locked = '1'; check.disabled = true;
         line.style.borderColor = ok ? 'var(--green)' : 'var(--red)';
         line.classList.add(ok ? 'pop' : 'shake'); line.style.animation = ok ? 'pop .4s' : 'shake .45s';

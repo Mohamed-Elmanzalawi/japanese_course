@@ -11,11 +11,14 @@ function under10000(n) {
   return s;
 }
 
+// Before まん, a leading 1000 is いっせん (10,000,000 = いっせんまん).
+const manKana = m => (Math.floor(m / 1000) === 1 ? 'いっ' : '') + under10000(m) + 'まん';
+
 /** 0–99,999,999 in hiragana. */
 export function numberKana(n) {
   if (n === 0) return 'ゼロ';
   const man = Math.floor(n / 10000), rest = n % 10000;
-  return (man ? under10000(man) + 'まん' : '') + under10000(rest);
+  return (man ? manKana(man) : '') + under10000(rest);
 }
 
 export const priceKana = n => numberKana(n) + 'えん';
@@ -58,7 +61,8 @@ function kanjiUnder10000(n) {
 export function kanjiNumber(n) {
   if (n === 0) return '〇';
   const man = Math.floor(n / 10000), rest = n % 10000;
-  return (man ? kanjiUnder10000(man) + '万' : '') + kanjiUnder10000(rest);
+  // 一千万 rather than 千万 for 10,000,000+
+  return (man ? (Math.floor(man / 1000) === 1 ? '一' : '') + kanjiUnder10000(man) + '万' : '') + kanjiUnder10000(rest);
 }
 
 /** Break a number into spoken chunks for the number builder: [{kana, place, special}] */
@@ -66,7 +70,7 @@ export function numberParts(n) {
   if (n === 0) return [{ kana: 'ゼロ', place: 'one', special: false }];
   const out = [];
   const man = Math.floor(n / 10000), rest = n % 10000;
-  if (man) out.push({ kana: under10000(man) + 'まん', place: 'man', special: false });
+  if (man) out.push({ kana: manKana(man), place: 'man', special: false });
   const sen = Math.floor(rest / 1000), hyaku = Math.floor(rest / 100) % 10, juu = Math.floor(rest / 10) % 10, one = rest % 10;
   if (sen) out.push({ kana: under10000(sen * 1000), place: 'sen', special: [1, 3, 8].includes(sen) });
   if (hyaku) out.push({ kana: under10000(hyaku * 100), place: 'hyaku', special: [1, 3, 6, 8].includes(hyaku) });

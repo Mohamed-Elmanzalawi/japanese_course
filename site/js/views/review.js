@@ -58,8 +58,10 @@ function session(app, words) {
     app.querySelector('[data-show]').onclick = () => {
       app.querySelector('[data-ans]').classList.remove('hidden');
       app.querySelector('[data-btns]').innerHTML = `<button class="btn secondary" data-no>😅 ${esc(t('review.forgot'))}</button><button class="btn teal" data-yes>😊 ${esc(t('review.knew'))}</button>`;
-      app.querySelector('[data-no]').onclick = () => { store.srsGrade(v.id, false); i++; show(); };
-      app.querySelector('[data-yes]').onclick = e => { store.srsGrade(v.id, true); store.addXP(3); xpFloat(3, e.target); i++; setTimeout(show, 250); };
+      // grade once per card, even on a double click
+      const lock = () => app.querySelectorAll('[data-btns] button').forEach(b => { b.disabled = true; });
+      app.querySelector('[data-no]').onclick = () => { lock(); store.srsGrade(v.id, false); i++; show(); };
+      app.querySelector('[data-yes]').onclick = e => { lock(); store.srsGrade(v.id, true); store.addXP(3); xpFloat(3, e.target); i++; setTimeout(show, 250); };
     };
   };
   show();

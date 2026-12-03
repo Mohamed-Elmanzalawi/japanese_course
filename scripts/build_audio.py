@@ -28,6 +28,9 @@ import sys
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import glossary_lib  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 AUDIO = SITE / "audio"
@@ -79,7 +82,8 @@ def number_kana(n):
     if n == 0:
         return "ゼロ"
     man, rest = n // 10000, n % 10000
-    return (_under10000(man) + "まん" if man else "") + _under10000(rest)
+    lead = "いっ" if man // 1000 == 1 else ""  # 10,000,000 = いっせんまん
+    return (lead + _under10000(man) + "まん" if man else "") + _under10000(rest)
 
 
 HOURS = ["", "いちじ", "にじ", "さんじ", "よじ", "ごじ", "ろくじ", "しちじ", "はちじ", "くじ", "じゅうじ", "じゅういちじ", "じゅうにじ"]
@@ -196,6 +200,13 @@ def collect():
             if x <= 99999:
                 add(number_kana(x) + "えん")
     add(TEST_PHRASE)
+    # tap-a-word glossary: Japanese inside English/Arabic explanations
+    lookup = glossary_lib.load()
+    for s in glossary_lib.prose_snippets():
+        entries = glossary_lib.resolve(s, *lookup)
+        said = entries and glossary_lib.say_text(s, entries)
+        if said:
+            add(said)
 
     # ---- Basics: sentence structure & particles ----
     st = json.loads((SITE / "content/basics/structure.json").read_text(encoding="utf-8"))

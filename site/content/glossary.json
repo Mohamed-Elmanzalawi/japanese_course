@@ -1,0 +1,498 @@
+{
+ "_about": "Meanings for Japanese words that appear inside English/Arabic text. See docs/CONTENT_FORMAT.md (Glossary).",
+ "っ": {
+  "romaji": "(small tsu)",
+  "en": "small tsu: doubles the next consonant (きって kitte)",
+  "ar": "تسو صغيرة: بتدبّل الحرف الساكن اللي بعدها (きって kitte)",
+  "say": false
+ },
+ "ゃ": {
+  "romaji": "(small ya)",
+  "en": "small ya: joins an i-row kana (き + ゃ = きゃ kya)",
+  "ar": "يا صغيرة: بتتلزق في حرف من صف الـ i (き + ゃ = きゃ kya)",
+  "say": false
+ },
+ "ゃゅょ": {
+  "romaji": "(small ya, yu, yo)",
+  "en": "small ya, yu, yo: they join an i-row kana",
+  "ar": "يا، يو، يو صغيرين: بيتلزقوا في حرف من صف الـ i",
+  "say": false
+ },
+ "゛": {
+  "romaji": "(dakuten)",
+  "en": "dakuten: two dots that make the sound voiced (か ka becomes が ga)",
+  "ar": "داكوتن: نقطتين بيخلّوا الصوت تقيل (か ka تبقى が ga)",
+  "say": false
+ },
+ "゜": {
+  "romaji": "(handakuten)",
+  "en": "handakuten: a small circle that turns h into p (は ha becomes ぱ pa)",
+  "ar": "هانداكوتن: دايرة صغيرة بتحوّل الـ h لـ p (は ha تبقى ぱ pa)",
+  "say": false
+ },
+ "゛゜": {
+  "romaji": "(dakuten, handakuten)",
+  "en": "the two marks that change a sound: two dots and a small circle",
+  "ar": "العلامتين اللي بيغيّروا الصوت: نقطتين ودايرة صغيرة",
+  "say": false
+ },
+ "ー": {
+  "romaji": "(long vowel mark)",
+  "en": "long-vowel mark (katakana): stretches the vowel before it",
+  "ar": "علامة المد (في الكاتاكانا): بتطوّل الحرف المتحرك اللي قبلها",
+  "say": false
+ },
+ "いる": {
+  "romaji": "iru",
+  "en": "the ending -iru (many る-verbs end like this)",
+  "ar": "النهاية -iru (أفعال る كتير بتخلص كده)"
+ },
+ "える": {
+  "romaji": "eru",
+  "en": "the ending -eru (many る-verbs end like this)",
+  "ar": "النهاية -eru (أفعال る كتير بتخلص كده)"
+ },
+ "です": {
+  "romaji": "desu",
+  "en": "is / am / are (polite, at the end of a sentence)",
+  "ar": "هو / يبقى (بأدب، في آخر الجملة)"
+ },
+ "ですか": {
+  "romaji": "desu ka",
+  "en": "is it …? (polite question)",
+  "ar": "… ده؟ (سؤال بأدب)"
+ },
+ "ます": {
+  "romaji": "masu",
+  "en": "polite verb ending: do / will do",
+  "ar": "نهاية الفعل المؤدبة: بعمل / هعمل"
+ },
+ "ません": {
+  "romaji": "masen",
+  "en": "polite negative verb ending: don't / won't",
+  "ar": "نهاية الفعل المنفية بأدب: مش بعمل / مش هعمل"
+ },
+ "ませんか": {
+  "romaji": "masen ka",
+  "en": "won't you …? (a polite invitation)",
+  "ar": "تحب …؟ (عزومة بأدب)"
+ },
+ "てください": {
+  "romaji": "te kudasai",
+  "en": "please do … (a polite request)",
+  "ar": "لو سمحت اعمل … (طلب بأدب)"
+ },
+ "おねがいします": {
+  "romaji": "onegaishimasu",
+  "en": "please (when asking for something)",
+  "ar": "لو سمحت / من فضلك (لما تطلب حاجة)"
+ },
+ "じゃないです": {
+  "romaji": "ja nai desu",
+  "en": "is not (polite)",
+  "ar": "مش … (بأدب)"
+ },
+ "じゃありません": {
+  "romaji": "ja arimasen",
+  "en": "is not (more formal)",
+  "ar": "مش … (رسمي أكتر)"
+ },
+ "ではありません": {
+  "romaji": "dewa arimasen",
+  "en": "is not (very formal)",
+  "ar": "مش … (رسمي أوي)"
+ },
+ "あまり〜ません": {
+  "romaji": "amari … masen",
+  "en": "not much / not often (with a negative verb)",
+  "ar": "مش كتير / مش أوي (مع فعل منفي)",
+  "say": false
+ },
+ "ぜんぜん〜ません": {
+  "romaji": "zenzen … masen",
+  "en": "not at all / never (with a negative verb)",
+  "ar": "خالص / أبدًا (مع فعل منفي)",
+  "say": false
+ },
+ "ございます": {
+  "romaji": "gozaimasu",
+  "en": "an extra polite ending (as in おはようございます)",
+  "ar": "إضافة بتخلّي الكلام مؤدب أكتر (زي おはようございます)"
+ },
+ "なさい": {
+  "romaji": "nasai",
+  "en": "an ending that makes it polite (as in おやすみなさい)",
+  "ar": "نهاية بتخلّي الكلام مؤدب (زي おやすみなさい)"
+ },
+ "なに": {
+  "romaji": "nani",
+  "en": "what",
+  "ar": "إيه"
+ },
+ "なん": {
+  "romaji": "nan",
+  "en": "what (form of なに used before です, counters and d/t/n sounds)",
+  "ar": "إيه (شكل تاني لـ なに قبل です والعدّ)"
+ },
+ "ええ": {
+  "romaji": "ee",
+  "en": "yes (softer, in conversation)",
+  "ar": "آه / أيوه (أخف من はい)"
+ },
+ "そうです": {
+  "romaji": "sou desu",
+  "en": "that's right",
+  "ar": "أيوه، مظبوط"
+ },
+ "いいですね": {
+  "romaji": "ii desu ne",
+  "en": "that sounds good!",
+  "ar": "حلو أوي! فكرة حلوة!"
+ },
+ "またね": {
+  "romaji": "mata ne",
+  "en": "see you!",
+  "ar": "نشوفك! سلام!"
+ },
+ "じゃあね": {
+  "romaji": "jaa ne",
+  "en": "bye! see you",
+  "ar": "يلا سلام!"
+ },
+ "すごい": {
+  "romaji": "sugoi",
+  "en": "amazing!",
+  "ar": "جامد!"
+ },
+ "やった": {
+  "romaji": "yatta",
+  "en": "yay! I did it!",
+  "ar": "هيه! عملتها!"
+ },
+ "べんきょう": {
+  "romaji": "benkyou",
+  "en": "study (the noun)",
+  "ar": "مذاكرة"
+ },
+ "きって": {
+  "romaji": "kitte",
+  "en": "postage stamp",
+  "ar": "طابع بوستة"
+ },
+ "コンビニ": {
+  "romaji": "konbini",
+  "en": "convenience store (open 24 hours)",
+  "ar": "محل بقالة صغير فاتح ٢٤ ساعة"
+ },
+ "税込": {
+  "kana": "ぜいこみ",
+  "romaji": "zeikomi",
+  "en": "tax included",
+  "ar": "شامل الضريبة"
+ },
+ "税抜": {
+  "kana": "ぜいぬき",
+  "romaji": "zeinuki",
+  "en": "before tax (tax not included)",
+  "ar": "من غير الضريبة"
+ },
+ "曜日": {
+  "kana": "ようび",
+  "romaji": "youbi",
+  "en": "day of the week (in day names)",
+  "ar": "يوم من أيام الأسبوع (في أسامي الأيام)"
+ },
+ "ようび": {
+  "romaji": "youbi",
+  "en": "day of the week (in day names)",
+  "ar": "يوم من أيام الأسبوع (في أسامي الأيام)"
+ },
+ "ユイさん": {
+  "romaji": "yui san",
+  "en": "Yui (さん = Mr./Ms.)",
+  "ar": "يوي (さん يعني أستاذ/أستاذة)"
+ },
+ "ケンさん": {
+  "romaji": "ken san",
+  "en": "Ken (さん = Mr./Ms.)",
+  "ar": "كين (さん يعني أستاذ/أستاذة)"
+ },
+ "オマルさん": {
+  "romaji": "omaru san",
+  "en": "Omar (さん = Mr./Ms.)",
+  "ar": "عمر (さん يعني أستاذ/أستاذة)"
+ },
+ "リナさん": {
+  "romaji": "rina san",
+  "en": "Lina (さん = Mr./Ms.)",
+  "ar": "لينا (さん يعني أستاذ/أستاذة)"
+ },
+ "オマルです": {
+  "romaji": "omaru desu",
+  "en": "I'm Omar.",
+  "ar": "أنا عمر."
+ },
+ "オマルさんです": {
+  "romaji": "omaru san desu",
+  "en": "\"I'm Mr. Omar\" (never say this about yourself!)",
+  "ar": "«أنا الأستاذ عمر» (متقولهاش عن نفسك أبدًا!)"
+ },
+ "さくらだいがく": {
+  "romaji": "sakura daigaku",
+  "en": "Sakura University (the school in our lessons)",
+  "ar": "جامعة ساكورا (الجامعة اللي في دروسنا)"
+ },
+ "なんさいですか": {
+  "romaji": "nansai desu ka",
+  "en": "how old are you?",
+  "ar": "عندك كام سنة؟"
+ },
+ "しち": {
+  "romaji": "shichi",
+  "en": "seven (the other reading)",
+  "ar": "سبعة (القراية التانية)"
+ },
+ "にじゅう": {
+  "romaji": "nijuu",
+  "en": "twenty",
+  "ar": "عشرين"
+ },
+ "万": {
+  "kana": "まん",
+  "romaji": "man",
+  "en": "ten thousand",
+  "ar": "عشرة آلاف"
+ },
+ "まん": {
+  "romaji": "man",
+  "en": "ten thousand",
+  "ar": "عشرة آلاف"
+ },
+ "いちまん": {
+  "romaji": "ichiman",
+  "en": "ten thousand",
+  "ar": "عشرة آلاف"
+ },
+ "にまん": {
+  "romaji": "niman",
+  "en": "twenty thousand",
+  "ar": "عشرين ألف"
+ },
+ "じゅうまん": {
+  "romaji": "juuman",
+  "en": "one hundred thousand",
+  "ar": "مية ألف"
+ },
+ "いっせん": {
+  "romaji": "issen",
+  "en": "one thousand (only inside big numbers; alone it's せん)",
+  "ar": "ألف (بس جوه الأرقام الكبيرة؛ لوحده بنقول せん)"
+ },
+ "さんぜん": {
+  "romaji": "sanzen",
+  "en": "three thousand",
+  "ar": "تلات تلاف"
+ },
+ "はっせん": {
+  "romaji": "hassen",
+  "en": "eight thousand",
+  "ar": "تمن تلاف"
+ },
+ "さんびゃく": {
+  "romaji": "sanbyaku",
+  "en": "three hundred",
+  "ar": "تلتمية"
+ },
+ "ろっぴゃく": {
+  "romaji": "roppyaku",
+  "en": "six hundred",
+  "ar": "ستمية"
+ },
+ "はっぴゃく": {
+  "romaji": "happyaku",
+  "en": "eight hundred",
+  "ar": "تمنمية"
+ },
+ "いちじ": {
+  "romaji": "ichiji",
+  "en": "one o'clock",
+  "ar": "الساعة واحدة"
+ },
+ "にじ": {
+  "romaji": "niji",
+  "en": "two o'clock",
+  "ar": "الساعة اتنين"
+ },
+ "さんじ": {
+  "romaji": "sanji",
+  "en": "three o'clock",
+  "ar": "الساعة تلاتة"
+ },
+ "よじ": {
+  "romaji": "yoji",
+  "en": "four o'clock",
+  "ar": "الساعة أربعة"
+ },
+ "ごじ": {
+  "romaji": "goji",
+  "en": "five o'clock",
+  "ar": "الساعة خمسة"
+ },
+ "ろくじ": {
+  "romaji": "rokuji",
+  "en": "six o'clock",
+  "ar": "الساعة ستة"
+ },
+ "しちじ": {
+  "romaji": "shichiji",
+  "en": "seven o'clock",
+  "ar": "الساعة سبعة"
+ },
+ "はちじ": {
+  "romaji": "hachiji",
+  "en": "eight o'clock",
+  "ar": "الساعة تمانية"
+ },
+ "くじ": {
+  "romaji": "kuji",
+  "en": "nine o'clock",
+  "ar": "الساعة تسعة"
+ },
+ "じゅうじ": {
+  "romaji": "juuji",
+  "en": "ten o'clock",
+  "ar": "الساعة عشرة"
+ },
+ "じゅういちじ": {
+  "romaji": "juuichiji",
+  "en": "eleven o'clock",
+  "ar": "الساعة حداشر"
+ },
+ "じゅうにじ": {
+  "romaji": "juuniji",
+  "en": "twelve o'clock",
+  "ar": "الساعة اتناشر"
+ },
+ "ふん": {
+  "romaji": "fun",
+  "en": "minute(s)",
+  "ar": "دقيقة"
+ },
+ "ぷん": {
+  "romaji": "pun",
+  "en": "minute(s) (after 1, 3, 4, 6, 8, 10)",
+  "ar": "دقيقة (بعد ١، ٣، ٤، ٦، ٨، ١٠)"
+ },
+ "いっぷん": {
+  "romaji": "ippun",
+  "en": "one minute",
+  "ar": "دقيقة واحدة"
+ },
+ "さんぷん": {
+  "romaji": "sanpun",
+  "en": "three minutes",
+  "ar": "تلات دقايق"
+ },
+ "よんぷん": {
+  "romaji": "yonpun",
+  "en": "four minutes",
+  "ar": "أربع دقايق"
+ },
+ "ごふん": {
+  "romaji": "gofun",
+  "en": "five minutes",
+  "ar": "خمس دقايق"
+ },
+ "ろっぷん": {
+  "romaji": "roppun",
+  "en": "six minutes",
+  "ar": "ست دقايق"
+ },
+ "はっぷん": {
+  "romaji": "happun",
+  "en": "eight minutes",
+  "ar": "تمن دقايق"
+ },
+ "じゅっぷん": {
+  "romaji": "juppun",
+  "en": "ten minutes",
+  "ar": "عشر دقايق"
+ },
+ "にじゅっぷん": {
+  "romaji": "nijuppun",
+  "en": "twenty minutes",
+  "ar": "عشرين دقيقة"
+ },
+ "にち": {
+  "romaji": "nichi",
+  "en": "day (in dates)",
+  "ar": "يوم (في التاريخ)"
+ },
+ "月": {
+  "kana": "がつ",
+  "romaji": "gatsu",
+  "en": "month (in month names)",
+  "ar": "شهر (في أسامي الشهور)"
+ },
+ "がつ": {
+  "romaji": "gatsu",
+  "en": "month (in month names)",
+  "ar": "شهر (في أسامي الشهور)"
+ },
+ "しがつ": {
+  "romaji": "shigatsu",
+  "en": "April",
+  "ar": "أبريل"
+ },
+ "しちがつ": {
+  "romaji": "shichigatsu",
+  "en": "July",
+  "ar": "يوليو"
+ },
+ "くがつ": {
+  "romaji": "kugatsu",
+  "en": "September",
+  "ar": "سبتمبر"
+ },
+ "いっさい": {
+  "romaji": "issai",
+  "en": "one year old",
+  "ar": "عنده سنة"
+ },
+ "はっさい": {
+  "romaji": "hassai",
+  "en": "eight years old",
+  "ar": "عنده تمن سنين"
+ },
+ "じゅっさい": {
+  "romaji": "jussai",
+  "en": "ten years old",
+  "ar": "عنده عشر سنين"
+ },
+ "じゅうはっさい": {
+  "romaji": "juuhassai",
+  "en": "eighteen years old",
+  "ar": "عنده تمنتاشر سنة"
+ },
+ "にじゅういっさい": {
+  "romaji": "nijuuissai",
+  "en": "twenty-one years old",
+  "ar": "عنده واحد وعشرين سنة"
+ },
+ "〜さん": {
+  "romaji": "san",
+  "en": "Mr. / Ms. (after someone else's name)",
+  "ar": "أستاذ / أستاذة (بعد اسم حد تاني)"
+ },
+ "〜ご": {
+  "romaji": "go",
+  "en": "… language (after a country: にほんご = Japanese)",
+  "ar": "لغة … (بعد اسم البلد: にほんご = ياباني)"
+ },
+ "さん": {
+  "romaji": "san",
+  "en": "Mr. / Ms. (after someone else's name)",
+  "ar": "أستاذ / أستاذة (بعد اسم حد تاني)",
+  "alone": true
+ }
+}

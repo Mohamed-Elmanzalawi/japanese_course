@@ -39,21 +39,22 @@ function save() {
 }
 export const get = () => state;
 
-const today = () => new Date().toISOString().slice(0, 10);
+// Days follow the learner's own calendar (not UTC), so the streak changes at local midnight.
+const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const today = () => dayKey(new Date());
+const yesterday = () => { const d = new Date(); return dayKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1)); };
 
 export function addXP(n) {
   state.xp += n;
   const t = today();
   if (state.streak.last !== t) {
-    const y = new Date(Date.now() - DAY).toISOString().slice(0, 10);
-    state.streak.count = state.streak.last === y ? state.streak.count + 1 : 1;
+    state.streak.count = state.streak.last === yesterday() ? state.streak.count + 1 : 1;
     state.streak.last = t;
   }
   save();
 }
 export function streak() {
-  const y = new Date(Date.now() - DAY).toISOString().slice(0, 10);
-  return [today(), y].includes(state.streak.last) ? state.streak.count : 0;
+  return [today(), yesterday()].includes(state.streak.last) ? state.streak.count : 0;
 }
 export const level = () => Math.floor(state.xp / 200) + 1;
 export const levelProgress = () => (state.xp % 200) / 200;

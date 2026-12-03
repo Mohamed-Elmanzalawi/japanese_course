@@ -85,7 +85,7 @@ Part kinds `k`: `noun | particle | verb | copula | adj | question | time | numbe
 |---|---|
 | `mc` | `prompt` {en,ar}, optional `jp` (big Japanese text), `options` (array of Japanese strings **or** {en,ar} objects), `answer` (index) |
 | `fill` | `jp` with one blank written `＿＿`, `options` (Japanese strings), `answer` (index), `en`, `ar` (meaning of the full sentence) |
-| `order` | `tiles` (Japanese chunks in the **correct** order; shuffled at runtime; 3–7 tiles), `en`, `ar` |
+| `order` | `tiles` (Japanese chunks in the **correct** order; shuffled at runtime; 3–7 tiles), `en`, `ar`, optional `"free": true` when every chunk before the last one (the verb) can move, e.g. あした／がっこうに／いきます: then any order of those chunks is accepted as long as the verb stays last. Leave it out when a chunk must stay in place (modifiers like だれの, or split particles) |
 | `type` | `prompt` {en,ar}, `answer` (hiragana/katakana string), optional `alts` (other accepted kana answers). The learner types romaji and it converts to kana |
 | `listen` | `say` (Japanese spoken by TTS), `options` (Japanese strings or {en,ar}), `answer` (index) |
 
@@ -126,3 +126,26 @@ Same rules: original writing, `{"en","ar"}` objects (Egyptian Arabic), Japanese 
 }
 ```
 Particles: は, が, を, に, へ, で, の, も, か, と, ね, よ. Pairs: は vs が, に vs で, に vs へ, の (possession) vs no particle.
+
+---
+
+# Glossary (`site/content/glossary.json`): tap-a-word
+
+Japanese written inside English/Arabic text (explanations, tips, rules, culture notes, Basics text and UI strings) is shown with a dotted underline. Tapping it opens a bubble with the reading, romaji and the meaning in the reader's language, and says the word. Exercises are never glossed (that would give answers away), and nor is Japanese that the page already shows on purpose (`lang="ja"`).
+
+The meaning is looked up in this order:
+1. `glossary.json`: the exact text first (so `〜さん` can have its own entry), then without a leading/trailing 〜
+2. particles (`basics/particles.json`), then every lesson's vocab (`jp`, `kana` and the `masu` form)
+3. a single kana letter (from `kana.json`)
+4. otherwise the word is split into the fewest known pieces, and the bubble lists each piece: がくせいです → がくせい + です
+
+```json
+"税込": {"kana": "ぜいこみ", "romaji": "zeikomi", "en": "tax included", "ar": "شامل الضريبة"},
+"っ":   {"romaji": "(small tsu)", "en": "...", "ar": "...", "say": false},
+"さん": {"romaji": "san", "en": "Mr. / Ms. ...", "ar": "...", "alone": true}
+```
+- `romaji`, `en`, `ar` are required (Egyptian Arabic, as everywhere). `kana` is required when the word has kanji.
+- `say`: `false` for marks and fragments that can't be read aloud; or the kana to read, if different from the word.
+- `alone: true`: use this meaning only when the word stands alone, not as a piece of a longer word (さん alone is "Mr./Ms.", inside さんじゅう it is "three").
+
+`python3 scripts/validate_content.py` fails if any Japanese in the text has no meaning; add `--gloss` to print how every word is looked up, and check that the splits make sense. New entries are recorded by the narrator voice on the next deploy. The site's copy of this lookup is `site/js/components/gloss.js`, and the build scripts use `scripts/glossary_lib.py`: change both together.

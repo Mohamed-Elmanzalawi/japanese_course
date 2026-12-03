@@ -2,7 +2,7 @@
 import { t } from '../i18n.js';
 import { esc, L, jp, getJSON, shuffle, sample, choices, smooth } from '../util.js';
 import * as store from '../store.js';
-import { speak, speakBtn, bindSpeak } from '../tts.js';
+import { speak, speakBtn, bindSpeak, SENTENCE_SPEED } from '../tts.js';
 import { scene } from '../components/scenes.js';
 import { ring, animateRings, confetti, petals, xpFloat, toast } from '../components/ui.js';
 import { bookBadge } from '../components/book-reminder.js';
@@ -165,13 +165,15 @@ function vocab({ data, id, body, complete, nextBtn }) {
     v.querySelector('[data-prev]').onclick = () => { i--; render(); };
     v.querySelector('[data-next]').onclick = e => {
       if (i < words.length - 1) { i++; render(); speak(words[i].kana); return; }
+      if (e.target.disabled) return;
+      e.target.disabled = true; // finish the deck only once
       complete('vocab', e.target); confetti(80);
       toast(t('lesson.deckDone'));
       v.insertAdjacentHTML('beforeend', nextBtn('vocab'));
     };
   };
   const onKey = e => {
-    if (mode !== 'cards' || e.target.tagName === 'INPUT') return;
+    if (mode !== 'cards' || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || document.querySelector('.modal-back')) return;
     if (e.key === 'ArrowRight') body.querySelector(document.dir === 'rtl' ? '[data-prev]' : '[data-next]')?.click();
     if (e.key === 'ArrowLeft') body.querySelector(document.dir === 'rtl' ? '[data-next]' : '[data-prev]')?.click();
   };
@@ -205,7 +207,7 @@ function grammar({ data, body, complete, nextBtn }) {
       const ex = g.examples[k];
       box.innerHTML = `<div class="sentence">${ex.parts.map((p, pi) => `<span class="part" data-k="${p.k}" style="--i:${pi}" lang="ja">${esc(p.t)}<small>${esc(t('kinds.' + p.k))}</small></span>`).join('')}</div>
         <div class="ex-tr"><div class="romaji">${esc(ex.romaji)}</div><b>${esc(L(ex))}</b></div>
-        <div class="ex-nav"><button class="btn secondary small" data-p aria-label="${esc(t('a11y.prev'))}">‹</button>${speakBtn(ex.parts.map(p => p.t).join(''))}
+        <div class="ex-nav"><button class="btn secondary small" data-p aria-label="${esc(t('a11y.prev'))}">‹</button>${speakBtn(ex.parts.map(p => p.t).join(''), '🔊', '', SENTENCE_SPEED)}
           <div class="dots">${g.examples.map((_, d) => `<i class="${d === k ? 'on' : ''}"></i>`).join('')}</div>
           <button class="btn secondary small" data-n aria-label="${esc(t('a11y.next'))}">›</button></div>`;
       bindSpeak(box);
@@ -237,7 +239,7 @@ function practice({ data, id, body, complete }) {
   const start = () => runQuiz(body, shuffle(items), {
     retryMistakes: true, xpEach: 3,
     onDone: res => { if (!res.quit) { complete('practice', body); } else intro(); },
-    again: start,
+    again: () => { cleanup?.(); cleanup = start(); }, // keep the new run's cleanup (keyboard listener)
   });
   const intro = () => {
     body.innerHTML = `<div class="card center" style="max-width:560px;margin:1rem auto">
@@ -283,6 +285,7 @@ function quiz({ data, id, body, complete }) {
       onDone: res => {
         if (res.quit) return intro();
         const wasDone = store.lessonDone(id);
+        if (res.ratio >= 0.8) complete('quiz', body); // ring + ✓ + tab XP right away (before recordQuiz marks it)
         store.recordQuiz(id, res.ratio);
         if (res.ratio >= 0.8 && !wasDone) { store.addXP(50); petals(24); toast(`🏅 ${t('lesson.completed')} +50 XP`); }
       },

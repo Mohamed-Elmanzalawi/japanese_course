@@ -17,10 +17,10 @@
     "lines": [
       {"speaker": "a", "name": "Yui", "jp": "あのう、すみません。今 何時ですか。", "kana": "あのう、すみません。いま なんじですか。", "romaji": "anou, sumimasen. ima nanji desu ka.", "en": "Um, excuse me. What time is it now?", "ar": "لو سمحت، الساعة كام دلوقتي؟"},
       {"speaker": "b", "name": "Omar", "jp": "十時半です。", "kana": "じゅうじはんです。", "romaji": "juujihan desu.", "en": "It's ten thirty.", "ar": "الساعة عشرة ونص."},
-      {"speaker": "a", "name": "Yui", "jp": "ありがとうございます。留学生ですか。", "kana": "ありがとうございます。りゅうがくせいですか。", "romaji": "arigatougozaimasu. ryuugakusei desu ka.", "en": "Thank you. Are you an international student?", "ar": "شكرًا أوي. إنت طالب أجنبي؟"},
-      {"speaker": "b", "name": "Omar", "jp": "はい、エジプト人です。オマルです。はじめまして。", "kana": "はい、エジプトじんです。オマルです。はじめまして。", "romaji": "hai, ejiputojin desu. omaru desu. hajimemashite.", "en": "Yes, I'm Egyptian. I'm Omar. Nice to meet you.", "ar": "آه، أنا مصري. أنا عمر. اتشرفت بمعرفتك."},
-      {"speaker": "a", "name": "Yui", "jp": "ユイです。さくら大学の二年生です。よろしくおねがいします。", "kana": "ユイです。さくらだいがくの にねんせいです。よろしくおねがいします。", "romaji": "yui desu. sakuradaigaku no ninensei desu. yoroshikuonegaishimasu.", "en": "I'm Yui. I'm a second-year student at Sakura University. Pleased to meet you.", "ar": "أنا يوي. طالبة في سنة تانية في جامعة ساكورا. فرصة سعيدة."},
-      {"speaker": "b", "name": "Omar", "jp": "よろしくおねがいします。ユイさんの専攻は何ですか。", "kana": "よろしくおねがいします。ユイさんの せんこうは なんですか。", "romaji": "yoroshikuonegaishimasu. yui san no senkou wa nan desu ka.", "en": "Pleased to meet you too. What is your major, Yui?", "ar": "وأنا كمان. بتدرسي إيه يا يوي؟"},
+      {"speaker": "a", "name": "Yui", "jp": "ありがとうございます。留学生ですか。", "kana": "ありがとうございます。りゅうがくせいですか。", "romaji": "arigatou gozaimasu. ryuugakusei desu ka.", "en": "Thank you. Are you an international student?", "ar": "شكرًا أوي. إنت طالب أجنبي؟"},
+      {"speaker": "b", "name": "Omar", "jp": "はい、エジプト人です。オマルです。はじめまして。", "kana": "はい、エジプトじんです。オマルです。はじめまして。", "romaji": "hai, ejiputojin desu. omaru desu. hajimemashite.", "en": "Yes, I'm Egyptian. I'm Omar. Nice to meet you.", "ar": "آه، أنا مصري. أنا عمر. فرصة سعيدة."},
+      {"speaker": "a", "name": "Yui", "jp": "ユイです。さくら大学の二年生です。よろしくおねがいします。", "kana": "ユイです。さくらだいがくの にねんせいです。よろしくおねがいします。", "romaji": "yui desu. sakuradaigaku no ninensei desu. yoroshiku onegaishimasu.", "en": "I'm Yui. I'm a second-year student at Sakura University. Pleased to meet you.", "ar": "أنا يوي. طالبة في سنة تانية في جامعة ساكورا. اتشرفت بمعرفتك."},
+      {"speaker": "b", "name": "Omar", "jp": "よろしくおねがいします。ユイさんの専攻は何ですか。", "kana": "よろしくおねがいします。ユイさんの せんこうは なんですか。", "romaji": "yoroshiku onegaishimasu. yui san no senkou wa nan desu ka.", "en": "Pleased to meet you too. What is your major, Yui?", "ar": "وأنا كمان اتشرفت بمعرفتك. بتدرسي إيه يا يوي؟"},
       {"speaker": "a", "name": "Yui", "jp": "経済です。オマルさんは？", "kana": "けいざいです。オマルさんは？", "romaji": "keizai desu. omaru san wa?", "en": "Economics. How about you, Omar?", "ar": "اقتصاد. وإنت يا عمر؟"},
       {"speaker": "b", "name": "Omar", "jp": "工学です。三年生です。", "kana": "こうがくです。さんねんせいです。", "romaji": "kougaku desu. sannensei desu.", "en": "Engineering. I'm a third-year student.", "ar": "هندسة. أنا في سنة تالتة."},
       {"speaker": "a", "name": "Yui", "jp": "そうですか。オマルさんは何さいですか。", "kana": "そうですか。オマルさんは なんさいですか。", "romaji": "sou desu ka. omaru san wa nansai desu ka.", "en": "I see. How old are you, Omar?", "ar": "بجد؟ عندك كام سنة يا عمر؟"},
@@ -68,11 +68,11 @@
     {"id": "l01v038", "jp": "何時", "kana": "なんじ", "romaji": "nanji", "en": "what time", "ar": "الساعة كام", "emoji": "🕰️", "cat": "question words"},
     {"id": "l01v039", "jp": "何さい", "kana": "なんさい", "romaji": "nansai", "en": "how old", "ar": "عندك كام سنة", "emoji": "❓", "cat": "question words"},
     {"id": "l01v040", "jp": "午前", "kana": "ごぜん", "romaji": "gozen", "en": "a.m. (morning)", "ar": "الصبح", "emoji": "🌅", "cat": "time"},
-    {"id": "l01v041", "jp": "午後", "kana": "ごご", "romaji": "gogo", "en": "p.m. (afternoon)", "ar": "بالليل / بعد الضهر", "emoji": "🌇", "cat": "time"},
+    {"id": "l01v041", "jp": "午後", "kana": "ごご", "romaji": "gogo", "en": "p.m. (afternoon)", "ar": "بعد الضهر / م", "emoji": "🌇", "cat": "time"},
     {"id": "l01v042", "jp": "はい", "kana": "はい", "romaji": "hai", "en": "yes", "ar": "آه / أيوه", "emoji": "✅", "cat": "expressions"},
     {"id": "l01v043", "jp": "いいえ", "kana": "いいえ", "romaji": "iie", "en": "no", "ar": "لأ", "emoji": "❌", "cat": "expressions"},
-    {"id": "l01v044", "jp": "はじめまして", "kana": "はじめまして", "romaji": "hajimemashite", "en": "Nice to meet you (first greeting)", "ar": "اتشرفت بمعرفتك (أول مرة تقابل حد)", "emoji": "👋", "cat": "expressions"},
-    {"id": "l01v045", "jp": "よろしくおねがいします", "kana": "よろしくおねがいします", "romaji": "yoroshikuonegaishimasu", "en": "Pleased to meet you / I look forward to working with you", "ar": "فرصة سعيدة / أتمنى نبقى أصحاب", "emoji": "🙇", "cat": "expressions"}
+    {"id": "l01v044", "jp": "はじめまして", "kana": "はじめまして", "romaji": "hajimemashite", "en": "Nice to meet you (first greeting)", "ar": "فرصة سعيدة (أول مرة تقابل حد)", "emoji": "👋", "cat": "expressions"},
+    {"id": "l01v045", "jp": "よろしくおねがいします", "kana": "よろしくおねがいします", "romaji": "yoroshiku onegaishimasu", "en": "Pleased to meet you / I look forward to working with you", "ar": "اتشرفت بمعرفتك / أتمنى نشتغل سوا كويس", "emoji": "🙇", "cat": "expressions"}
   ],
   "grammar": [
     {

@@ -53,7 +53,7 @@
         "ar": "を بتتنطق زي お بالظبط: <b>o</b>. وبتستخدم كأداة بس."
       },
       "examples": [
-        {"parts": [{"t": "コーヒー", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "のみます", "k": "verb"}], "romaji": "ko-hi- o nomimasu", "en": "I drink coffee.", "ar": "بشرب قهوة."},
+        {"parts": [{"t": "コーヒー", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "のみます", "k": "verb"}], "romaji": "koohii o nomimasu", "en": "I drink coffee.", "ar": "بشرب قهوة."},
         {"parts": [{"t": "テレビ", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "みます", "k": "verb"}], "romaji": "terebi o mimasu", "en": "I watch TV.", "ar": "بتفرج على التليفزيون."},
         {"parts": [{"t": "ほん", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "よみます", "k": "verb"}], "romaji": "hon o yomimasu", "en": "I read a book.", "ar": "بقرا كتاب."}
       ]
@@ -89,7 +89,7 @@
         "ar": "لما تكون أداة، へ بتتنطق <b>e</b> مش «he»."
       },
       "examples": [
-        {"parts": [{"t": "うち", "k": "noun"}, {"t": "へ", "k": "particle"}, {"t": "かえります", "k": "verb"}], "romaji": "uchi e kaerimasu", "en": "I go back home.", "ar": "براجع البيت."},
+        {"parts": [{"t": "うち", "k": "noun"}, {"t": "へ", "k": "particle"}, {"t": "かえります", "k": "verb"}], "romaji": "uchi e kaerimasu", "en": "I go back home.", "ar": "برجع البيت."},
         {"parts": [{"t": "としょかん", "k": "noun"}, {"t": "へ", "k": "particle"}, {"t": "いきます", "k": "verb"}], "romaji": "toshokan e ikimasu", "en": "I go to the library.", "ar": "بروح المكتبة."}
       ]
     },
@@ -124,7 +124,7 @@
       },
       "examples": [
         {"parts": [{"t": "わたし", "k": "noun"}, {"t": "の", "k": "particle"}, {"t": "ほん", "k": "noun"}], "romaji": "watashi no hon", "en": "my book", "ar": "الكتاب بتاعي"},
-        {"parts": [{"t": "にほんご", "k": "noun"}, {"t": "の", "k": "particle"}, {"t": "せんせい", "k": "noun"}], "romaji": "nihongo no sensei", "en": "the Japanese teacher", "ar": "مدرّس الياباني"},
+        {"parts": [{"t": "にほんご", "k": "noun"}, {"t": "の", "k": "particle"}, {"t": "せんせい", "k": "noun"}], "romaji": "nihongo no sensei", "en": "the Japanese-language teacher", "ar": "مدرّس الياباني"},
         {"parts": [{"t": "さくらだいがく", "k": "noun"}, {"t": "の", "k": "particle"}, {"t": "がくせい", "k": "noun"}], "romaji": "sakuradaigaku no gakusei", "en": "a student at Sakura University", "ar": "طالب في جامعة ساكورا"}
       ]
     },
@@ -175,7 +175,7 @@
         "ar": "と بتربط <b>أسماء</b> بس. ماينفعش تربط بيها جملتين."
       },
       "examples": [
-        {"parts": [{"t": "パン", "k": "noun"}, {"t": "と", "k": "particle"}, {"t": "コーヒー", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "ください", "k": "other"}], "romaji": "pan to ko-hi- o kudasai", "en": "Bread and coffee, please.", "ar": "عيش وقهوة لو سمحت."},
+        {"parts": [{"t": "パン", "k": "noun"}, {"t": "と", "k": "particle"}, {"t": "コーヒー", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "ください", "k": "other"}], "romaji": "pan to koohii o kudasai", "en": "Bread and coffee, please.", "ar": "عيش وقهوة لو سمحت."},
         {"parts": [{"t": "ユイさん", "k": "noun"}, {"t": "と", "k": "particle"}, {"t": "えいが", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "みます", "k": "verb"}], "romaji": "yui san to eiga o mimasu", "en": "I'll watch a movie with Yui.", "ar": "هتفرج على فيلم مع يوي."}
       ]
     },
@@ -269,10 +269,10 @@
     {"type": "fill", "jp": "テレビ＿＿みます。", "options": ["で", "を", "に", "へ"], "answer": 1, "en": "I watch TV.", "ar": "بتفرج على التليفزيون."},
     {"type": "fill", "jp": "だれ＿＿きますか。", "options": ["は", "が", "を", "で"], "answer": 1, "en": "Who is coming?", "ar": "مين جاي؟", "hint": {"en": "Question words like だれ can't be the topic.", "ar": "كلمات السؤال زي だれ ماينفعش تبقى موضوع."}},
     {"type": "fill", "jp": "パン＿＿コーヒーを ください。", "options": ["と", "に", "で", "か"], "answer": 0, "en": "Bread and coffee, please.", "ar": "عيش وقهوة لو سمحت."},
-    {"type": "fill", "jp": "ユイさん＿＿えいがを みます。", "options": ["を", "と", "へ", "の"], "answer": 1, "en": "I'll watch a movie with Yui.", "ar": "هتفرج على فيلم مع يوي."},
+    {"type": "fill", "jp": "ユイさん＿＿えいがを みます。", "options": ["を", "と", "へ", "で"], "answer": 1, "en": "I'll watch a movie with Yui.", "ar": "هتفرج على فيلم مع يوي."},
     {"type": "fill", "jp": "いいです＿＿。", "options": ["ね", "を", "に", "で"], "answer": 0, "en": "That's nice, isn't it?", "ar": "حلو، صح؟"},
     {"type": "fill", "jp": "トイレは あそこです＿＿。", "options": ["よ", "を", "に", "の"], "answer": 0, "en": "The toilet is over there (just so you know).", "ar": "الحمام هناك أهو."},
-    {"type": "fill", "jp": "にほんご＿＿せんせい", "options": ["の", "を", "で", "に"], "answer": 0, "en": "the Japanese teacher", "ar": "مدرّس الياباني"},
+    {"type": "fill", "jp": "にほんご＿＿せんせい", "options": ["の", "を", "で", "に"], "answer": 0, "en": "the Japanese-language teacher", "ar": "مدرّس الياباني"},
     {"type": "fill", "jp": "あした、きょうと＿＿いきます。", "options": ["へ", "を", "で", "の"], "answer": 0, "en": "Tomorrow I'll go to Kyoto.", "ar": "بكرة هروح كيوتو."},
     {"type": "fill", "jp": "まいにち にほんご＿＿べんきょうします。", "options": ["を", "で", "に", "へ"], "answer": 0, "en": "I study Japanese every day.", "ar": "بذاكر ياباني كل يوم."},
     {"type": "fill", "jp": "にちようび＿＿テニスを します。", "options": ["に", "を", "の", "か"], "answer": 0, "en": "I play tennis on Sunday.", "ar": "بلعب تنس يوم الحد."},
@@ -280,12 +280,12 @@
     {"type": "fill", "jp": "オマルさん＿＿りゅうがくせいです。", "options": ["は", "を", "で", "に"], "answer": 0, "en": "Omar is an international student.", "ar": "عمر طالب أجنبي."},
     {"type": "fill", "jp": "わたし＿＿エジプトじんです。", "options": ["も", "を", "に", "で"], "answer": 0, "en": "I'm Egyptian too.", "ar": "وأنا كمان مصري."},
     {"type": "fill", "jp": "なに＿＿たべますか。", "options": ["を", "で", "に", "へ"], "answer": 0, "en": "What will you eat?", "ar": "هتاكل إيه؟"},
-    {"type": "fill", "jp": "うち＿＿かえります。", "options": ["に", "を", "で", "の"], "answer": 0, "en": "I go back home.", "ar": "براجع البيت."},
+    {"type": "fill", "jp": "うち＿＿かえります。", "options": ["に", "を", "で", "の"], "answer": 0, "en": "I go back home.", "ar": "برجع البيت."},
     {"type": "mc", "prompt": {"en": "Which particle marks the place where you DO something?", "ar": "أنهي أداة بتحدد المكان اللي بتعمل فيه حاجة؟"}, "options": ["に", "で", "を", "へ"], "answer": 1},
     {"type": "mc", "prompt": {"en": "How is the particle は read?", "ar": "الأداة は بتتنطق إزاي؟"}, "options": [{"en": "ha", "ar": "ha"}, {"en": "wa", "ar": "wa"}, {"en": "ba", "ar": "ba"}, {"en": "he", "ar": "he"}], "answer": 1},
     {"type": "mc", "prompt": {"en": "Which sentence means \"I go to the library\"?", "ar": "أنهي جملة معناها «بروح المكتبة»؟"}, "options": ["としょかんで いきます。", "としょかんに いきます。", "としょかんを いきます。", "としょかんの いきます。"], "answer": 1},
     {"type": "mc", "prompt": {"en": "Which time word does NOT take に?", "ar": "أنهي كلمة وقت مابتاخدش に؟"}, "options": ["しちじ", "にちようび", "あした", "じゅうじはん"], "answer": 2},
-    {"type": "order", "tiles": ["わたしは", "まいにち", "コーヒーを", "のみます"], "en": "I drink coffee every day.", "ar": "أنا بشرب قهوة كل يوم."},
-    {"type": "order", "tiles": ["としょかんで", "にほんごを", "べんきょうします"], "en": "I study Japanese at the library.", "ar": "بذاكر ياباني في المكتبة."}
+    {"type": "order", "free": true, "tiles": ["わたしは", "まいにち", "コーヒーを", "のみます"], "en": "I drink coffee every day.", "ar": "أنا بشرب قهوة كل يوم."},
+    {"type": "order", "free": true, "tiles": ["としょかんで", "にほんごを", "べんきょうします"], "en": "I study Japanese at the library.", "ar": "بذاكر ياباني في المكتبة."}
   ]
 }

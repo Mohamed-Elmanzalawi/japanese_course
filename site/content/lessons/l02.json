@@ -54,11 +54,11 @@
     {"id": "l02v024", "jp": "本", "kana": "ほん", "romaji": "hon", "en": "book", "ar": "كتاب", "emoji": "📖", "cat": "things"},
     {"id": "l02v025", "jp": "辞書", "kana": "じしょ", "romaji": "jisho", "en": "dictionary", "ar": "قاموس", "emoji": "📕", "cat": "things"},
     {"id": "l02v026", "jp": "鉛筆", "kana": "えんぴつ", "romaji": "enpitsu", "en": "pencil", "ar": "قلم رصاص", "emoji": "✏️", "cat": "things"},
-    {"id": "l02v027", "jp": "ノート", "kana": "ノート", "romaji": "no-to", "en": "notebook", "ar": "كشكول", "emoji": "📓", "cat": "things"},
+    {"id": "l02v027", "jp": "ノート", "kana": "ノート", "romaji": "nooto", "en": "notebook", "ar": "كشكول", "emoji": "📓", "cat": "things"},
     {"id": "l02v028", "jp": "自転車", "kana": "じてんしゃ", "romaji": "jitensha", "en": "bicycle", "ar": "عجلة", "emoji": "🚲", "cat": "things"},
     {"id": "l02v029", "jp": "新聞", "kana": "しんぶん", "romaji": "shinbun", "en": "newspaper", "ar": "جرنال", "emoji": "📰", "cat": "things"},
     {"id": "l02v030", "jp": "雑誌", "kana": "ざっし", "romaji": "zasshi", "en": "magazine", "ar": "مجلة", "emoji": "📔", "cat": "things"},
-    {"id": "l02v031", "jp": "コーヒー", "kana": "コーヒー", "romaji": "ko-hi-", "en": "coffee", "ar": "قهوة", "emoji": "☕", "cat": "food & drink"},
+    {"id": "l02v031", "jp": "コーヒー", "kana": "コーヒー", "romaji": "koohii", "en": "coffee", "ar": "قهوة", "emoji": "☕", "cat": "food & drink"},
     {"id": "l02v032", "jp": "お茶", "kana": "おちゃ", "romaji": "ocha", "en": "green tea; tea", "ar": "شاي (أخضر)", "emoji": "🍵", "cat": "food & drink"},
     {"id": "l02v033", "jp": "水", "kana": "みず", "romaji": "mizu", "en": "water", "ar": "مية (للشرب)", "emoji": "💧", "cat": "food & drink"},
     {"id": "l02v034", "jp": "パン", "kana": "パン", "romaji": "pan", "en": "bread", "ar": "عيش", "emoji": "🍞", "cat": "food & drink"},
@@ -149,8 +149,8 @@
       ],
       "examples": [
         {"parts": [{"t": "これ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "だれ", "k": "question"}, {"t": "の", "k": "particle"}, {"t": "傘", "k": "noun"}, {"t": "です", "k": "copula"}, {"t": "か", "k": "particle"}], "romaji": "kore wa dare no kasa desu ka", "en": "Whose umbrella is this?", "ar": "الشمسية دي بتاعة مين؟"},
-        {"parts": [{"t": "それ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "オマルさん", "k": "noun"}, {"t": "の", "k": "particle"}, {"t": "傘", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "sore wa omaru-san no kasa desu", "en": "That is Omar's umbrella.", "ar": "دي شمسية عمر."},
-        {"parts": [{"t": "この", "k": "other"}, {"t": "ノート", "k": "noun"}, {"t": "も", "k": "particle"}, {"t": "ひゃくえん", "k": "number"}, {"t": "です", "k": "copula"}], "romaji": "kono no-to mo hyaku en desu", "en": "This notebook is 100 yen, too.", "ar": "الكشكول ده كمان بمية ين."},
+        {"parts": [{"t": "それ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "オマルさん", "k": "noun"}, {"t": "の", "k": "particle"}, {"t": "傘", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "sore wa omaru san no kasa desu", "en": "That is Omar's umbrella.", "ar": "دي شمسية عمر."},
+        {"parts": [{"t": "この", "k": "other"}, {"t": "ノート", "k": "noun"}, {"t": "も", "k": "particle"}, {"t": "ひゃくえん", "k": "number"}, {"t": "です", "k": "copula"}], "romaji": "kono nooto mo hyaku en desu", "en": "This notebook is 100 yen, too.", "ar": "الكشكول ده كمان بمية ين."},
         {"parts": [{"t": "わたし", "k": "noun"}, {"t": "も", "k": "particle"}, {"t": "がくせい", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "watashi mo gakusei desu", "en": "I am a student, too.", "ar": "أنا كمان طالب."}
       ],
       "check": {"type": "fill", "jp": "ケンさん は にほんじん です。ユイさん ＿＿ にほんじん です。", "options": ["の", "も", "を", "か"], "answer": 1, "en": "Ken is Japanese. Yui is Japanese, too.", "ar": "كين ياباني. ويوي كمان يابانية."}
@@ -192,7 +192,7 @@
         {"parts": [{"t": "ろっぴゃく", "k": "number"}, {"t": "えん", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "roppyaku en desu", "en": "It's 600 yen.", "ar": "بستمية ين."},
         {"parts": [{"t": "さんぜんごひゃく", "k": "number"}, {"t": "えん", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "sanzen gohyaku en desu", "en": "It's 3,500 yen.", "ar": "بتلات تلاف وخمسمية ين."},
         {"parts": [{"t": "この", "k": "other"}, {"t": "自転車", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "いちまんはっせん", "k": "number"}, {"t": "えん", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "kono jitensha wa ichiman hassen en desu", "en": "This bicycle is 18,000 yen.", "ar": "العجلة دي بتمنتاشر ألف ين."},
-        {"parts": [{"t": "コーヒー", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "ください", "k": "verb"}], "romaji": "ko-hi- o kudasai", "en": "Coffee, please.", "ar": "قهوة لو سمحت."}
+        {"parts": [{"t": "コーヒー", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "ください", "k": "verb"}], "romaji": "koohii o kudasai", "en": "Coffee, please.", "ar": "قهوة لو سمحت."}
       ],
       "check": {"type": "mc", "prompt": {"en": "How do you read this price?", "ar": "السعر ده بيتقري إزاي؟"}, "jp": "800円", "options": ["はちひゃくえん", "はっぴゃくえん", "はちびゃくえん", "はっせんえん"], "answer": 1}
     }
@@ -226,12 +226,12 @@
     {"type": "fill", "jp": "あれ は 銀行 ＿＿。", "options": ["です", "ですか", "じゃないです", "もです"], "answer": 2, "en": "That over there is not a bank.", "ar": "ده مش بنك."},
     {"type": "fill", "jp": "コーヒー を ＿＿。", "options": ["いらっしゃいませ", "ください", "どこ", "いくら"], "answer": 1, "en": "Coffee, please.", "ar": "قهوة لو سمحت."},
     {"type": "fill", "jp": "この 自転車 は ＿＿ ですか。", "options": ["だれ", "どこ", "どれ", "いくら"], "answer": 3, "en": "How much is this bicycle?", "ar": "العجلة دي بكام؟"},
-    {"type": "fill", "jp": "すみません、その 帽子 ＿＿ ください。", "options": ["の", "を", "か", "よ"], "answer": 1, "en": "Excuse me, that hat, please.", "ar": "لو سمحت، الكاب اللي هناك ده لو سمحت."},
+    {"type": "fill", "jp": "すみません、その 帽子 ＿＿ ください。", "options": ["の", "を", "か", "よ"], "answer": 1, "en": "Excuse me, that hat, please.", "ar": "لو سمحت، هات الكاب اللي جنبك ده."},
     {"type": "fill", "jp": "これ は 魚 ですか。いいえ、魚 ＿＿。肉 です。", "options": ["です", "も", "じゃないです", "ですね"], "answer": 2, "en": "Is this fish? No, it's not fish. It's meat.", "ar": "ده سمك؟ لأ، مش سمك. دي لحمة."},
     {"type": "fill", "jp": "あの ひと は せんせい です ＿＿。", "options": ["か", "よ", "の", "も"], "answer": 1, "en": "That person is a teacher, you know.", "ar": "الشخص ده مدرّس، على فكرة."},
     {"type": "order", "tiles": ["これ", "は", "いくら", "ですか"], "en": "How much is this?", "ar": "ده بكام؟"},
     {"type": "order", "tiles": ["トイレ", "は", "どこ", "ですか"], "en": "Where is the restroom?", "ar": "الحمّام فين؟"},
-    {"type": "order", "tiles": ["それ", "は", "だれ", "の", "傘", "ですか"], "en": "Whose umbrella is that?", "ar": "الشمسية اللي هناك دي بتاعة مين؟"},
+    {"type": "order", "tiles": ["それ", "は", "だれ", "の", "傘", "ですか"], "en": "Whose umbrella is that?", "ar": "الشمسية اللي معاك دي بتاعة مين؟"},
     {"type": "order", "tiles": ["この", "時計", "は", "いちまんえん", "です"], "en": "This watch is 10,000 yen.", "ar": "الساعة دي بعشرة آلاف ين."},
     {"type": "order", "tiles": ["あれ", "は", "郵便局", "じゃないです"], "en": "That over there is not a post office.", "ar": "ده مش مكتب بريد."},
     {"type": "order", "tiles": ["オマルさん", "も", "りゅうがくせい", "です"], "en": "Omar is an international student, too.", "ar": "عمر كمان طالب أجنبي."},

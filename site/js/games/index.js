@@ -247,6 +247,7 @@ export function kanaRain(root, { pool, onEnd }) {
       d.el.style.transform = `translateY(${d.y + 50}px)`;
       if (d.y > H() - 50) {
         drops.splice(drops.indexOf(d), 1); d.el.remove();
+        store.recordKana(d.k.ch, false); // a missed kana counts against its mastery
         lives--; root.querySelector('[data-lv]').textContent = '❤️'.repeat(Math.max(0, lives)) || '💔';
         shake(field, 6, 250);
         if (lives <= 0) return gameOver();
