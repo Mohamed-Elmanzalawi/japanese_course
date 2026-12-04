@@ -20,6 +20,7 @@ const DEMOS = {
 const BIG = { ゃ: 'や', ゅ: 'ゆ', ょ: 'よ', ャ: 'ヤ', ュ: 'ユ', ョ: 'ヨ' };
 
 const ROW_KEY = 'jc.kanaRows';
+const LEN_KEY = 'jc.kanaLen'; // 'quick' (15 questions) or 'all' (every kana in the chosen rows)
 
 export async function renderKana(app, route) {
   const data = await getJSON('content/kana.json');
@@ -56,7 +57,10 @@ export async function renderKana(app, route) {
       <div class="card flat" style="margin-bottom:1rem"><b>${esc(t('kana.rows'))}</b>
         <span class="spacer"></span><button class="btn secondary small" data-all>${esc(t('kana.all'))}</button>
         <button class="btn secondary small" data-none>${esc(t('kana.none'))}</button>
-        <div class="rowpick" style="margin-top:.6rem" data-rows></div></div>
+        <div class="row kpresets" data-presets></div>
+        <div class="rowpick" style="margin-top:.6rem" data-rows></div>
+        <div class="row klen"><b>${esc(t('kana.howMany'))}</b>
+          <div class="seg" role="group" data-len><button type="button" data-l="quick"></button><button type="button" data-l="all"></button></div></div></div>
       <div class="game-grid">
         ${[['read', '👀'], ['find', '🔎'], ['listen', '🎧'], ['twins', '👯']].map(([k, ic], i) => `<button class="game-tile" data-d="${k}" style="animation:popIn .5s ${i * 80}ms var(--bounce) both"><span class="gi">${ic}</span><b>${esc(t('kana.d_' + k))}</b><small>${esc(t('kana.d_' + k + 'Sub'))}</small></button>`).join('')}
         <button class="game-tile" data-d="memory"><span class="gi">🃏</span><b>${esc(t('games.memory'))}</b><small>${esc(t('games.memorySub'))}</small></button>
@@ -96,7 +100,7 @@ export async function renderKana(app, route) {
   app.querySelectorAll('[data-grp]').forEach(b => b.onclick = () => { group = b.dataset.grp; drawChart(); });
   app.querySelectorAll('[data-script]').forEach(b => b.onclick = () => {
     if (b.dataset.script === script) return;
-    script = b.dataset.script; all = buildAll(); loadRows(); drawChart();
+    script = b.dataset.script; all = buildAll(); loadRows(); drawPresets(); drawLen(); drawChart();
   });
 
   // --- row picker ---
@@ -111,12 +115,36 @@ export async function renderKana(app, route) {
   }
   const drawRows = () => {
     rowBox.innerHTML = rows.map(r => `<label><input type="checkbox" value="${r.id}" ${chosen.has(r.id) ? 'checked' : ''}><span lang="ja">${r.label}</span></label>`).join('');
-    rowBox.querySelectorAll('input').forEach(i => i.onchange = () => { i.checked ? chosen.add(i.value) : chosen.delete(i.value); save(); });
+    rowBox.querySelectorAll('input').forEach(i => i.onchange = () => { i.checked ? chosen.add(i.value) : chosen.delete(i.value); save(); drawLen(); });
   };
   const save = () => { try { localStorage.setItem(ROW_KEY + script, JSON.stringify([...chosen])); } catch { /* not saved */ } };
-  app.querySelector('[data-all]').onclick = () => { chosen = new Set(rows.map(r => r.id)); save(); drawRows(); };
-  app.querySelector('[data-none]').onclick = () => { chosen = new Set(); save(); drawRows(); };
-  loadRows(); drawRows();
+  app.querySelector('[data-all]').onclick = () => { chosen = new Set(rows.map(r => r.id)); save(); drawRows(); drawLen(); };
+  app.querySelector('[data-none]').onclick = () => { chosen = new Set(); save(); drawRows(); drawLen(); };
+  // quick picks: the 46 basic kana, + the ゛ ゜ ones, + the combinations (きゃ…)
+  const presetBox = app.querySelector('[data-presets]');
+  const PRESETS = [['basic', ['basic']], ['marks', ['basic', 'dakuten']], ['every', ['basic', 'dakuten', 'yoon']]];
+  const drawPresets = () => {
+    const k = s => (script === 'k' ? toKatakana(s) : s);
+    const n = gs => all.filter(x => gs.includes(x.g)).length;
+    presetBox.innerHTML = PRESETS.map(([id, gs]) => `<button type="button" class="chip kpreset" data-preset="${id}">${esc(t('kana.preset_' + id, { a: k('あ'), n: k('ん'), g: k('が'), p: k('ぱ'), ky: k('きゃ'), c: n(gs) }))}</button>`).join('');
+    presetBox.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => {
+      const gs = PRESETS.find(([id]) => id === b.dataset.preset)[1];
+      chosen = new Set(rows.filter(r => gs.includes(r.id.split(':')[0])).map(r => r.id));
+      save(); drawRows(); drawLen();
+    });
+  };
+  // how many questions: 15, or every kana in the chosen rows once
+  let len = 'quick';
+  try { len = localStorage.getItem(LEN_KEY) === 'all' ? 'all' : 'quick'; } catch { /* default */ }
+  const lenBox = app.querySelector('[data-len]');
+  const chosenKana = () => all.filter(k => chosen.has(`${k.g}:${k.row}`));
+  const drawLen = () => {
+    lenBox.querySelector('[data-l=quick]').textContent = t('kana.lenQuick');
+    lenBox.querySelector('[data-l=all]').textContent = t('kana.lenAll', { n: chosenKana().length });
+    lenBox.querySelectorAll('[data-l]').forEach(b => { b.classList.toggle('on', b.dataset.l === len); b.setAttribute('aria-pressed', b.dataset.l === len); });
+  };
+  lenBox.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { len = b.dataset.l; try { localStorage.setItem(LEN_KEY, len); } catch { /* not saved */ } drawLen(); });
+  loadRows(); drawRows(); drawPresets(); drawLen();
   // One kana per reading (じ/ぢ and ず/づ sound the same), from the chosen rows.
   const byReading = list => { const seen = new Set(); return list.filter(k => !seen.has(k.r) && seen.add(k.r)); };
   const pool = () => {
@@ -135,7 +163,12 @@ export async function renderKana(app, route) {
     if (!P) return;
     cleanup?.();
     const twins = [...new Set(data.confusable[script].flat())].map(ch => all.find(k => k.ch === ch)).filter(Boolean);
-    const items = (kind === 'twins' ? sample(twins, Math.min(12, twins.length)) : sample(P, Math.min(15, P.length))).map(k => {
+    // "every kana": each chosen kana once, in random order. Reading drills can ask ぢ/づ too
+    // (the answer is a romaji, so it stays unambiguous); the others use one kana per sound.
+    const targets = kind === 'twins' ? sample(twins, Math.min(12, twins.length))
+      : len === 'all' ? shuffle(kind === 'read' ? chosenKana() : P)
+        : sample(P, Math.min(15, P.length));
+    const items = targets.map(k => {
       if (kind === 'read') {
         const c = choices(k, P, 4, x => x.r);
         const q = t('quiz.whichRomaji');

@@ -338,3 +338,9 @@ html[dir="rtl"] .qprogress i { background: linear-gradient(to left, var(--teal),
 .acct-actions { margin-top: 1rem; }
 .acct-privacy { margin-top: 1rem; }
 .linkbtn { border: 0; background: none; padding: 0; color: var(--blue); font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+/* kana practice: quick row picks and how many questions */
+.kpresets { margin-top: .6rem; gap: .4rem; }
+.kpreset { border: 0; cursor: pointer; font-family: inherit; }
+.kpreset:hover { background: #e9e1d6; }
+.klen { margin-top: .8rem; gap: .6rem; }

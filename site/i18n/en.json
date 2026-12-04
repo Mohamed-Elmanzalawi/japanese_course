@@ -181,7 +181,13 @@
     "ex_yoonNote": "Size matters: a small ゃ makes a combination (きゃ kya), a full-size や is its own sound (きや ki-ya).",
     "tip4": "In katakana, the long line ー stretches the vowel before it: コーヒー is koohii (coffee).",
     "tip5": "Long vowels in hiragana are written with an extra vowel: おかあさん (okaasan), おにいさん (oniisan). え is usually stretched with い (せんせい, sensei) and お with う (がっこう, gakkou). Romaji writes them as two letters, and so do you when typing.",
-    "tip6": "Three kana sound different when they are used as particles (small grammar words): は is said wa, へ is said e, を is said o. You'll meet them in Lessons 1–3."
+    "tip6": "Three kana sound different when they are used as particles (small grammar words): は is said wa, へ is said e, を is said o. You'll meet them in Lessons 1–3.",
+    "howMany": "Questions",
+    "lenQuick": "Quick (15)",
+    "lenAll": "Every kana ({n})",
+    "preset_basic": "Basic {a}–{n} ({c})",
+    "preset_marks": "+ ゛ ゜ {g} {p} ({c})",
+    "preset_every": "+ combinations {ky} ({c})"
   },
   "review": {
     "title": "Spaced review",
