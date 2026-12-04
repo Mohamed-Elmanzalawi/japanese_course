@@ -10,7 +10,7 @@
     {"en": "Ask where places are: banks, cafés, the restroom", "ar": "أسأل الأماكن فين: البنك والكافيه والحمّام"},
     {"en": "Ask and say prices up to 100,000 yen", "ar": "أسأل عن الأسعار وأقولها لحد ١٠٠٬٠٠٠ ين"},
     {"en": "Say whose something is, and say \"too\" and \"not\"", "ar": "أقول الحاجة بتاعة مين، وأقول \"كمان\" و\"مش\""},
-    {"en": "Buy something in a shop politely", "ar": "أشتري حاجة من محل بأسلوب مؤدّب"}
+    {"en": "Buy something in a shop politely", "ar": "أشتري حاجة من محل بأسلوب مؤدّب"}, {"en": "Shop for everyday groceries and household things", "ar": "أشتري البقالة وحاجات البيت اللي بنحتاجها كل يوم"}
   ],
   "dialogue": {
     "title": {"en": "Omar buys a hat at Ken's shop", "ar": "عمر بيشتري كاب من محل كين"},
@@ -66,6 +66,28 @@
     {"id": "l02v036", "jp": "肉", "kana": "にく", "romaji": "niku", "en": "meat", "ar": "لحمة", "emoji": "🥩", "cat": "food & drink"},
     {"id": "l02v037", "jp": "魚", "kana": "さかな", "romaji": "sakana", "en": "fish", "ar": "سمك", "emoji": "🐟", "cat": "food & drink"},
     {"id": "l02v038", "jp": "野菜", "kana": "やさい", "romaji": "yasai", "en": "vegetables", "ar": "خضار", "emoji": "🥦", "cat": "food & drink"},
+    {"id": "l02v046", "jp": "お米", "kana": "おこめ", "romaji": "okome", "en": "rice (uncooked)", "ar": "رز", "emoji": "🍚", "cat": "groceries"},
+    {"id": "l02v047", "jp": "卵", "kana": "たまご", "romaji": "tamago", "en": "egg(s)", "ar": "بيض", "emoji": "🥚", "cat": "groceries"},
+    {"id": "l02v048", "jp": "牛乳", "kana": "ぎゅうにゅう", "romaji": "gyuunyuu", "en": "milk", "ar": "لبن", "emoji": "🥛", "cat": "groceries"},
+    {"id": "l02v049", "jp": "チーズ", "kana": "チーズ", "romaji": "chiizu", "en": "cheese", "ar": "جبنة", "emoji": "🧀", "cat": "groceries"},
+    {"id": "l02v050", "jp": "鶏肉", "kana": "とりにく", "romaji": "toriniku", "en": "chicken (meat)", "ar": "فراخ", "emoji": "🍗", "cat": "groceries"},
+    {"id": "l02v051", "jp": "果物", "kana": "くだもの", "romaji": "kudamono", "en": "fruit", "ar": "فاكهة", "emoji": "🍇", "cat": "groceries"},
+    {"id": "l02v052", "jp": "りんご", "kana": "りんご", "romaji": "ringo", "en": "apple", "ar": "تفاح", "emoji": "🍎", "cat": "groceries"},
+    {"id": "l02v053", "jp": "バナナ", "kana": "バナナ", "romaji": "banana", "en": "banana", "ar": "موز", "emoji": "🍌", "cat": "groceries"},
+    {"id": "l02v054", "jp": "ジュース", "kana": "ジュース", "romaji": "juusu", "en": "juice", "ar": "عصير", "emoji": "🧃", "cat": "groceries"},
+    {"id": "l02v055", "jp": "砂糖", "kana": "さとう", "romaji": "satou", "en": "sugar", "ar": "سكر", "emoji": "🍬", "cat": "groceries"},
+    {"id": "l02v056", "jp": "塩", "kana": "しお", "romaji": "shio", "en": "salt", "ar": "ملح", "emoji": "🧂", "cat": "groceries"},
+    {"id": "l02v057", "jp": "油", "kana": "あぶら", "romaji": "abura", "en": "(cooking) oil", "ar": "زيت", "emoji": "🫒", "cat": "groceries"},
+    {"id": "l02v058", "jp": "しょうゆ", "kana": "しょうゆ", "romaji": "shouyu", "en": "soy sauce", "ar": "صويا صوص", "emoji": "🍶", "cat": "groceries"},
+    {"id": "l02v059", "jp": "トイレットペーパー", "kana": "トイレットペーパー", "romaji": "toirettopeepaa", "en": "toilet paper", "ar": "ورق تواليت", "emoji": "🧻", "cat": "household"},
+    {"id": "l02v060", "jp": "ティッシュ", "kana": "ティッシュ", "romaji": "tisshu", "en": "tissues", "ar": "مناديل", "emoji": "🤧", "cat": "household"},
+    {"id": "l02v061", "jp": "せっけん", "kana": "せっけん", "romaji": "sekken", "en": "soap", "ar": "صابون", "emoji": "🧼", "cat": "household"},
+    {"id": "l02v062", "jp": "シャンプー", "kana": "シャンプー", "romaji": "shanpuu", "en": "shampoo", "ar": "شامبو", "emoji": "🧴", "cat": "household"},
+    {"id": "l02v063", "jp": "洗剤", "kana": "せんざい", "romaji": "senzai", "en": "detergent (for laundry or dishes)", "ar": "مسحوق غسيل / صابون مواعين", "emoji": "🫧", "cat": "household"},
+    {"id": "l02v064", "jp": "スーパー", "kana": "スーパー", "romaji": "suupaa", "en": "supermarket", "ar": "سوبر ماركت", "emoji": "🛒", "cat": "shopping"},
+    {"id": "l02v065", "jp": "コンビニ", "kana": "コンビニ", "romaji": "konbini", "en": "convenience store (open 24 hours)", "ar": "محل صغير فاتح ٢٤ ساعة", "emoji": "🏪", "cat": "shopping"},
+    {"id": "l02v066", "jp": "ふくろ", "kana": "ふくろ", "romaji": "fukuro", "en": "(shopping) bag", "ar": "كيس", "emoji": "🛍️", "cat": "shopping"},
+    {"id": "l02v067", "jp": "レシート", "kana": "レシート", "romaji": "reshiito", "en": "receipt", "ar": "فاتورة (إيصال)", "emoji": "🧾", "cat": "shopping"},
     {"id": "l02v039", "jp": "喫茶店", "kana": "きっさてん", "romaji": "kissaten", "en": "café; coffee shop", "ar": "كافيه", "emoji": "🏠", "cat": "places"},
     {"id": "l02v040", "jp": "銀行", "kana": "ぎんこう", "romaji": "ginkou", "en": "bank", "ar": "بنك", "emoji": "🏦", "cat": "places"},
     {"id": "l02v041", "jp": "トイレ", "kana": "トイレ", "romaji": "toire", "en": "toilet; restroom", "ar": "الحمّام", "emoji": "🚻", "cat": "places"},
@@ -194,7 +216,10 @@
         {"parts": [{"t": "ろっぴゃく", "k": "number"}, {"t": "えん", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "roppyaku en desu", "en": "It's 600 yen.", "ar": "بستمية ين."},
         {"parts": [{"t": "さんぜんごひゃく", "k": "number"}, {"t": "えん", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "sanzen gohyaku en desu", "en": "It's 3,500 yen.", "ar": "بتلات تلاف وخمسمية ين."},
         {"parts": [{"t": "この", "k": "other"}, {"t": "自転車", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "いちまんはっせん", "k": "number"}, {"t": "えん", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "kono jitensha wa ichiman hassen en desu", "en": "This bicycle is 18,000 yen.", "ar": "العجلة دي بتمنتاشر ألف ين."},
-        {"parts": [{"t": "コーヒー", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "ください", "k": "verb"}], "romaji": "koohii o kudasai", "en": "Coffee, please.", "ar": "قهوة لو سمحت."}
+        {"parts": [{"t": "コーヒー", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "ください", "k": "verb"}], "romaji": "koohii o kudasai", "en": "Coffee, please.", "ar": "قهوة لو سمحت."},
+        {"parts": [{"t": "卵", "k": "noun"}, {"t": "を", "k": "particle"}, {"t": "ください", "k": "verb"}], "romaji": "tamago o kudasai", "en": "Eggs, please.", "ar": "بيض لو سمحت."},
+        {"parts": [{"t": "この", "k": "other"}, {"t": "牛乳", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "いくら", "k": "question"}, {"t": "です", "k": "copula"}, {"t": "か", "k": "particle"}], "romaji": "kono gyuunyuu wa ikura desu ka", "en": "How much is this milk?", "ar": "اللبن ده بكام؟"},
+        {"parts": [{"t": "しょうゆ", "k": "noun"}, {"t": "は", "k": "particle"}, {"t": "にひゃくごじゅう", "k": "number"}, {"t": "えん", "k": "noun"}, {"t": "です", "k": "copula"}], "romaji": "shouyu wa nihyaku gojuu en desu", "en": "The soy sauce is 250 yen.", "ar": "الصويا صوص بميتين وخمسين ين."}
       ],
       "check": {"type": "mc", "prompt": {"en": "How do you read this price?", "ar": "السعر ده بيتقري إزاي؟"}, "jp": "800円", "options": ["はちひゃくえん", "はっぴゃくえん", "はちびゃくえん", "はっせんえん"], "answer": 1}
     }
@@ -203,8 +228,8 @@
     "emoji": "🏪",
     "title": {"en": "Shopping in Japan", "ar": "الشوبينج في اليابان"},
     "body": {
-      "en": "When you walk into a shop, the staff call out <span class=\"jp\">いらっしゃいませ</span>. You don't need to answer; a small nod or smile is perfect. There is no tipping in Japan. At the register you often put your money on a small tray instead of handing it over directly. Price tags may show the price with tax included (<span class=\"jp\">税込</span>) or before tax (<span class=\"jp\">税抜</span>), so check which one you see! Convenience stores (<span class=\"jp\">コンビニ</span>) are everywhere and sell onigiri, bread, tea and coffee day and night.",
-      "ar": "أول ما تدخل محل، اللي شغالين فيه هينادوا <span class=\"jp\">いらっしゃいませ</span>. مش لازم ترد؛ هزّة راس صغيرة أو ابتسامة كفاية. مفيش بقشيش في اليابان. ولما تدفع، غالبًا بتحط الفلوس في صينية صغيرة بدل ما تديها في الإيد. التمن المكتوب ممكن يكون شامل الضريبة (<span class=\"jp\">税込</span>) أو من غير الضريبة (<span class=\"jp\">税抜</span>)، فخلّي بالك إنت شايف أنهي فيهم! ومحلات البقالة الصغيرة (<span class=\"jp\">コンビニ</span>) موجودة في كل حتة، وبتبيع كور الرز والعيش والشاي والقهوة ليل ونهار."
+      "en": "When you walk into a shop, the staff call out <span class=\"jp\">いらっしゃいませ</span>. You don't need to answer; a small nod or smile is perfect. There is no tipping in Japan. At the register you often put your money on a small tray instead of handing it over directly. Price tags may show the price with tax included (<span class=\"jp\">税込</span>) or before tax (<span class=\"jp\">税抜</span>), so check which one you see! Convenience stores (<span class=\"jp\">コンビニ</span>) are everywhere and sell onigiri, bread, tea and coffee day and night. At the <span class=\"jp\">スーパー</span> or the <span class=\"jp\">コンビニ</span>, a plastic bag (<span class=\"jp\">ふくろ</span>) costs a few yen, so many people bring their own. You'll always get a <span class=\"jp\">レシート</span> (receipt).",
+      "ar": "أول ما تدخل محل، اللي شغالين فيه هينادوا <span class=\"jp\">いらっしゃいませ</span>. مش لازم ترد؛ هزّة راس صغيرة أو ابتسامة كفاية. مفيش بقشيش في اليابان. ولما تدفع، غالبًا بتحط الفلوس في صينية صغيرة بدل ما تديها في الإيد. التمن المكتوب ممكن يكون شامل الضريبة (<span class=\"jp\">税込</span>) أو من غير الضريبة (<span class=\"jp\">税抜</span>)، فخلّي بالك إنت شايف أنهي فيهم! ومحلات البقالة الصغيرة (<span class=\"jp\">コンビニ</span>) موجودة في كل حتة، وبتبيع كور الرز والعيش والشاي والقهوة ليل ونهار. في الـ <span class=\"jp\">スーパー</span> أو الـ <span class=\"jp\">コンビニ</span>، الكيس (<span class=\"jp\">ふくろ</span>) بكام ين، عشان كده ناس كتير بتجيب كيسها معاها. ودايمًا هتاخد <span class=\"jp\">レシート</span> (فاتورة)."
     }
   },
   "practice": [
@@ -252,6 +277,16 @@
     {"type": "listen", "say": "はっせんえん", "options": ["800円", "8,000円", "1,000円", "80,000円"], "answer": 1},
     {"type": "listen", "say": "これ を ください", "options": [{"en": "What is this?", "ar": "إيه ده؟"}, {"en": "This is not it.", "ar": "مش ده."}, {"en": "Is this yours?", "ar": "ده بتاعك؟"}, {"en": "I'll take this, please.", "ar": "هاخد ده لو سمحت."}], "answer": 3},
     {"type": "listen", "say": "あの とけい は だれ の ですか", "options": [{"en": "Whose is that watch over there?", "ar": "الساعة اللي هناك دي بتاعة مين؟"}, {"en": "Where is that watch?", "ar": "الساعة اللي هناك دي فين؟"}, {"en": "How much is that watch?", "ar": "الساعة اللي هناك دي بكام؟"}, {"en": "Which watch is it?", "ar": "أنهي ساعة؟"}], "answer": 0},
-    {"type": "listen", "say": "いちまんごせんえん", "options": ["5,000円", "10,500円", "15,000円", "50,000円"], "answer": 2}
+    {"type": "listen", "say": "いちまんごせんえん", "options": ["5,000円", "10,500円", "15,000円", "50,000円"], "answer": 2},
+    {"type": "mc", "prompt": {"en": "What does たまご mean?", "ar": "たまご يعني إيه؟"}, "options": [{"en": "eggs", "ar": "بيض"}, {"en": "rice", "ar": "رز"}, {"en": "salt", "ar": "ملح"}, {"en": "soap", "ar": "صابون"}], "answer": 0},
+    {"type": "mc", "prompt": {"en": "At the register you want a bag. Which word do you need?", "ar": "عند الكاشير عايز كيس. محتاج أنهي كلمة؟"}, "options": ["ふくろ", "レシート", "せっけん", "ティッシュ"], "answer": 0},
+    {"type": "fill", "jp": "牛乳 ＿＿ ください。", "options": ["を", "は", "の", "も"], "answer": 0, "en": "Milk, please.", "ar": "لبن لو سمحت."},
+    {"type": "fill", "jp": "この りんご は ＿＿ ですか。", "options": ["いくら", "だれ", "どこ", "どれ"], "answer": 0, "en": "How much is this apple?", "ar": "التفاحة دي بكام؟"},
+    {"type": "order", "tiles": ["トイレットペーパー", "を", "ください"], "en": "Toilet paper, please.", "ar": "ورق تواليت لو سمحت."},
+    {"type": "order", "tiles": ["スーパー", "は", "どこ", "ですか"], "en": "Where is the supermarket?", "ar": "السوبر ماركت فين؟"},
+    {"type": "type", "prompt": {"en": "Type \"egg\" in hiragana.", "ar": "اكتب \"بيض\" بالهيراجانا."}, "answer": "たまご"},
+    {"type": "type", "prompt": {"en": "Type \"fruit\" in hiragana.", "ar": "اكتب \"فاكهة\" بالهيراجانا."}, "answer": "くだもの"},
+    {"type": "listen", "say": "ぎゅうにゅう を ください", "options": [{"en": "Milk, please.", "ar": "لبن لو سمحت."}, {"en": "Eggs, please.", "ar": "بيض لو سمحت."}, {"en": "Juice, please.", "ar": "عصير لو سمحت."}, {"en": "Water, please.", "ar": "ميّه لو سمحت."}], "answer": 0},
+    {"type": "listen", "say": "この しょうゆ は ろっぴゃくえん です", "options": ["160円", "600円", "6,000円", "660円"], "answer": 1}
   ]
 }

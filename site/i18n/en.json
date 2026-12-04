@@ -349,7 +349,10 @@
     "sports": "Sports",
     "verbs": "Verbs",
     "adverbs": "How often / how much",
-    "suffixes": "Word endings (〜)"
+    "suffixes": "Word endings (〜)",
+    "groceries": "Groceries",
+    "household": "Household things",
+    "shopping": "Shops & shopping"
   },
   "gloss": {
     "title": "Word help",
